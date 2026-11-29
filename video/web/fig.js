@@ -2149,6 +2149,7 @@
     kid.gesture(tl, tHollow - 1.2, 2.2, .35, 1.2); SHOW(tl, lEmpty, tHollow); tl.to(spot, { opacity: .35, duration: 1 }, tEmpty + .5);
   };
 
-  window.FIG = { person, baby, POSE, stroke, pen, shown, ground, glow, bubble, POP, UNPOP, hearts, zzz, haha, sparkle, label, HEART, rgba, figGlow, SKY, DIM, WARM, ROSE };
+  window.FIG = { person, baby, POSE, stroke, pen, shown, ground, glow, bubble, POP, UNPOP, POPT, hearts, zzz, haha, sparkle, label, HEART, DROP, GIFT, BOTTLE, rgba, figGlow, SKY, DIM, WARM, ROSE, INK,
+    base, OPT, house, junk, cabinet, padlock, chair, desk, page, thread, rain, flow };   // 后面几讲的动画（fig11.js …）也用这些
   window.ANIMS = window.ANIMS || {};
 })();
