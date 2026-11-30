@@ -371,7 +371,7 @@
   // → 旁边浮出一个躺在地上打滚的孩子的影子：一个大先知，像个打滚的孩子
   A.jonah = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 470), GY = 420;
-    const t0 = AT(s.at), tWho = OPT(AT, s, 'who', t0), tCity = OPT(AT, s, 'city', tWho + 1.6), tAngry = OPT(AT, s, 'angry', tCity + 1.2), tSit = OPT(AT, s, 'sit', tAngry + 1.2), tSay = OPT(AT, s, 'say', tSit + 1.4), tKid = OPT(AT, s, 'kid', tSay + 3.6);
+    const t0 = AT(s.at), tWho = OPT(AT, s, 'who', t0), tCity = OPT(AT, s, 'city', tWho + 1.6), tAngry = OPT(AT, s, 'angry', tCity + 1.2), tSit = OPT(AT, s, 'sit', tAngry + 1.2), tSay = OPT(AT, s, 'say', tSit + 1.4), tKid = OPT(AT, s, 'kid', tSay + 3.6), tOk = OPT(AT, s, 'ok', tSay + 1.6);
     ground(svg, 40, 960, GY, { a: .38 });
     const city = pen(svg, `M600,${GY} L600,${GY - 120} L640,${GY - 120} L640,${GY - 170} L670,${GY - 190} L700,${GY - 170} L700,${GY - 120} L760,${GY - 120} L760,${GY - 200} L800,${GY - 230} L840,${GY - 200} L840,${GY - 120} L900,${GY - 120} L900,${GY - 160} L930,${GY - 160} L930,${GY}`, { c: '#cdbfa3', w: 2.8, go: .25 });
     const wins = mk('g', { opacity: 0 }, svg); [[620, 340], [680, 280], [790, 260], [810, 330], [870, 340], [915, 300]].forEach(([x, y]) => mk('rect', { x, y, width: 10, height: 16, fill: 'rgba(255,217,138,.6)' }, wins));
@@ -388,7 +388,7 @@
     const ghost = person(svg, { x: 470, y: GY, h: 120, kind: 'child', hair: true, op: 0, c: '#b9c6da' }); ghost.pose(tl, 0, 'lie', .01); ghost.face(tl, 0, 'cry', .01);
     const lKid = label(svg, 470, GY + 40, '一个大先知，像个打滚的孩子', { s: 26, c: '#e0b4a4' });
     hide(lCity, lKid);
-    DRAW(tl, city, t0 - .3, 1.4); tl.to(wins, { opacity: 1, duration: .6 }, t0 + .8); SHOW(tl, lCity, t0 + .4); jo.show(tl, tWho, .8); jo.breathe(tl, tWho, tKid + 5);
+    DRAW(tl, city, t0 - .3, 1.4); tl.to(wins, { opacity: 1, duration: .6 }, t0 + .8); SHOW(tl, lCity, tCity + .3); jo.show(tl, tWho, .8); jo.breathe(tl, tWho, tKid + 5);
     // 想的是：城被火烧 → 神没有照他的意思
     POP(tl, th, tCity - .2); jo.face(tl, tCity, 'frown'); jo.pose(tl, tCity, 'point', .4);
     tl.fromTo(fire, { opacity: 0 }, { opacity: 1, duration: .3, yoyo: true, repeat: 3, immediateRender: false }, tCity + .2);
@@ -400,7 +400,7 @@
     jo.pose(tl, tSit + 1.1, 'sitFloor', .3, { a1: 12, e1: 92, a2: 18, e2: 84, head: 8 }); jo.face(tl, tSit + .8, 'frown'); tl.to(cloud, { opacity: 1, duration: .6 }, tSit + 1);
     tl.to(cloud, { x: 8, duration: 1.2, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tSit + 1.6);
     // 我发怒以至于死，都合乎理！
-    POP(tl, say, tSay); jo.talk(tl, tSay, 2.4, 'talkf', 'frown');
+    gsap.set(s2, { opacity: 0 }); POP(tl, say, tSay); tl.to(s2, { opacity: 1, duration: .3 }, tOk - .1); jo.talk(tl, tSay, 2.4, 'talkf', 'frown');
     // 像一个躺在地上打滚的孩子
     UNPOP(tl, say, tKid - .3); tl.fromTo(ghost.outer, { opacity: 0 }, { opacity: .6, duration: .8, immediateRender: false }, tKid);
     tl.to(ghost.st, { l1: 70, l2: 30, duration: .18, yoyo: true, repeat: 15, ease: 'sine.inOut', onUpdate: ghost.draw }, tKid + .3);
@@ -605,7 +605,7 @@
     tl.to(kid.outer, { opacity: .18, duration: 1.6 }, tGone); SHOW(tl, lGone, tGone + .2); me.face(tl, tGone + .6, 'sad'); tl.to([l1, l2], { opacity: .4, duration: .6 }, tGone);
   };
 
-  // ── 建筑师：脑子里有一张图纸（想的泡泡里一张蓝图）→ 手里展开蓝图 → 房子一笔一笔盖起来 → 几十年（房子旧了、裂了）→ 拆掉了（散成碎片、淡去）
+  // ── 建筑师：脑子里有一张图纸（想的泡泡里一张蓝图）→ 手里展开蓝图 → 房子一笔一笔盖起来 → 十几年（房子旧了、裂了）→ 拆掉了（散成碎片、淡去）
   // → 图纸还在建筑师手里，亮着 → 图纸在神手里，一张都没丢：图纸升进上面的光里
   A.blueprint = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 480), GY = 430;
@@ -622,7 +622,7 @@
     const hs = house(svg, 680, GY, 260, 200, { rh: 80, op: 0 });
     const outline = pen(svg, `M550,${GY} L550,${GY - 200} L680,${GY - 280} L810,${GY - 200} L810,${GY}`, { c: '#d9c9a8', w: 3, go: .3 });
     const cracks = pen(svg, `M600,${GY - 170} l14,30 l-10,20 l16,26 M760,${GY - 120} l-12,26 l10,18`, { c: '#9f9585', w: 2.4, go: .2 });
-    const lYears = label(svg, 680, GY - 320, '几十年', { s: 28, c: '#cdbfa3' });
+    const lYears = label(svg, 680, GY - 320, '十几年', { s: 28, c: '#cdbfa3' });
     const bits = [[600, GY - 210], [660, GY - 260], [720, GY - 240], [780, GY - 180], [620, GY - 120], [740, GY - 90]].map(([x, y], i) => { const g = mk('path', { d: `M${x},${y} l${20 + i * 3},${-6} l-6,${16} Z`, fill: 'none', stroke: '#cdbfa3', 'stroke-width': 2, opacity: 0 }, svg); return g; });
     const LX = 360, LY = 70;
     const light = glow(svg, LX, LY, 90, { rays: 10, a: .85 });
@@ -633,7 +633,7 @@
     POP(tl, th, tPlan); UNPOP(tl, th, tBuild - .2); arc.pose(tl, tBuild - .3, 'carry', .4); tl.fromTo(bp, { opacity: 0, scaleX: .1, transformOrigin: '0% 50%' }, { opacity: 1, scaleX: 1, duration: .6, immediateRender: false }, tBuild - .2);
     // 盖起来
     DRAW(tl, outline, tBuild - .2, .5); tl.to(hs.g, { opacity: 1, duration: .4 }, tBuild + .25); tl.to(outline, { opacity: 0, duration: .4 }, tBuild + .5); sparkle(tl, svg, 680, GY - 290, tBuild + .4, { r: 22 });
-    // 几十年：旧了、裂了
+    // 十几年：旧了、裂了
     SHOW(tl, lYears, tYears - .1); DRAW(tl, cracks, tYears, .6); tl.to(hs.g, { opacity: .55, duration: .6 }, tYears + .1);
     // 拆掉了
     tl.to([hs.g, cracks, lYears], { opacity: 0, duration: .6 }, tDown); bits.forEach((b, i) => { tl.to(b, { opacity: 1, duration: .1 }, tDown + i * .05); tl.to(b, { y: GY - [GY - 210, GY - 260, GY - 240, GY - 180, GY - 120, GY - 90][i] - 10, rotation: 90, transformOrigin: '50% 50%', duration: .7, ease: 'power2.in' }, tDown + .1 + i * .05); tl.to(b, { opacity: 0, duration: .6 }, tDown + 1.4); });
@@ -680,7 +680,7 @@
   // → 有些哲学家说：灵魂出生以前就在别处 → 奥古斯丁是在问（一个大问号），不是下结论
   A.before = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 450), GY = 400;
-    const t0 = AT(s.at), tWomb = OPT(AT, s, 'womb', t0 + 1.4), tOther = OPT(AT, s, 'other', tWomb + 1.6), tPhilo = OPT(AT, s, 'philo', tOther + 3.4), tAsk = OPT(AT, s, 'ask', tPhilo + 5);
+    const t0 = AT(s.at), tWomb = OPT(AT, s, 'womb', t0 + 1.4), tOther = OPT(AT, s, 'other', tWomb + 1.6), tPhilo = OPT(AT, s, 'philo', tOther + 3.4), tAsk = OPT(AT, s, 'ask', tPhilo + 5), tIdea = OPT(AT, s, 'idea', tPhilo + 1.4);
     ground(svg, 40, 960, GY, { a: .38 });
     const arrowL = pen(svg, `M900,${GY + 22} L80,${GY + 22} M80,${GY + 22} l14,-8 M80,${GY + 22} l14,8`, { c: '#9f9585', w: 2.2, go: .2 });
     const now = person(svg, { x: 860, y: GY, h: 230, f: -1, op: 0, mitre: true, beard: true }); now.face(tl, 0, 'look', .01);
@@ -705,7 +705,7 @@
     tl.to(q1, { opacity: 0, duration: .4 }, tOther); DRAW(tl, place, tOther, .8); tl.fromTo(ghost.outer, { opacity: 0 }, { opacity: .55, duration: .9, immediateRender: false }, tOther + .3); SHOW(tl, lOther, tOther + .4);
     tl.to(ghost.outer, { opacity: .3, duration: 1.2, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tOther + 1.4);
     // 有些哲学家认为
-    tl.to(womb, { opacity: .35, duration: .5 }, tPhilo - .3); phil.show(tl, tPhilo, .7); POP(tl, pb, tPhilo + .4); phil.talk(tl, tPhilo + .4, 2.4, 'talk', 'neutral'); phil.gesture(tl, tPhilo + .4, 2.4, .6);
+    tl.to(womb, { opacity: .35, duration: .5 }, tPhilo - .3); phil.show(tl, tPhilo, .7); POP(tl, pb, tIdea); phil.talk(tl, tPhilo + .4, 2.4, 'talk', 'neutral'); phil.gesture(tl, tPhilo + .4, 2.4, .6);
     // 他是在问
     UNPOP(tl, pb, tAsk - .3); phil.fade(tl, tAsk - .3, 0, .6); tl.to(womb, { opacity: 1, duration: .6 }, tAsk - .1); POPT(tl, big, tAsk); SHOW(tl, lAsk, tAsk + .3); now.pose(tl, tAsk, 'shrug', .4); now.face(tl, tAsk + .2, 'look');
   };
@@ -753,7 +753,7 @@
     const open = mk('g', { opacity: 0 }, svg); mk('path', { d: `M${LX},${LY + 34} L${LX - 40},${LY + 22} L${LX - 40},${LY - 8} L${LX},${LY + 4} L${LX + 40},${LY - 8} L${LX + 40},${LY + 22} Z M${LX},${LY + 4} L${LX},${LY + 34}`, fill: 'rgba(246,239,224,.2)', stroke: '#f6efe0', 'stroke-width': 2.2 }, open);
     const box = mk('g', { opacity: 0 }, svg); mk('rect', { x: 900, y: LY + 70, width: 60, height: 50, rx: 4, fill: 'rgba(30,26,20,.9)', stroke: '#9f9585', 'stroke-width': 2.2 }, box);
     const lock = padlock(svg, 930, LY + 70);
-    const lGod = label(svg, 640, 40, '神说了，我们才知道', { s: 26, c: GOLD }), lNot = label(svg, 928, LY + 146, '隐秘的事属于神', { s: 20, c: '#cdbfa3' });
+    const lGod = label(svg, 640, 40, '神说了，我们才知道', { s: 26, c: GOLD }), lNot = label(svg, 900, LY + 146, '神没说的，就不知道', { s: 20, c: '#cdbfa3' });
     hide(lGod, lNot);
     me.show(tl, t0, .8); me.breathe(tl, t0, tNot + 5); POP(tl, ask, t0 + .5);
     // 父母、经验、记忆：都答不上来
@@ -768,7 +768,7 @@
     // 只有神说了，我们才知道
     UNPOP(tl, ask, tGod - .3); tl.to(light, { opacity: .9, duration: .8 }, tGod - .3); tl.to(open, { opacity: 1, duration: .6 }, tGod); SHOW(tl, lGod, tGod + .2); me.to(tl, tGod + .2, .6, { head: -16 }); me.face(tl, tGod + .4, 'look');
     // 神没有说的：封着的盒子
-    tl.to(box, { opacity: 1, duration: .5 }, tNot); tl.to(lock, { opacity: 1, duration: .5 }, tNot + .2); SHOW(tl, lNot, tNot + .3);
+    tl.to(box, { opacity: 1, duration: .5 }, tNot); tl.to(lock, { opacity: 1, duration: .5 }, tNot + .2); SHOW(tl, lNot, tNot + .7);
   };
 
   // ── 一粒尘土，问这么大的问题：一个很小很小的人站在地上，头顶一个比他大好多的问号，上面是一大片光
@@ -800,7 +800,8 @@
   A.threeways = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 490), GY = 420;
     const t0 = AT(s.at), tPot = OPT(AT, s, 'pot', t0 + 1.4), tLeave = OPT(AT, s, 'leave', tPot + 1.4), tOff = OPT(AT, s, 'off', tLeave + 1.4), tThird = OPT(AT, s, 'third', tOff + 3.6),
-      tAsk = OPT(AT, s, 'ask', tThird + 1.2), tPraise = OPT(AT, s, 'praise', tAsk + 2.4), tMuch = OPT(AT, s, 'much', tPraise + .8);
+      tAsk = OPT(AT, s, 'ask', tThird + 1.2), tPraise = OPT(AT, s, 'praise', tAsk + 2.4), tMuch = OPT(AT, s, 'much', tPraise + .8),
+      tOne = OPT(AT, s, 'one', t0), tOffW = OPT(AT, s, 'offw', tOff - .3), tThirdW = OPT(AT, s, 'thirdw', tThird);
     [[40, 300], [366, 634], [700, 960]].forEach(([a, b]) => ground(svg, a, b, GY, { a: .38 }));
     stroke(svg, `M333,80 L333,${GY}`, { c: '#8f8270', w: 1.4, op: .4 }); stroke(svg, `M667,80 L667,${GY}`, { c: '#8f8270', w: 1.4, op: .4 });
     const head = (x, t, c) => { const e = label(svg, x, 60, t, { s: 26, c }); gsap.set(e, { opacity: 0 }); return e; };
@@ -827,16 +828,16 @@
     const ok = OK(svg, 834, 110, 44);
     hide(H1, H2, H3, lMuch, qm);
     // ①
-    SHOW(tl, H1, t0); p1.show(tl, t0, .6); tl.to(pot, { opacity: 1, duration: .4 }, t0 + .2); p1.breathe(tl, t0, tMuch + 5);
+    SHOW(tl, H1, tOne); p1.show(tl, t0, .6); tl.to(pot, { opacity: 1, duration: .4 }, t0 + .2); p1.breathe(tl, t0, tMuch + 5);
     p1.walk(tl, tPot - .6, 170, .5, { stride: 40 }); tl.to(hammer, { opacity: 1, duration: .2 }, tPot - .1); p1.pose(tl, tPot, { a1: 170, e1: 10 }, .25); p1.pose(tl, tPot + .3, { a1: 70, e1: 10 }, .15, {}, 'power3.in');
     p1.pose(tl, tPot + .6, { a1: 170, e1: 10 }, .2); p1.pose(tl, tPot + .85, { a1: 70, e1: 10 }, .15, {}, 'power3.in');
     tl.to(pot, { opacity: 0, duration: .1 }, tPot + 1); shards.forEach((sh, i) => { tl.to(sh, { opacity: 1, duration: .05 }, tPot + 1); tl.to(sh, { x: (i - 1.5) * 26, y: -14 + (i % 2) * 18, rotation: 120, transformOrigin: '50% 50%', duration: .5, ease: 'power2.out' }, tPot + 1); });
     tl.to(hammer, { opacity: 0, duration: .3 }, tLeave); p1.face(tl, tLeave, 'angry'); p1.walk(tl, tLeave + .2, 40, 1, { stride: 40 }); p1.fade(tl, tLeave + .8, .25, .5); POPT(tl, x1, tLeave + .6);
     // ②
-    SHOW(tl, H2, tOff - .3); p2.show(tl, tOff - .2, .6); tl.to(sw, { opacity: 1, duration: .4 }, tOff + .1); tl.to(swk, { attr: { cx: 491 }, fill: '#e0a08c', duration: .3 }, tOff + .7);
+    SHOW(tl, H2, tOffW); p2.show(tl, tOff - .2, .6); tl.to(sw, { opacity: 1, duration: .4 }, tOff + .1); tl.to(swk, { attr: { cx: 491 }, fill: '#e0a08c', duration: .3 }, tOff + .7);
     p2.face(tl, tOff + .9, 'sleep'); zzz(tl, svg, 540, GY - 230, tOff + 1, 2.4); POPT(tl, x2, tOff + 1.4); p2.breathe(tl, tOff, tMuch + 5);
     // ③
-    SHOW(tl, H3, tThird); tl.to(light, { opacity: .9, duration: .8 }, tThird); p3.show(tl, tThird, .6); p3.breathe(tl, tThird, tMuch + 5);
+    SHOW(tl, H3, tThirdW); tl.to(light, { opacity: .9, duration: .8 }, tThird); p3.show(tl, tThird, .6); p3.breathe(tl, tThird, tMuch + 5);
     tl.to(qm, { opacity: 1, duration: .3 }, tAsk - .2); p3.pose(tl, tAsk - .2, 'give', .3); p3.walk(tl, tAsk, 800, .9, { stride: 40 }); p3.pose(tl, tAsk + 1, 'kneelUp', .6, { a1: 100, e1: 10 });
     tl.to(qm, { opacity: 0, duration: .5 }, tPraise - .2); p3.pose(tl, tPraise, 'kneelUp', .4); p3.face(tl, tPraise, 'happy'); POPT(tl, ok, tPraise + .2);
     bars.forEach((b, i) => tl.fromTo(b, { opacity: 0, scaleY: .2, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1, duration: .3, immediateRender: false }, tMuch + i * .25)); SHOW(tl, lMuch, tMuch);

@@ -12,8 +12,12 @@ prompt = '以下是普通话的讲道录音，讲奥古斯丁《忏悔录》，�
 out = []
 for r in sys.argv[3:]:
     a, b = map(float, r.split('-'))
-    seg = x[int(max(0, a - 0.3) * 16000):int((b + 0.3) * 16000)]
-    segs, _ = m.transcribe(seg, language='zh', beam_size=5, vad_filter=False, initial_prompt=prompt, condition_on_previous_text=False)
-    t = ''.join(s.text for s in segs)
+    bad = lambda t: (not t.strip()) or any(w in t for w in ('点赞', '订阅', '打赏', '字幕', '简体中文', '明镜'))
+    # 有时 Whisper 会“编”一句跟录音无关的话（点赞订阅、或者把提示词念出来）：换个窗口边界、不带提示词再听，最多试四次
+    for k, (da, db, pr) in enumerate([(0.3, 0.3, prompt), (0.8, 0.5, None), (0.1, 1.0, prompt), (1.2, 1.2, None)]):
+        seg = x[int(max(0, a - da) * 16000):int((b + db) * 16000)]
+        segs, _ = m.transcribe(seg, language='zh', beam_size=5, vad_filter=False, initial_prompt=pr, condition_on_previous_text=False)
+        t = ''.join(s.text for s in segs)
+        if not bad(t): break
     out.append(dict(a=a, b=b, text=t)); print(f'{a:8.2f}-{b:8.2f}  {t}', flush=True)
 json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

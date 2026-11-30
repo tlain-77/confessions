@@ -2,3 +2,14 @@
 models/
 node_modules/
 out/
+# 录音处理的中间文件（都能从 rec/selfN/src.mp3 重新生成，太大，不进 git）
+rec/part*_dh.wav
+rec/part*_clean35.wav
+rec/part*_clean35m.wav
+rec/part*_tight.wav
+rec/part*_tightg.wav
+rec/self*_voice.wav
+rec/self*_voice_x.wav
+# 克隆声音每一版的试合成（挑中的那一版、切好的片段和样本照常进 git）
+rec/fix*/*_t[0-9].wav
+rec/fix*/*_t[0-9][0-9].wav
