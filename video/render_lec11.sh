@@ -4,7 +4,7 @@
 # 接起来，配上人声 + 配乐（out/self13_mix.wav），两遍编码把整片压在 395 MB 左右（发送上限 400 MiB，画质优先）。
 set -e
 cd "$(dirname "$0")"
-CK=out/ck19; mkdir -p $CK
+CK=out/ck19; mkdir -p $CK ../本人录制
 NAME="13-第十一讲-婴儿的纯洁不过是肢体的稚弱（本人录制）"
 OUT="../本人录制/$NAME.mp4"
 TOT=$(python3 -c "import json;print(json.load(open('out/self13_data.json'))['total'])")
@@ -23,7 +23,7 @@ for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range
 done
 rm -rf out/frames_s13
 N=$(python3 -c "print(round($TOT * 30))")
-VB=$(python3 -c "print(int(395e6 * 8 / $TOT / 1000 - 134))"); echo "10: $TOT s, $N frames, video $VB kbps"
+VB=$(python3 -c "print(int(395e6 * 8 / $TOT / 1000 - 134))"); echo "11: $TOT s, $N frames, video $VB kbps"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
 X="-c:v libx264 -preset slow -b:v ${VB}k -maxrate 7M -bufsize 14M -pix_fmt yuv420p -profile:v high -x264-params aq-mode=3"
 IN="-f concat -safe 0 -i $CK/list.txt"

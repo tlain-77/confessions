@@ -4,7 +4,7 @@
 # 接起来，配上人声 + 配乐（out/self14_mix.wav），两遍编码把整片压在 395 MB 左右（发送上限 400 MiB，画质优先）。
 set -e
 cd "$(dirname "$0")"
-CK=out/ck20; mkdir -p $CK
+CK=out/ck20; mkdir -p $CK ../本人录制
 NAME="14-第十二讲-何时何地你的仆人曾是无罪的（本人录制）"
 OUT="../本人录制/$NAME.mp4"
 TOT=$(python3 -c "import json;print(json.load(open('out/self14_data.json'))['total'])")
