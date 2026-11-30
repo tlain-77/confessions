@@ -517,14 +517,13 @@
       mk('rect', { x: x - w / 2, y: y - 26, width: w, height: 50, rx: 10, fill: 'rgba(60,40,40,.75)', stroke: '#e0a08c', 'stroke-width': 2 }, g); label(g, x, y + 10, t, { s: 28, c: '#f0b4a0' }); g._o = `${x} ${y}`; return g; });
     // 牌子用细线连在身上：小孩长高的时候，线也跟着连到大人身上
     const P0 = [[432, GY - 128], [436, GY - 96], [444, GY - 62]], P1 = [[436, GY - 214], [440, GY - 164], [448, GY - 112]], LX = i => 590 - (i === 2 ? 75 : 37);
-    const links = tags.map((g, i) => mk('path', { d: `M${LX(i)},${170 + i * 74} L${P0[i][0]},${P0[i][1]}`, stroke: '#8f8270', 'stroke-width': 1.4, fill: 'none', opacity: 0 }, svg));
-    const lTwo = lab(svg, 420, GY + 34, '第二层：一个很巧的论证', { s: 24, c: WARM }), lGrow = lab(svg, 420, GY + 34, '长大以后，都会把这些毛病删除掉', { s: 24, c: WARM });
-    kid.show(tl, tEnter - .3, .6); kid.breathe(tl, tEnter, t0 + 1.6); SHOW(tl, lTwo, tEnter + .2);
-    tags.forEach((g, i) => { const ta = tEnter + .5 + i * .4; tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, ta); tl.fromTo(links[i], { opacity: 0 }, { opacity: .5, duration: .4, immediateRender: false }, ta); });
-    fadeOut(tl, lTwo, t0 - .3, .3); SHOW(tl, lGrow, t0 + .2);
+    const links = tags.map((g, i) => mk('path', { d: `M${LX(i)},${170 + i * 74} L${P1[i][0]},${P1[i][1]}`, stroke: '#8f8270', 'stroke-width': 1.4, fill: 'none', opacity: 0 }, svg));
+    const lGrow = lab(svg, 420, GY + 34, '长大以后，都会把这些毛病删除掉', { s: 24, c: WARM });
+    kid.show(tl, tEnter - .3, .6); kid.breathe(tl, tEnter, t0 + 1.6);
+    tags.forEach((g, i) => { const ta = [t1, t2, t3][i] - .35; tl.fromTo(g, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, ta); tl.fromTo(links[i], { opacity: 0 }, { opacity: .5, duration: .3, immediateRender: false }, ta); });
+    SHOW(tl, lGrow, t0 + .2);
     kid.to(tl, t0 + .6, 1.6, { sc: 1.55 }, 'sine.inOut'); kid.fade(tl, t0 + 1.6, 0, .6); man.show(tl, t0 + 1.6, .7); man.breathe(tl, t0 + 1.6, t3 + 6);
-    links.forEach((l, i) => tl.to(l, { attr: { d: `M${LX(i)},${170 + i * 74} L${P1[i][0]},${P1[i][1]}` }, duration: 1.6, ease: 'sine.inOut' }, t0 + .6));
-    [t1, t2, t3].forEach((tt, i) => { tl.to(links[i], { opacity: 0, duration: .3 }, tt + .3); tl.to(tags[i], { y: 120, rotation: (i % 2 ? 1 : -1) * 18, svgOrigin: tags[i]._o, opacity: 0, duration: 1, ease: 'power2.in' }, tt + .3); });
+    [t1, t2, t3].forEach((tt, i) => { tl.to(links[i], { opacity: 0, duration: .3 }, tt + .5); tl.to(tags[i], { y: 120, rotation: (i % 2 ? 1 : -1) * 18, svgOrigin: tags[i]._o, opacity: 0, duration: 1, ease: 'power2.in' }, tt + .5); });
     man.face(tl, t3 + .6, 'happy');
   };
 
@@ -632,7 +631,6 @@
     // 开头：父亲捧着一本育儿书在看——只要方法用对了，孩子就会自己变好？
     const book = mk('g', { opacity: 0 }, par.root); mk('path', { d: 'M-26,-16 L0,-10 L26,-16 L26,10 L0,16 L-26,10 Z M0,-10 L0,16', fill: 'rgba(20,18,14,.85)', stroke: '#e8d9b8', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, book);
     [-1, 1].forEach(k => [-4, 2].forEach(y => mk('path', { d: `M${k * 6},${y - 3} L${k * 20},${y - 6}`, stroke: 'rgba(232,217,184,.5)', 'stroke-width': 1.4 }, book))); par.hold(book, 1, 4, -6);
-    const lWay = lab(svg, 500, GY + 34, '只要方法用对了，孩子就会自己变好？', { s: 24, c: '#c9d6ea' });
     const toy = toycar(svg, 720, GY, .8); hide(toy);
     const okH = OK(svg, 520, 200, 42), lHand = lab(svg, 500, GY + 34, '管教只能管得住手', { s: 24, c: '#9fd39a' });
     const cK = kid.chestAt(); const hk = heartG(svg, cK[0] + 2, cK[1] + 2, 15, { fill: 'rgba(60,40,40,.8)', c: '#e07a64' });
@@ -642,8 +640,8 @@
     const strike = mk('path', { d: 'M96,150 L284,150', stroke: '#a9a090', 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: 0 }, svg);
     const light = glow(svg, 590, 30, 130, { rays: 9, a: .7, ray: .2 }), beam = mk('path', { d: `M560,40 L${cK[0] - 26},${cK[1]} L${cK[0] + 30},${cK[1]} L620,40 Z`, fill: 'rgba(255,236,190,.12)', opacity: 0 }, svg);
     par.show(tl, tEnter - .3, .6); kid.show(tl, tEnter - .2, .6); tl.to(toy, { opacity: 1, duration: .5 }, tEnter - .2); par.breathe(tl, tEnter, tChange + 6); kid.breathe(tl, tEnter, tChange + 6);
-    par.pose(tl, 0, 'carry', .01, { head: 14 }); tl.to(book, { opacity: 1, duration: .5 }, tEnter); SHOW(tl, lWay, tEnter + .3); par.face(tl, tEnter + .3, 'smile');
-    fadeOut(tl, [lWay, book], t0 - .5, .3);
+    par.pose(tl, 0, 'carry', .01, { head: 14 }); tl.to(book, { opacity: 1, duration: .5 }, tEnter); par.face(tl, tEnter + .3, 'smile');
+    fadeOut(tl, book, t0 - .5, .3);
     kid.pose(tl, t0 - .3, 'reach', .4, { a1: 80 }); par.pose(tl, t0, 'reach', .4, { a1: 74, e1: 8, lean: 10 }); kid.to(tl, t0 + .4, .3, { a1: 60 }); POPT(tl, okH, t0 + .5); SHOW(tl, lHand, OPT(AT, s, 'hand', t0 + 2));
     tl.to(claw, { opacity: 1, duration: .1 }, tHeart - .1); POP(tl, hk, tHeart - .2); DRAW(tl, claw, tHeart, .5);
     tl.to(claw, { x: 4, duration: .18, yoyo: true, repeat: 9 }, tHeart + .5); POPT(tl, xH, tHeart + .3); fadeOut(tl, [lHand, okH], tHeart - .3, .3); SHOW(tl, lHeart, tHeart + .1);
@@ -721,10 +719,9 @@
     const bUp = mk3(`M${c[0]},${c[1] - 14} C${c[0]},${c[1] - 120} ${c[0] + 70},${c[1] - 110} ${c[0] + 50},${c[1] - 40} Q${c[0] + 40},${c[1] - 10} ${c[0] + 18},${c[1] - 4}`, [c[0] + 18, c[1] - 4, Math.PI * 1.05], '#e0a08c');
     const bL = mk3(`M${c[0] - 14},${c[1]} C${c[0] - 130},${c[1] - 30} ${c[0] - 120},${c[1] + 70} ${c[0] - 40},${c[1] + 40} Q${c[0] - 20},${c[1] + 30} ${c[0] - 14},${c[1] + 14}`, [c[0] - 14, c[1] + 14, -Math.PI / 2.4], '#e0a08c');
     const bR = mk3(`M${c[0] + 14},${c[1]} C${c[0] + 130},${c[1] - 30} ${c[0] + 120},${c[1] + 70} ${c[0] + 40},${c[1] + 40} Q${c[0] + 20},${c[1] + 30} ${c[0] + 14},${c[1] + 14}`, [c[0] + 14, c[1] + 14, -Math.PI / 1.7], '#e0a08c');
-    const lOut = lab(svg, 500, GY + 34, '心本应该：向外、向上', { s: 24, c: GOLD }), lGod = lab(svg, 640, 90, '朝着神', { s: 24, c: GOLD }), lOth = lab(svg, 362, 320, '朝着别人', { s: 22, c: GOLD }), lLu = lab(svg, 500, 60, '马丁·路德：罪就是人“弯向自己”', { s: 24, c: '#e8d9b8' });
+    const lOut = lab(svg, 500, GY + 34, '心本应该：向外、向上', { s: 24, c: GOLD }), lGod = lab(svg, 640, 90, '朝着神', { s: 24, c: GOLD }), lOth = lab(svg, 362, 320, '朝着别人', { s: 22, c: GOLD });
     const lBend = lab(svg, 500, GY + 34, '罪让人的心弯了回来，只朝着自己', { s: 24, c: '#e0a08c' }), lLat = lab(svg, 500, 60, 'incurvatus in se · 弯向自己', { s: 24, c: '#e8d9b8' });
     me.show(tl, tEnter - .3, .6); l.show(tl, tEnter - .2, .6); r.show(tl, tEnter - .1, .6); [me, l, r].forEach(p => p.breathe(tl, tEnter, tSelf + 6)); POP(tl, hM, t0 + .2); SHOW(tl, lOut, t0 + .1);
-    SHOW(tl, lLu, tLu); fadeOut(tl, lLu, tGod - .5, .4);
     const draw3 = ([g, t], tt, d = .6) => { tl.set([g, t], { opacity: 1 }, tt); DRAW(tl, g, tt, d); DRAW(tl, t, tt + d - .1, .3); };
     draw3(aUp, tUp); tl.to(light, { opacity: 1, duration: 1 }, tGod - .3); SHOW(tl, lGod, tGod); draw3(aL, tOth); draw3(aR, tOth + .1); SHOW(tl, lOth, tOth + .2); l.face(tl, tOth + .3, 'smile'); r.face(tl, tOth + .3, 'smile');
     [aUp, aL, aR].forEach(([g, t]) => fadeOut(tl, [g, t], tBend - .1, .5)); fadeOut(tl, [lGod, lOth, lOut], tBend - .2, .4);
@@ -814,7 +811,6 @@
     // 开头：加尔文《基督教要义》
     const bk = mk('g', { opacity: 0 }, svg); mk('path', { d: 'M444,104 L556,104 L556,236 L444,236 Z', fill: 'rgba(40,30,22,.85)', stroke: GOLD, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, bk);
     mk('path', { d: 'M458,104 L458,236 M472,128 L542,128 M472,212 L542,212', stroke: rgba(GOLD, .6), 'stroke-width': 1.6 }, bk); label(bk, 507, 182, '要义', { s: 28, c: GOLD, font: 'Noto Serif SC', wt: 700 });
-    const lCal = lab(svg, 500, 272, '加尔文《基督教要义》', { s: 24, c: WARM });
     const sap = sprout(svg, 330, SY, 64); gsap.set(sap, { opacity: 0 });
     const lNo = lab(svg, 330, 150, '还没有结出罪的果子', { s: 24, c: '#c9d6ea' });
     const seedG = mk('g', { opacity: 0 }, svg); glow(seedG, 330, 380, 40, { a: .9, op: 1, c0: '#3a2426', c1: '#4a3032' }); seedE(seedG, 330, 380, { rx: 11, ry: 7, fill: 'rgba(60,36,36,.95)', c: '#e07a64', r: -20 });
@@ -826,7 +822,7 @@
     [[650, 120], [700, 100], [740, 130], [620, 150], [770, 160], [690, 150], [720, 175], [660, 180]].forEach(([x, y]) => { mk('circle', { cx: x, cy: y, r: 9, fill: 'rgba(90,40,40,.85)', stroke: '#c07060', 'stroke-width': 1.6 }, tree); });
     const arrow = pen(svg, 'M420,250 Q520,200 600,210', { c: '#8f8270', w: 2, go: .1 }); gsap.set(arrow._p, { strokeDasharray: '6 8' }); hide(arrow);
     const lTree = lab(svg, 700, 34, '长大以后', { s: 22, c: '#b5aa96' });
-    tl.to([soil, peb], { opacity: 1, duration: .8 }, tEnter - .3); tl.to(bk, { opacity: 1, duration: .7 }, tEnter); SHOW(tl, lCal, tEnter + .3); fadeOut(tl, [bk, lCal], t0 - .6, .5);
+    tl.to([soil, peb], { opacity: 1, duration: .8 }, tEnter - .3); tl.to(bk, { opacity: 1, duration: .6 }, OPT(AT, s, 'book', tEnter + 1.3) + .3); fadeOut(tl, bk, t0 - .6, .5);
     tl.to(sap, { opacity: 1, duration: .8 }, t0 - .2); SHOW(tl, lNo, t0 + .2);
     tl.to(sap, { rotation: 4, svgOrigin: `330 ${SY}`, duration: 1.4, yoyo: true, repeat: 5, ease: 'sine.inOut' }, t0);
     tl.set(root, { opacity: 1 }, tSeed - .2); DRAW(tl, root, tSeed - .2, .6); tl.to(seedG, { opacity: 1, duration: 1 }, tSeed); SHOW(tl, lSeed, tSeed + .2);
@@ -860,7 +856,6 @@
     const card = (x, t1, t2) => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: x - 96, y: 96, width: 192, height: 104, rx: 10, fill: 'rgba(20,18,14,.8)', stroke: '#cdbfa3', 'stroke-width': 2 }, g);
       label(g, x, 138, t1, { s: 24, c: '#e8d9b8' }); label(g, x, 176, t2, { s: 20, c: '#b5aa96' }); return g; };
     const cA = card(320, '拉丁文圣经', '约伯记十四章'), cB = card(680, '和合本', '约伯记十四章'), eq = label(svg, 500, 162, '≈', { s: 44, c: GOLD }); gsap.set(eq, { opacity: 0 });
-    const lSame = lab(svg, 500, 250, '字句不太一样，意思是相通的', { s: 24, c: WARM });
     const soil = mk('path', { d: `M180,${SY} L820,${SY} L820,450 L180,450 Z`, fill: 'rgba(106,80,64,.2)', opacity: 0 }, svg); ground(svg, 160, 840, SY, { a: .42, c: '#bfa07a' });
     const roots = pen(svg, `M500,${SY} Q490,340 450,380 M500,${SY} Q512,350 560,392 M500,${SY + 10} Q470,330 400,344 M500,${SY + 8} Q540,330 610,340 M455,375 Q440,400 420,420 M556,390 Q580,410 600,426`, { c: '#6a4a40', w: 4, go: .3 }); hide(roots);
     const rdark = glow(svg, 500, 370, 120, { a: .85, c0: '#2a1c1e', c1: '#3a2a2c' });
@@ -868,7 +863,7 @@
     const leaves = mk('g', { opacity: 0 }, svg); [[420, 140], [590, 118], [470, 98], [520, 150], [446, 176]].forEach(([x, y]) => mk('ellipse', { cx: x, cy: y, rx: 18, ry: 9, fill: 'rgba(80,70,64,.5)', stroke: '#7a6a60', 'stroke-width': 1.6, transform: `rotate(${(x % 50) - 25} ${x} ${y})` }, leaves));
     const want = pen(svg, `M500,180 Q540,120 620,96`, { c: '#f2e3c2', w: 3, go: .5 }); gsap.set(want._p, { strokeDasharray: '7 7' }); hide(want); const xW = X(svg, 650, 100, 44);
     const lRoot = lab(svg, 500, 440, '不洁净的根', { s: 24, c: '#e0a08c' }), lBr = lab(svg, 500, 60, '长不出洁净的枝子来', { s: 26, c: WARM });
-    tl.to(cA, { opacity: 1, duration: .6 }, tEnter - .2); tl.to(cB, { opacity: 1, duration: .6 }, tEnter + .2); POPT(tl, eq, tSame); SHOW(tl, lSame, tSame + .1); fadeOut(tl, [cA, cB, eq, lSame], t0 - .5, .4);
+    tl.to(cA, { opacity: 1, duration: .6 }, tEnter - .2); tl.to(cB, { opacity: 1, duration: .6 }, tEnter + .2); POPT(tl, eq, tSame); fadeOut(tl, [cA, cB, eq], t0 - .5, .4);
     tl.to(soil, { opacity: 1, duration: .8 }, tEnter); tl.set(roots, { opacity: 1 }, t0 - .2); DRAW(tl, roots, t0 - .2, 1.2); tl.to(rdark, { opacity: 1, duration: 1.2 }, t0 + .3); SHOW(tl, lRoot, t0 + .3);
     tl.set(trunk, { opacity: 1 }, tBr - .3); DRAW(tl, trunk, tBr - .3, 1.4); tl.to(leaves, { opacity: 1, duration: 1 }, tBr + .9); SHOW(tl, lBr, tBr + .2);
     tl.set(want, { opacity: 1 }, tBr + 1.1); DRAW(tl, want, tBr + 1.1, .5); POPT(tl, xW, tBr + 1.6); tl.to(want, { opacity: .3, duration: .5 }, tBr + 1.9);
@@ -910,8 +905,8 @@
     const cardC = (x, t, c, fill) => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: x - 110, y: 150, width: 220, height: 84, rx: 12, fill, stroke: c, 'stroke-width': 2.2 }, g); label(g, x, 202, t, { s: 28, c }); return g; };
     const cSin = cardC(270, '这一章：难听', '#e0a08c', 'rgba(50,30,30,.8)'), cGos = cardC(730, '福音', GOLD, 'rgba(40,34,20,.8)'), gGlow = glow(svg, 730, 192, 120, { a: .5 });
     const link = pen(svg, 'M380,194 Q500,176 620,194', { c: GOLD, w: 3, go: .4 });  // 稍微弯一点：完全水平的线，渐变描边画不出来 hide(link);
-    ground(svg, 30, 470, GY, { a: .36 }); stroke(svg, `M500,90 L500,${GY + 20}`, { c: '#8f8270', w: 1.4, op: .4 });
-    const track = stroke(svg, `M40,${GY + 12} L460,${GY + 12}`, { c: '#9fb0c8', w: 1.6, op: .5 });
+    ground(svg, 30, 470, GY, { a: .36 }); const divR = stroke(svg, `M500,90 L500,${GY + 20}`, { c: '#8f8270', w: 1.4, op: .4 }); gsap.set(divR, { opacity: 0 });
+    const track = stroke(svg, `M40,${GY + 12} L460,${GY + 12}`, { c: '#9fb0c8', w: 1.6, op: .5 }); gsap.set(track, { opacity: 0 });
     const run = person(svg, { x: 210, y: GY, h: 200, op: 0 }); run.face(tl, 0, 'tired', .01);
     const fan = person(svg, { x: 400, y: GY, h: 190, op: 0, f: -1, dress: true }); fan.face(tl, 0, 'happy', .01);
     const jy = bubble(svg, 380, 150, 130, 58, 392, 216, { t: '加油！', s: 28, c: '#e8d9b8' });
@@ -929,9 +924,9 @@
     const ring = mk('g', { opacity: 0 }, svg); mk('circle', { cx: 760, cy: WY - 60, r: 22, fill: 'none', stroke: '#fff1c8', 'stroke-width': 7 }, ring); glow(ring, 760, WY - 60, 50, { a: .5, op: 1 });
     const lJ = lab(svg, 500, 64, '耶稣不是来给好人加油的', { s: 24, c: '#e8d9b8' }), lL = lab(svg, 500, 64, '祂是来救命的', { s: 30, c: GOLD });
     // 左：跑步
-    tl.to(cSin, { opacity: 1, duration: .6 }, tEnter - .2); tl.to([cGos, gGlow], { opacity: 1, duration: .7 }, tEnter + .5); tl.set(link, { opacity: 1 }, tLink); DRAW(tl, link, tLink, .8);
+    tl.to(cSin, { opacity: 1, duration: .6 }, tEnter - .2); tl.to([cGos, gGlow], { opacity: 1, duration: .6 }, tLink + .35); tl.set(link, { opacity: 1 }, tLink + .55); DRAW(tl, link, tLink + .55, .8);
     fadeOut(tl, [cSin, cGos, gGlow, link], t0 - .5, .4);
-    tl.to(track, { opacity: .5, duration: .4 }, t0 - .4); run.show(tl, t0 - .3, .6); fan.show(tl, t0 - .2, .6); SHOW(tl, lGood, t0);
+    tl.to(track, { opacity: .5, duration: .4 }, t0 - .4); tl.to(divR, { opacity: .4, duration: .6 }, t0 - .4); run.show(tl, t0 - .3, .6); fan.show(tl, t0 - .2, .6); SHOW(tl, lGood, t0);
     run.set(tl, t0, { walk: 1, stride: run.LEG * .5 }); run.to(tl, t0, tSave - t0 + 1, { ph: run.cur.ph + Math.PI * Math.round((tSave - t0 + 1) / .36) }, 'none');
     tl.to(run.st, { hy: 6, duration: .36, yoyo: true, repeat: 2 * Math.round((tSave - t0 + 1) / .72) - 1, ease: 'sine.inOut', onUpdate: run.draw }, t0);
     POP(tl, jy, OPT(AT, s, 'jy', tCheer + 1) + .3); fan.waveHand(tl, tCheer, 1.6); fan.pose(tl, tCheer - .2, 'wave', .3); fadeOut(tl, lGood, tCheer - .2, .3); SHOW(tl, lCheer, tCheer);
@@ -1011,4 +1006,6 @@
     tl.to(stare, { opacity: .5, duration: .3, yoyo: true, repeat: 5 }, tStare + .7);
     fadeOut(tl, [stare, lStare], tPraise - .3, .4); tl.to(light, { opacity: 1, duration: 1.4 }, tPraise - .2); SHOW(tl, lPraise, tPraise); b2.face(tl, tPraise + .3, 'content');
   };
+  // 给下一讲（fig14.js）用的画法
+  window.FIG13H = { stroke, hide, fadeIn, fadeOut, lab, X, OK, QM, n1, crown, heartG, sprout, weed, seedE, violin, table, dish, toycar, bibleG, arrowD, tipD, mover, blocks, block1, candle, olive, feline };
 })();

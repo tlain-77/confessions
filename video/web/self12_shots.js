@@ -4,7 +4,7 @@
 window.SHOT_PLAN = `
 c001:cradle c004:v_child c007:philosopher c009:dawn c011:prayer c013:sunrise
 c014:bible c017:study c021:starry c024:melencolia c027:geographer
-c031:study c032:prayer c035:portrait c037:cassatt c040:dawn c041:milkmaid c044:rebuke c046:lazarus c048:bible
+c031:study c032:prayer c035:portrait c037:cassatt c040:dawn c041:milkmaid c044:athens c046:lazarus c048:bible
 c051:augchild c053:v_child c055:birth c057:nativity c061:harvest c063:hands c064:shepherd c066:paulathens
 c067:angler c069:mill c072:sea c073:lightworld
 c074:philosopher c076:pears c079:abbey c082:moses c083:lightworld c085:calvin c087:angler
