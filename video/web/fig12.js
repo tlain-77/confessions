@@ -57,7 +57,7 @@
     const lGod = lab(svg, 720, 118, '神都在', { s: 34, c: GOLD });
     hide(lReal);
     // 左边：记得的事
-    SHOW(tl, hL, t0); me.show(tl, t0, .7); me.breathe(tl, t0, tGod + 6);
+    SHOW(tl, hL, OPT(AT, s, 'mem', t0)); me.show(tl, t0, .7); me.breathe(tl, t0, tGod + 6);
     [tExam, tHeal, tJob].forEach((t, i) => { tl.fromTo(B[i], { opacity: 0, scale: .5, svgOrigin: `${[95, 215, 335][i]} 112` }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2)', immediateRender: false }, t); });
     me.face(tl, tExam, 'happy'); me.pose(tl, tJob + .3, 'up', .5); hearts(tl, svg, 215, 170, tJob + .5, 2, { s: 9 });
     // 记不得的事呢？
@@ -77,7 +77,7 @@
     SHOW(tl, lReal, tReal); tl.to(L3, { opacity: 0, duration: .4 }, tReal);
     // 神都在
     tl.to([lReal, hR], { opacity: 0, duration: .5 }, tGod - .3); tl.to(light, { opacity: .95, duration: 1 }, tGod - .3); tl.to(light._rays, { rotation: 20, svgOrigin: `${LX} ${LY}`, duration: 16, ease: 'none' }, tGod - .3);
-    SHOW(tl, lGod, tGod + .2); mom.face(tl, tGod + .4, 'smile'); hearts(tl, svg, 740, 180, tGod + .6, 3, { s: 10, c: GOLD });
+    SHOW(tl, lGod, OPT(AT, s, 'godin', tGod + .2)); mom.face(tl, tGod + .4, 'smile'); hearts(tl, svg, 740, 180, tGod + .6, 3, { s: 10, c: GOLD });
   };
 
   // ── 妇女的见证：左边奶奶坐着讲，孩子坐在地上听，奶奶的泡泡里是摇篮里的小婴儿 → “听了她们的话，才相信”
@@ -117,10 +117,10 @@
     const lTell = lab(svg, 710, GY + 38, '第一个去报信的，也是几个妇女', { s: 24, c: GOLD });
     // 左边
     gm.show(tl, t0 - .2, .7); tl.to(ch, { opacity: 1, duration: .6 }, t0 - .2); kid.show(tl, t0, .7); gm.breathe(tl, t0, tTell + 6); kid.breathe(tl, t0, tTell + 6);
-    POP(tl, say, t0 + .5); gm.talk(tl, t0 + .5, 2.2, 'talkh', 'smile'); gm.gesture(tl, t0 + .5, 2.2, .5); SHOW(tl, lGm, t0 + .3);
+    POP(tl, say, t0 + .5); gm.talk(tl, t0 + .5, 2.2, 'talkh', 'smile'); gm.gesture(tl, t0 + .5, 2.2, .5); SHOW(tl, lGm, OPT(AT, s, 'gml', t0 + .3));
     tl.to(lGm, { opacity: 0, duration: .4 }, tBel - .2); SHOW(tl, lBel, tBel); kid.face(tl, tBel, 'smile'); kid.nod(tl, tBel + .2, 2, 8);
     // 法庭
-    tl.to(court, { opacity: 1, duration: .7 }, tCourt - .2); SHOW(tl, lCourt, tCourt + .2); judge.gesture(tl, tCourt + .9, 1.4, .8); POPT(tl, xW, tCourt + 1.2);
+    tl.to(court, { opacity: 1, duration: .7 }, tCourt - .2); SHOW(tl, lCourt, OPT(AT, s, 'courtl', tCourt + .2)); judge.gesture(tl, tCourt + .9, 1.4, .8); POPT(tl, xW, tCourt + 1.2);
     tl.to([xW, lCourt], { opacity: 0, duration: .4 }, tMine - .2); POPT(tl, okW, tMine); SHOW(tl, lMine, tMine + .1); tl.to(lBel, { opacity: 0, duration: .4 }, tMine);
     // 复活节的早晨
     tl.to([court, okW, lMine], { opacity: 0, duration: .6 }, tEaster - .3); tl.to(easter, { opacity: 1, duration: .8 }, tEaster - .1); SHOW(tl, lEaster, tEaster + .2);
@@ -185,7 +185,7 @@
     const lHands = lab(svg, 450, GY + 38, '这双手，是谁给的？', { s: 26, c: GOLD }), lHead = lab(svg, 450, GY + 38, '这颗会想办法的脑袋，是谁给的？', { s: 26, c: GOLD });
     man.show(tl, t0, .7); man.breathe(tl, t0, tHead + 6);
     blocks.forEach((b, i) => { tl.fromTo(b, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.in', immediateRender: false }, t0 + .2 + i * .3); tl.to(wins[i], { opacity: .8, duration: .3 }, t0 + .5 + i * .3); });
-    SHOW(tl, lSelf, t0 + 1); man.pose(tl, t0 + .3, 'point', .5); man.pose(tl, tSelf - .3, { a1: 40, e1: 120, a2: -30, e2: 20, lean: -6, head: -6 }, .5);
+    SHOW(tl, lSelf, OPT(AT, s, 'selfl', t0 + 1)); man.pose(tl, t0 + .3, 'point', .5); man.pose(tl, tSelf - .3, { a1: 40, e1: 120, a2: -30, e2: 20, lean: -6, head: -6 }, .5);
     POP(tl, say, tSelf); man.talk(tl, tSelf, 1.8, 'talk', 'grin');
     // 这双手，是谁给的？
     man.pose(tl, tHands, 'open', .6, { head: -10 });
@@ -256,7 +256,7 @@
     const g1 = lab(svg, LX, 90, '在神那里：', { s: 26, c: '#e8d9b8' }), g2 = lab(svg, LX, GY + 2, '存在 ＝ 活着', { s: 32, c: GOLD });
     tl.to(rock, { opacity: 1, duration: .6 }, tStone - .3); SHOW(tl, r1, tStone); SHOW(tl, r2, tNot);
     man.show(tl, tMan - .2, .7); man.breathe(tl, tMan, tOne + 6); SHOW(tl, m1, tMan); tl.to(hg, { opacity: 1, duration: .6 }, tMan + .2);
-    tl.to(m1, { opacity: 0, duration: .3 }, tFlow - .1); SHOW(tl, m2, tFlow); tl.to(stream, { opacity: 1, duration: .3 }, tFlow);
+    tl.to(m1, { opacity: 0, duration: .3 }, tFlow - .1); SHOW(tl, m2, OPT(AT, s, 'flowl', tFlow)); tl.to(stream, { opacity: 1, duration: .3 }, tFlow);
     tl.to(sandT, { scaleY: .08, transformOrigin: '50% 100%', duration: tStop - tFlow + .4, ease: 'none' }, tFlow); tl.to(sandB, { scaleY: 1, duration: tStop - tFlow + .4, ease: 'none' }, tFlow);
     tl.to(stream, { opacity: 0, duration: .3 }, tStop + .3); tl.to(m2, { opacity: 0, duration: .3 }, tStop - .1); SHOW(tl, m3, tStop); man.face(tl, tStop + .1, 'sad'); man.fade(tl, tStop + .4, .55, 1.2);
     tl.to(light, { opacity: .95, duration: 1 }, tGod - .3); tl.to(light._rays, { rotation: 20, svgOrigin: `${LX} ${LY}`, duration: 16, ease: 'none' }, tGod - .3); SHOW(tl, g1, tGod); SHOW(tl, g2, tOne);
@@ -286,9 +286,9 @@
     // 明天就成了昨天：这一页翻过去（往上卷、淡掉），露出下面一页“昨天”
     tl.to(pToday, { scaleY: .1, y: -60, opacity: 0, transformOrigin: `${CX}px ${CY - H / 2}px`, duration: .6, ease: 'power2.in' }, tTom); tl.to(pYest, { opacity: 1, duration: .4 }, tTom + .3);
     tl.to(pYest, { x: -170, y: 90, scale: .5, rotation: -8, transformOrigin: '50% 50%', opacity: .7, duration: .9, ease: 'power2.inOut' }, tYear - .2);
-    old.forEach((o, i) => tl.to(o, { opacity: 1, duration: .3 }, tYear + .1 + i * .12)); tl.to(pYear, { opacity: 1, duration: .5 }, tYear + .3);
+    old.forEach((o, i) => tl.to(o, { opacity: 1, duration: .3 }, tYear + .1 + i * .12)); tl.to(pYear, { opacity: 1, duration: .5 }, OPT(AT, s, 'yearl', tYear + .3));
     tl.to(light, { opacity: .95, duration: 1 }, tGod - .3); tl.to(light._rays, { rotation: 20, svgOrigin: `${LX} ${LY}`, duration: 16, ease: 'none' }, tGod - .3);
-    tl.to(plaque, { opacity: 1, duration: .6 }, tGod); SHOW(tl, lGod, tNever);
+    tl.to(plaque, { opacity: 1, duration: .6 }, OPT(AT, s, 'plaquel', tGod)); SHOW(tl, lGod, tNever);
   };
 
   // ── 山顶和路：右边一座山，山顶一团光；山下一条弯弯曲曲的路，一个人沿路走，只看得见身边一小段（其余都在雾里）
@@ -349,7 +349,7 @@
     [0, 1, 2, 3].forEach(i => { const t = t0 + 1.2 + i * .7; P[i].fade(tl, t, .12, 1); sparkle(tl, svg, [110, 200, 320, 410][i], GY - 200, t + .3, { r: 20 }); });
     // 将来的岁月也一样
     tl.to([P[4].outer || P[4].root, P[5].outer || P[5].root], { opacity: .45, duration: .6, yoyo: true, repeat: 1 }, tFuture);
-    P[4].face(tl, tSad, 'sad'); P[4].to(tl, tSad, .6, { head: 16 }); SHOW(tl, lSad, tSad + .1);
+    P[4].face(tl, tSad, 'sad'); P[4].to(tl, tSad, .6, { head: 16 }); SHOW(tl, lSad, OPT(AT, s, 'pass', tSad + .1));
     tl.to(lSad, { opacity: 0, duration: .4 }, tComf - .2); tl.to(light, { opacity: 1, scale: 1.08, svgOrigin: `${LX} ${LY}`, duration: 1 }, tComf - .2);
     P[4].to(tl, tComf + .2, .6, { head: -14 }); P[4].face(tl, tComf + .3, 'look');
     DRAW(tl, arc, tHold - .1, .9); SHOW(tl, lHold, tHold + .3); P[4].face(tl, tHold + .6, 'smile'); hearts(tl, svg, 590, GY - 220, tHold + .8, 2, { s: 9, c: GOLD });
@@ -398,7 +398,7 @@
     mk('rect', { x: DX - 60, y: GY - 230, width: 120, height: 230, fill: 'rgba(8,8,12,.9)', stroke: '#cdbfa3', 'stroke-width': 2.6 }, door);
     const inLight = glow(door, DX, GY - 115, 110, { rays: 0, a: .95 });
     const leaf = mk('rect', { x: DX - 60, y: GY - 230, width: 120, height: 230, fill: 'rgba(60,48,36,.98)', stroke: '#cdbfa3', 'stroke-width': 2.6 }, door);
-    const sign = text(door, DX, GY - 250, '明天', { s: 30, c: '#e8d9b8', font: 'LXGW WenKai', wt: 400 });
+    const sign = text(door, DX, GY - 250, '明天', { s: 30, c: '#e8d9b8', font: 'LXGW WenKai', wt: 400 }); gsap.set(sign, { opacity: 0 });
     const knob = mk('circle', { cx: DX + 40, cy: GY - 110, r: 6, fill: '#cdbfa3' }, door);
     const q = QM(svg, DX, GY - 290, 54, '#c9d6ea');
     const dash = pen(svg, `M380,${GY - 180} Q560,${GY - 300} ${DX - 70},${GY - 180}`, { c: '#c9d6ea', w: 2, go: .1 }); dash.setAttribute('stroke-dasharray', '6 8');
@@ -407,7 +407,7 @@
     const dot = mk('circle', { cx: 420, cy: 200, r: 10, fill: '#ffe3a0', opacity: 0 }, svg); const xNot = X(svg, 600, 150, 44);
     const lNot = lab(svg, 560, GY + 38, '不是走到明天，才去想办法', { s: 24, c: '#e0b4a4' }), lThere = lab(svg, 600, GY + 38, '祂已经在那里了', { s: 28, c: GOLD });
     tl.to([mo, bed], { opacity: 1, duration: .7 }, t0 - .3); me.show(tl, t0 - .2, .7); me.breathe(tl, t0, tThere + 6);
-    tl.to(door, { opacity: 1, duration: .6 }, t0 + .4);
+    tl.to(door, { opacity: 1, duration: .6 }, t0 + .4); tl.to(sign, { opacity: 1, duration: .5 }, OPT(AT, s, 'signl', t0 + .4));
     POPT(tl, q, tWorry); DRAW(tl, dash, tWorry + .2, .8); me.sweat(tl, tWorry + .3, 1.6); me.to(tl, tWorry, .5, { head: 10 });
     tl.to(big, { opacity: 1, duration: 1.2 }, tInside - .2); SHOW(tl, lInside, tInside + .3);
     tl.to(dot, { opacity: 1, duration: .2 }, tNot); tl.to(dot, { attr: { cx: DX - 80, cy: 230 }, duration: 1.1, ease: 'power1.inOut' }, tNot + .1); POPT(tl, xNot, tNot + 1); tl.to(dot, { opacity: 0, duration: .3 }, tNot + 1.2); SHOW(tl, lNot, tNot + .2);
@@ -534,7 +534,7 @@
     upd();
     const lFound = lab(svg, 500, 80, '不是我们找到神，是神找到了我们', { s: 28, c: GOLD });
     man.show(tl, t0 - .2, .7); man.breathe(tl, t0, tSeek + 8);
-    man.pose(tl, t0, { a1: 100, e1: 10 }, .4); man.walk(tl, t0 + .3, 560, 1.4, { stride: 36 }); man.walk(tl, t0 + 1.9, 470, 1, { stride: 36 }); SHOW(tl, lSeek, t0 + .4);
+    man.pose(tl, t0, { a1: 100, e1: 10 }, .4); man.walk(tl, t0 + .3, 560, 1.4, { stride: 36 }); man.walk(tl, t0 + 1.9, 470, 1, { stride: 36 }); SHOW(tl, lSeek, OPT(AT, s, 'seekl', t0 + .4));
     // 灯灭了，坐下来
     tl.to(lamp, { opacity: .2, duration: .5 }, tFound - .9); man.pose(tl, tFound - .6, 'hugKnees', .7); man.face(tl, tFound - .4, 'sad');
     tl.to(lSeek, { opacity: 0, duration: .4 }, tFound - .3);
@@ -565,7 +565,7 @@
     w1.show(tl, t0 - .2, .7); w2.show(tl, t0, .7); w1.breathe(tl, t0, tBaby + 6); w2.breathe(tl, t0, tBaby + 6);
     tl.to(l1, { opacity: .8, duration: .8 }, t0); tl.to(cr, { opacity: 1, duration: .6 }, t0 + .3); tl.to(bg, { opacity: 1, duration: .6 }, t0 + .4);
     tl.fromTo(curtain, { opacity: 0, scaleY: .1, transformOrigin: '50% 0%' }, { opacity: 1, scaleY: 1, duration: .8, immediateRender: false }, tHide); tl.to(l1, { opacity: .15, duration: .8 }, tHide + .2);
-    SHOW(tl, lHide, tHide + .2); w1.face(tl, tHide + .5, 'worry'); w2.face(tl, tHide + .6, 'frown');
+    SHOW(tl, lHide, OPT(AT, s, 'hidel', tHide + .2)); w1.face(tl, tHide + .5, 'worry'); w2.face(tl, tHide + .6, 'frown');
     tl.to(l2, { opacity: .95, duration: .9 }, tShow - .2); tl.to(beam, { opacity: 1, duration: .8 }, tShow); tl.to(l2._rays, { rotation: 20, svgOrigin: `${LX2} ${LY2}`, duration: 14, ease: 'none' }, tShow);
     SHOW(tl, lShow, tShow + .3); bb.face && bb.face(tl, tShow + .5, 'laugh'); hearts(tl, svg, 690, GY - 150, tShow + .8, 3, { s: 9, c: GOLD });
     sparkle(tl, svg, 690, GY - 110, tBaby, { r: 40 });
@@ -593,15 +593,15 @@
     const kn = person(svg, { x: 790, y: GY, h: 205, op: 0, f: -1 }); kn.face(tl, 0, 'look', .01);
     const beam = mk('path', { d: `M${CX + 40},${CY - 20} Q${640},${CY - 140} ${780},${GY - 210}`, fill: 'none', stroke: 'rgba(255,226,160,.55)', 'stroke-width': 26, 'stroke-linecap': 'round', opacity: 0 }, svg);
     const aura = mk('ellipse', { cx: 790, cy: GY - 90, rx: 80, ry: 120, fill: 'rgba(255,226,160,.14)', stroke: 'rgba(255,226,160,.5)', 'stroke-width': 2, opacity: 0 }, svg);
-    const lTrust = lab(svg, 790, GY + 38, '把自己的生命交托给祂', { s: 26, c: GOLD });
-    tl.to([stand, glass, tag], { opacity: 1, duration: .7 }, t0 - .3); tl.to(light, { opacity: .9, duration: .8 }, t0 - .2); tl.to(light._rays, { rotation: 18, svgOrigin: `${CX} ${CY + 10}`, duration: 16, ease: 'none' }, t0);
-    sch.show(tl, t0, .7); sch.breathe(tl, t0, tTrust + 8); SHOW(tl, lWin, t0 + .4);
+    const lTrust = lab(svg, 790, GY + 38, '真正地信靠神', { s: 26, c: GOLD });
+    tl.to([stand, glass], { opacity: 1, duration: .7 }, t0 - .3); tl.to(tag, { opacity: 1, duration: .5 }, OPT(AT, s, 'tagl', t0 - .3)); tl.to(light, { opacity: .9, duration: .8 }, t0 - .2); tl.to(light._rays, { rotation: 18, svgOrigin: `${CX} ${CY + 10}`, duration: 16, ease: 'none' }, t0);
+    sch.show(tl, t0, .7); sch.breathe(tl, t0, tTrust + 8); SHOW(tl, lWin, OPT(AT, s, 'winl', t0 + .4));
     [tAttr, tSize, tDoct].forEach((t, i) => { tl.to(notes[i], { opacity: 1, duration: .4 }, t + .1); sch.gesture(tl, t, .9, .4); });
     // 描述得再准确，也不等于信靠：他还在玻璃外面
     tl.to(lWin, { opacity: 0, duration: .4 }, tBut - .2); SHOW(tl, lBut, tBut); sch.face(tl, tBut + .3, 'neutral'); tl.to(notes, { opacity: .45, duration: .6 }, tBut + .5);
     // 交托：右边一个人跪下来，光从柜子里出来落到他身上
     kn.show(tl, tTrust - 1.2, .7); kn.breathe(tl, tTrust - 1, tTrust + 8); kn.pose(tl, tTrust - .4, 'kneelUp', .8, { a1: 120, e1: 20, a2: 110, e2: 24 });
     tl.to(beam, { opacity: 1, duration: 1 }, tTrust); tl.to(aura, { opacity: 1, duration: .8 }, tTrust + .6); kn.face(tl, tTrust + .6, 'happy');
-    tl.to(lBut, { opacity: 0, duration: .4 }, tTrust - .2); SHOW(tl, lTrust, tTrust + .4); hearts(tl, svg, 790, GY - 230, tTrust + 1, 3, { s: 10, c: GOLD });
+    tl.to(lBut, { opacity: 0, duration: .4 }, tTrust - .2); SHOW(tl, lTrust, OPT(AT, s, 'trustl', tTrust + .4)); hearts(tl, svg, 790, GY - 230, tTrust + 1, 3, { s: 10, c: GOLD });
   };
 })();

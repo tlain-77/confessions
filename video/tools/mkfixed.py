@@ -63,4 +63,5 @@ if corr is None or todo:
     print(len(todo), '段有出入' + ('' if corr is None else '（没有写进 CORR，先照识别结果）'))
 if corr is not None:
     lines = [l.replace("'", '') for l in lines]                 # 讲稿里引文中的单引号（'……'）字幕里不要
+    lines = [re.sub('“+', '“', re.sub('”+', '”', l)) for l in lines]   # 段落开头的引号有时会重复（识别结果里带一个、讲稿里又补一个）
     open(out_path, 'w', encoding='utf-8').write('\n'.join(lines) + '\n'); print(len(lines), '行 →', out_path)

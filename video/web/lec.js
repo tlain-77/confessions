@@ -151,6 +151,7 @@ window.lecture = async function (o = {}) {
       } else if (it.anim || it.ill) {
         // 图解：容器在里面最早的那一样出来之前一点点出现（不要等到整个图解的“重点”才一起冒出来）
         let t1 = at; if (it.ill) (it.items || []).forEach(x => { t1 = Math.min(t1, AT(Array.isArray(x) ? x[2] : x.at)); });
+        if (it.enter !== undefined) t1 = Math.min(t1, AT(it.enter));   // 动画里有“开头先出场”的东西（enter）：容器跟着提前出来
         IN(el, Math.max(a + 0.05, t1 - 0.4), { y: 8, d: 0.9, blur: 2 }); it._replay(tl);
       } else if (it.rows) {
         [...el.children].forEach((r, j) => { IN(r.querySelector('i'), AT(it.rows[j][2]), { y: 10, d: 0.9 }); IN(r.querySelector('b'), AT(it.rows[j][3]), { y: 10, d: 0.9, blur: 3 }); });
