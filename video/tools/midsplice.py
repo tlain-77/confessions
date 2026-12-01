@@ -151,7 +151,8 @@ for ka, kb, f in new:
 if prev < N: L.append(f"file '{src}'\ninpoint {prev / FPS:.6f}\n")
 open(lst, 'w').write(''.join(L))
 tmp = A.dst + '.tmp.mp4'
-run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-auto_convert', '0', '-i', lst, '-i', A.src, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', tmp])
+# -copyts：照原片的时间戳写（不然 ffmpeg 会为了声音开头的 AAC 预读把整条视频往后挪 21 毫秒）
+run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-auto_convert', '0', '-i', lst, '-i', A.src, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-copyts', '-movflags', '+faststart', tmp])
 
 # 5) 核对
 assert extradata(tmp) == A0, '新成片参数头不对'
