@@ -65,6 +65,50 @@ def x264opts(path):
     return next((o for o in found if o.get('rc') == '2pass'), found[0])
 
 
+
+def init_qp(avcc):
+    """avcC 里 PPS 的 pic_init_qp（两遍编码时 x264 按整段计划的平均 QP 定这个值，所以分段重编可能差 1）"""
+    n = avcc[5] & 31; i = 6
+    for _ in range(n): i += 2 + int.from_bytes(avcc[i:i + 2], 'big')
+    ln = int.from_bytes(avcc[i + 1:i + 3], 'big'); nal = avcc[i + 3:i + 3 + ln]
+    rb, z = bytearray(), 0
+    for b in nal[1:]:
+        if z >= 2 and b == 3: z = 0; continue
+        rb.append(b); z = z + 1 if b == 0 else 0
+    bits = ''.join(f'{b:08b}' for b in rb); pos = 0
+    def u(k):
+        nonlocal pos; v = int(bits[pos:pos + k], 2); pos += k; return v
+    def ue():
+        nonlocal pos; z = 0
+        while bits[pos] == '0': z += 1; pos += 1
+        pos += 1; return (1 << z) - 1 + (u(z) if z else 0)
+    def se():
+        k = ue(); return (k + 1) // 2 if k % 2 else -(k // 2)
+    ue(); ue(); u(1); u(1); assert ue() == 0; ue(); ue(); u(1); u(2)
+    return 26 + se()
+
+
+def match_pps(base, tail, pl, br):
+    """两遍编码时 PPS 的初始 QP 由第一遍定（第一遍码率越高、QP 越低），跟第二遍的目标码率无关。
+    所以：第一遍的码率从这一段的码率开始试，每试一次只编第二遍的一帧看参数头；QP 高了加码率、低了减（对半找），
+    直到参数头跟原片逐字节一样。第二遍正式编码还是用这一段原来的码率 br。"""
+    t = f'{W}/probe.mp4'; want = init_qp(A0); lo = hi = None; b1 = br
+    for _ in range(20):
+        run(base + ['-b:v', f'{b1}k', '-pass', '1', '-passlogfile', pl] + tail + ['-f', 'null', '/dev/null'])
+        run(base + ['-b:v', f'{br}k', '-pass', '2', '-passlogfile', pl, '-frames:v', '1'] + tail + [t])
+        e = extradata(t); os.remove(t)
+        if e == A0: return b1
+        q = init_qp(e)
+        if q == want: raise SystemExit(f'参数头除了初始 QP 还有别的不同：{e.hex()} / {A0.hex()}')
+        if q > want: lo = b1
+        else: hi = b1
+        nb = int((lo * hi) ** .5) if lo and hi else int(b1 * 1.15 ** (q - want))
+        print(f'    初始 QP {q}（原片 {want}），第一遍码率 {b1}k → {nb}k', flush=True)
+        if nb in (lo, hi, b1): break
+        b1 = nb
+    raise SystemExit('调第一遍码率也对不上参数头')
+
+
 O = x264opts(A.src)
 N = nframes(A.src); A0 = extradata(A.src)
 P = packets(A.src)
@@ -127,7 +171,7 @@ for i, (ka, kb, chg) in enumerate(segs):
             br = sum(size_at.get(j, 0) for j in range(ka, kb)) * 8 / ((kb - ka) / FPS) / 1000
             br = max(600, min(int(O.get('vbv_maxrate', 7000)) * 0.9, br))
             pl = f'{W}/p_{ka}'
-            run(base + ['-b:v', f'{int(br)}k', '-pass', '1', '-passlogfile', pl] + tail + ['-f', 'null', '/dev/null'])
+            match_pps(base, tail, pl, int(br))      # 第一遍（码率调到参数头跟原片一样）
             run(base + ['-b:v', f'{int(br)}k', '-pass', '2', '-passlogfile', pl] + tail + [f])
             for x in os.listdir(W):
                 if x.startswith(f'p_{ka}'): os.remove(f'{W}/{x}')

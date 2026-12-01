@@ -16,11 +16,11 @@ py = lambda c: lazy_pinyin(c)[0] if re.match(r'[一-鿿]', c) else c
 segs = [s['text'] for s in rec['segments']]
 A = [(si, c) for si, s in enumerate(segs) for c in s if isw(c)]
 # 讲稿：带标点的全文 P（用 sub，引号换成中文的），每个字在 P 里的位置
-P = ''; B = []; BP = []
+P = ''; B = []; BP = []; q = 0          # 引号整篇连续配对（一段引文可能跨好几句讲稿）
 for cue in spec['cues']:
     sub = cue['sub']; say_w = [c for c in cue['say'] if isw(c)]
     if [c for c in sub if isw(c)] != say_w: sub = cue['say']
-    q = 0; s2 = ''
+    s2 = ''
     for c in sub:
         if c == '"': s2 += '“' if q == 0 else '”'; q ^= 1
         else: s2 += c

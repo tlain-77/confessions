@@ -39,7 +39,7 @@
     for (let i = 0; i < n; i++) { const xa = x0 + i * L; d += ` Q${(xa + L * .25).toFixed(1)},${(y - a * (i % 2 ? -1 : 1) * Math.cos(ph)).toFixed(1)} ${(xa + L * .5).toFixed(1)},${y} T${(xa + L).toFixed(1)},${y}`; }
     return d; };
 
-  // ── 翻开相册：一个人坐着翻开一本相册，指着一张照片（照片里是一个刚会说话的小孩，冒出一个小气泡）：“你看，这是我刚会说话的时候。”
+  // ── 翻开相册：一个人坐着翻开一本相册，指着一张照片（照片里是一个刚会说话的小孩，冒出一个小气泡）：“你看，这是我刚在学说话的时候。”
   A.album8 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380;
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
@@ -51,7 +51,7 @@
     const kidP = person(ph, { x: 626, y: 304, h: 46, kind: 'child', hair: true }); kidP.face(tl, 0, 'talkh', .01);
     const mini = bubble(ph, 662, 262, 34, 20, 640, 272, { t: '妈', s: 12, c: GOLD, tc: GOLD }); gsap.set(mini, { opacity: 1 });
     const [ox, oy] = [470, 268]; [0, 1].forEach(i => mk('rect', { x: ox + i * 46, y: oy + (i % 2) * 6, width: 38, height: 30, rx: 2, fill: 'rgba(242,227,194,.08)', stroke: '#8f8270', 'stroke-width': 1.6 }, bk));
-    const say = bubble(svg, 330, 110, 330, 60, 350, 166, { t: '你看，这是我刚会说话的时候', s: 22, c: WARM, tc: WARM });
+    const say = bubble(svg, 310, 110, 370, 60, 350, 166, { t: '你看，这是我刚在学说话的时候', s: 22, c: WARM, tc: WARM });
     p.show(tl, tE - .4, .7); on(tl, bk, tE - .2, .6); on(tl, ph, t0 + .4, .6); p.breathe(tl, t0, tP + 6);
     p.pose(tl, tP - .3, { a1: 30, e1: 20, a2: 40, e2: 76, head: 10 }, .4); POP(tl, say, tP); p.talk(tl, tP, 1.6, 'talkh');
     tl.to(ph, { scale: 1.08, svgOrigin: '635 279', duration: .4, yoyo: true, repeat: 1 }, tP + .3);
@@ -72,11 +72,11 @@
     const st = pen(svg, `M626,${GY - 76} Q560,${GY - 150} 484,${GY - 138}`, { c: BADL, w: 2, go: .2 }); gsap.set(st._p || st, { strokeDasharray: '5 7' }); hide(st);
     const light = glow(svg, 520, 60, 120, { rays: 10, a: .7, ray: .2 });
     const lJ = lab(svg, 500, 80, '嫉妒，比语言还早', { s: 28, c: BADL }), lP = lab(svg, 500, GY + 34, '那么小的身体，什么都齐全', { s: 26, c: GOLD });
-    const lAsk = lab(svg, 500, GY + 34, '何时何地，你的仆人曾是无罪的？', { s: 26, c: LIGHT }), lDrop = lab(svg, 500, GY + 34, '这一段，我就撇开了吧', { s: 26, c: SOFT });
+    const lAsk = lab(svg, 500, GY + 34, '何时何地，你的仆人曾是无罪的？', { s: 26, c: LIGHT }), lDrop = lab(svg, 500, GY + 34, '这一段，我们就撇开了吧', { s: 26, c: SOFT });
     nurse.show(tl, tE - .4, .7); b2.show(tl, tE - .2, .6); nurse.breathe(tl, t0, tDrop + 5);
     tl.to(ash, { opacity: 1, duration: 1 }, t0 + 1); b2.face(tl, t0 + 1.2, 'angry'); drawOn(tl, st, t0 + 1.4, .6);
     SHOW(tl, lJ, tJ); fadeOut(tl, [lJ, st], tP - .3, .3);
-    tl.to(light, { opacity: 1, duration: 1.2 }, tP); tl.to(ash, { opacity: 0, duration: .8 }, tP + .2); b2.face(tl, tP + .3, 'content'); SHOW(tl, lP, tP + .3);
+    tl.to(light, { opacity: 1, duration: 1.2 }, tP); tl.to(ash, { opacity: 0, duration: .8 }, tP + .2); b2.face(tl, tP + .3, 'content'); SHOW(tl, lP, OPT(AT, s, 'small', tP + .3));
     fadeOut(tl, lP, tAsk - .3, .3); SHOW(tl, lAsk, tAsk);
     fadeOut(tl, lAsk, tDrop - .3, .3); SHOW(tl, lDrop, tDrop); tl.to([nurse.outer, b2.outer], { opacity: .35, duration: 1.6 }, tDrop + .3);
   };
@@ -87,14 +87,14 @@
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
     const t0 = AT(s.at), tBook = OPT(AT, s, 'book', t0 + 2.5), tOpen = OPT(AT, s, 'open', tBook + 2);
     const closed = g0(svg); mk('rect', { x: cx - 110, y: cy - 150, width: 220, height: 300, rx: 6, fill: 'rgba(40,34,30,.9)', stroke: '#d9c9a8', 'stroke-width': 2.6 }, closed);
-    text(closed, cx, cy - 40, '哲学研究', { s: 38, c: GOLD, font: 'Noto Serif SC', wt: 500, ls: '0.2em' }); text(closed, cx, cy + 20, '维特根斯坦', { s: 24, c: SOFT }); text(closed, cx, cy + 110, '1953', { s: 22, c: SOFT, font: 'Cormorant Garamond' });
+    const ttl = g0(svg), nmg = g0(svg); text(ttl, cx, cy - 40, '哲学研究', { s: 38, c: GOLD, font: 'Noto Serif SC', wt: 500, ls: '0.2em' }); text(nmg, cx, cy + 20, '维特根斯坦', { s: 24, c: SOFT }); text(ttl, cx, cy + 110, '1953', { s: 22, c: SOFT, font: 'Cormorant Garamond' });
     const open = g0(svg);
     mk('path', { d: `M${cx},${cy - 140} Q${cx - 120},${cy - 160} ${cx - 280},${cy - 140} L${cx - 280},${cy + 150} Q${cx - 120},${cy + 130} ${cx},${cy + 150} Q${cx + 120},${cy + 130} ${cx + 280},${cy + 150} L${cx + 280},${cy - 140} Q${cx + 120},${cy - 160} ${cx},${cy - 140} Z M${cx},${cy - 140} L${cx},${cy + 150}`, fill: 'rgba(246,239,224,.1)', stroke: '#d9c9a8', 'stroke-width': 2.4 }, open);
     text(open, cx - 140, cy - 96, '§ 1', { s: 26, c: GOLD, font: 'Cormorant Garamond' });
     ['奥古斯丁《忏悔录》', '第一卷 · 第八章：', '“听到别人指称一件', '东西……我便记下来”'].forEach((t, i) => text(open, cx - 140, cy - 46 + i * 44, t, { s: 23, c: i < 2 ? SOFT : LIGHT }));
     [0, 1, 2, 3, 4, 5].forEach(i => mk('path', { d: `M${cx + 40},${cy - 90 + i * 40} L${cx + 240},${cy - 90 + i * 40}`, stroke: '#6f6658', 'stroke-width': 2 }, open));
-    on(tl, closed, Math.min(tE - .4, tBook - .5), .7);
-    tl.to(closed, { opacity: 0, duration: .5 }, tOpen); on(tl, open, tOpen + .2, .7);
+    on(tl, closed, Math.min(tE - .4, tBook - .5), .7); on(tl, nmg, OPT(AT, s, 'name', tBook - 1), .5); on(tl, ttl, tBook, .5);
+    tl.to([closed, nmg, ttl], { opacity: 0, duration: .5 }, tOpen); on(tl, open, tOpen + .2, .7);
   };
 
   // ── 第一个画面：一列火车。我是乘客，火车从“婴儿站”开出来，开到“童年站”
@@ -105,8 +105,8 @@
     const track = pen(svg, `M40,${GY + 22} L960,${GY + 22}`, { c: '#8f8270', w: 2.4, go: .15 }); hide(track);
     const sleepers = mk('g', { opacity: 0 }, svg); for (let x = 50; x < 960; x += 34) mk('path', { d: `M${x},${GY + 18} L${x + 14},${GY + 30}`, stroke: '#6f6658', 'stroke-width': 2 }, sleepers);
     const post = (x, t) => { const g = g0(svg); mk('path', { d: `M${x},${GY + 18} L${x},${GY - 110}`, stroke: '#bfae92', 'stroke-width': 3 }, g);
-      mk('rect', { x: x - 70, y: GY - 150, width: 140, height: 44, rx: 6, fill: 'rgba(14,13,16,.85)', stroke: '#d9c9a8', 'stroke-width': 2 }, g); text(g, x, GY - 119, t, { s: 26, c: LIGHT }); return g; };
-    const pA = post(140, '婴儿站'), pB = post(820, '童年站');
+      mk('rect', { x: x - 70, y: GY - 150, width: 140, height: 44, rx: 6, fill: 'rgba(14,13,16,.85)', stroke: '#d9c9a8', 'stroke-width': 2 }, g); const tx = g0(svg); text(tx, x, GY - 119, t, { s: 26, c: LIGHT }); return [g, tx]; };
+    const [pA, nA] = post(140, '婴儿站'), [pB, nB] = post(820, '童年站');
     const car = mk('g', { opacity: 0 }, svg), cm = mover(car, 150, GY);
     mk('rect', { x: -110, y: -80, width: 220, height: 80, rx: 10, fill: 'rgba(205,191,163,.18)', stroke: '#d9c9a8', 'stroke-width': 2.6 }, car);
     [-74, -4].forEach(x => mk('rect', { x, y: -66, width: 56, height: 34, rx: 4, fill: 'rgba(242,227,194,.12)', stroke: '#bfae92', 'stroke-width': 2 }, car));
@@ -114,7 +114,7 @@
     mk('circle', { cx: -46, cy: -53, r: 9, fill: 'none', stroke: LIGHT, 'stroke-width': 2.2 }, car); mk('path', { d: 'M-46,-44 L-46,-32 M-56,-36 L-36,-36', stroke: LIGHT, 'stroke-width': 2.2 }, car);   // 窗里的乘客（我）
     const smoke = mk('g', { opacity: 0 }, car); [[90, -96, 10], [110, -116, 14], [134, -138, 18]].forEach(([x, y, r]) => mk('circle', { cx: x, cy: y, r, fill: 'rgba(200,200,200,.14)', stroke: '#9a948a', 'stroke-width': 1.6 }, smoke));
     const lFrom = lab(svg, 500, 80, '火车从“婴儿站”开出来', { s: 26, c: WARM }), lMe = lab(svg, 500, 80, '是我离开了那里，到了这里', { s: 26, c: GOLD });
-    on(tl, [track, sleepers, pA, pB], tE - .4, .6); tl.to(car, { opacity: 1, duration: .6 }, tE - .2);
+    on(tl, [track, sleepers, pA, pB], tE - .4, .6); on(tl, nA, OPT(AT, s, 'aName', tFrom + .5), .4); on(tl, nB, OPT(AT, s, 'bName', tTo + .5), .4); tl.to(car, { opacity: 1, duration: .6 }, tE - .2);
     SHOW(tl, lFrom, tFrom); on(tl, smoke, tFrom, .4);
     cm.to(tl, tFrom + .2, Math.max(1.6, tTo - tFrom + .8), { x: 790 }, 'power1.inOut');
     tl.to(smoke, { x: -30, duration: .8, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tFrom + .2);
@@ -171,7 +171,7 @@
     const b = baby(stuff, { x: 500, y: GY - 40, r: 14, face: 'sleep' });
     const kid = person(svg, { x: 860, y: GY, h: 190, op: 0, f: -1, hair: true });
     const big = bigX(svg, 500, GY - 130, 120);
-    const lName = lab(svg, 500, 60, '一个叫“过去”的仓库？', { s: 26, c: WARM }), lBack = lab(svg, 500, 60, '等我们哪天回去看？', { s: 26, c: WARM }), lNot = lab(svg, 500, GY + 34, '没有这样的地方', { s: 26, c: BADL });
+    const lName = lab(svg, 500, 60, '一个叫“过去”的仓库？', { s: 26, c: WARM }), lBack = lab(svg, 500, 60, '等哪天我们回去看？', { s: 26, c: WARM }), lNot = lab(svg, 500, GY + 34, '没有这样的地方', { s: 26, c: BADL });
     on(tl, wh, tE - .3, .7); on(tl, stuff, t0, .6); SHOW(tl, lName, tName); on(tl, sign, tName, .5);
     fadeOut(tl, lName, tBack - .3, .3); SHOW(tl, lBack, tBack); kid.show(tl, tBack, .5); kid.walk(tl, tBack, 700, 1.2);
     fadeOut(tl, lBack, tNot - .3, .3); tl.to(big, { opacity: 1, duration: .4 }, tNot); SHOW(tl, lNot, tNot + .1); tl.to([wh, sign, stuff], { opacity: .25, duration: 1 }, tNot + .3); kid.face(tl, tNot + .2, 'sad');
@@ -195,7 +195,7 @@
     }
     // 前面的音：唱过就散了（第一句的三个音在“最后一个音”之前已经淡掉）
     notes.slice(0, 6).forEach((n, i) => tl.to(n, { opacity: 0, y: -40, duration: 1.2, ease: 'sine.in' }, t0 + (i + 2.2) * span / (N - 1)));
-    const lFirst = lab(svg, 500, GY + 34, '第一句的那几个音，去哪里了？', { s: 26, c: WARM }), lGone = lab(svg, 500, GY + 34, '它们就是不在了', { s: 26, c: COOL });
+    const lFirst = lab(svg, 500, GY + 34, '第一句的那几个音，去哪里了？', { s: 26, c: WARM }), lGone = lab(svg, 500, GY + 34, '它就是不在了', { s: 26, c: COOL });
     const ghost = [0, 1, 2].map(i => { const e = note(svg, 330 + i * 64, 140 + (i % 3) * 36, 36, 'rgba(242,227,194,.35)'); return e; });
     SHOW(tl, lFirst, tFirst); tl.to(ghost, { opacity: 1, duration: .5, stagger: .2 }, tFirst + .2); tl.to(ghost, { opacity: 0, duration: 1.4, stagger: .2 }, tFirst + 1.4);
     fadeOut(tl, lFirst, tGone - .3, .3); SHOW(tl, lGone, tGone);
@@ -237,8 +237,8 @@
     const send = g0(svg); [0, 1].forEach(i => { const gp = person(send, { x: 880 + i * 60, y: 160, h: 90, f: -1, hair: i === 1, beard: i === 0 }); }); mk('path', { d: 'M780,120 Q840,90 860,110', fill: 'none', stroke: COOL, 'stroke-width': 2, 'stroke-dasharray': '4 6' }, send);
     const lSend = lab(svg, 870, 228, '发给爷爷奶奶', { s: 22, c: SOFT });
     dad.show(tl, tE - .4, .7); mom.show(tl, tE - .3, .7); b.show(tl, tE - .3, .6); dad.breathe(tl, t0, tSend + 5); mom.breathe(tl, t0, tSend + 5);
-    dad.pose(tl, t0, 'point', .4); POP(tl, bD, t0 + .1); dad.talk(tl, t0 + .1, 1.6, 'talkh');
-    mom.pose(tl, tMom, 'point', .4); POP(tl, bM, tMom + .1); mom.talk(tl, tMom + .1, 1.6, 'talkh');
+    const tPa = OPT(AT, s, 'callpa', t0 + .1); dad.pose(tl, t0, 'point', .4); POP(tl, bD, tPa); dad.talk(tl, tPa, 1.6, 'talkh');
+    const tMm = OPT(AT, s, 'callma', tMom + .1); mom.pose(tl, tMom, 'point', .4); POP(tl, bM, tMm); mom.talk(tl, tMm, 1.6, 'talkh');
     b.to(tl, tLook, .4, { head: -18 }); b.to(tl, tLook + .8, .4, { head: 18 }); b.to(tl, tLook + 1.6, .3, { head: 0 });
     UNPOP(tl, bD, tMa - .3); UNPOP(tl, bM, tMa - .3); b.face(tl, tMa, 'wow'); POP(tl, ma, tMa);
     dad.face(tl, tCheer, 'laugh'); mom.face(tl, tCheer, 'laugh'); dad.pose(tl, tCheer, 'up', .4); mom.pose(tl, tCheer, 'up', .4); dad.hop(tl, tCheer + .1, 12, 2); mom.hop(tl, tCheer + .2, 12, 2); b.face(tl, tCheer + .3, 'laugh');
@@ -273,13 +273,13 @@
     const ticks = mk('g', { opacity: 0 }, svg); [0, 1, 2, 3, 4, 5].forEach(i => { const x = 140 + i * 140; mk('path', { d: `M${x},${GY - 8} L${x},${GY + 8}`, stroke: '#8f8270', 'stroke-width': 2 }, ticks); text(ticks, x, GY + 40, `${i} 岁`, { s: 22, c: SOFT }); });
     const fog = mk('rect', { x: 120, y: GY - 120, width: 450, height: 110, rx: 30, fill: 'rgba(160,160,170,.12)', opacity: 0 }, svg);
     const spark = glow(svg, 560, GY - 60, 34, { a: .9 }), spark2 = glow(svg, 700, GY - 70, 30, { a: .9 }), spark3 = glow(svg, 820, GY - 56, 30, { a: .9 });
-    const lAge = lab(svg, 690, GY - 140, '最早的记忆：三四岁，会说话以后', { s: 24, c: GOLD }), lFog = lab(svg, 340, GY - 140, '想不起来了', { s: 22, c: SOFT });
+    const lAge = lab(svg, 690, GY - 140, '最早的记忆：三四岁，学说话以后', { s: 24, c: GOLD }), lFog = lab(svg, 340, GY - 140, '想不起来了', { s: 22, c: SOFT });
     const bots = [520, 640, 760].map(x => { const g = mk('g', { opacity: 0, transform: `translate(${x},150) scale(1.3)` }, svg); BOTTLE(g); return g; });
     const lBot = lab(svg, 640, 72, '话语像瓶子，把日子装起来', { s: 24, c: GOLD });
     const water = pen(svg, `M300,110 C280,160 330,190 260,240 C200,280 280,300 220,${GY - 20}`, { c: COOL, w: 4, go: .3 }); hide(water);
     const lFlow = lab(svg, 300, 72, '没装进瓶子的水，流走了', { s: 24, c: COOL });
     tl.set(axis, { opacity: 1 }, tE - .4); DRAW(tl, axis, tE - .4, 1); on(tl, ticks, t0, .6);
-    on(tl, fog, tAge - .4, .8); SHOW(tl, lFog, tAge - .2); on(tl, [spark, spark2, spark3], tAge, .5); tl.to([spark, spark2, spark3], { opacity: .7, duration: .5, yoyo: true, repeat: 5 }, tAge + .5); SHOW(tl, lAge, tAge + .2);
+    const tFg = OPT(AT, s, 'forget', tAge - .2); on(tl, fog, tFg - .2, .8); SHOW(tl, lFog, tFg); on(tl, [spark, spark2, spark3], tAge, .5); tl.to([spark, spark2, spark3], { opacity: .7, duration: .5, yoyo: true, repeat: 5 }, tAge + .5); SHOW(tl, lAge, tAge + .2);
     fadeOut(tl, [lAge, lFog], tBot - .3, .3); tl.to(bots, { opacity: 1, duration: .5, stagger: .25 }, tBot); SHOW(tl, lBot, tBot + .1);
     drawOn(tl, water, tFlow, 1.4); SHOW(tl, lFlow, tFlow + .2);
   };
@@ -290,16 +290,16 @@
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
     const t0 = AT(s.at), tKid = OPT(AT, s, 'kid', t0 + 2.5), tAd = OPT(AT, s, 'adult', tKid + 2.5), tTen = OPT(AT, s, 'ten', tAd + 1.5);
     ground(svg, 60, 460, GY, { a: .34 }); ground(svg, 540, 940, GY, { a: .34 });
-    const board = g0(svg); mk('rect', { x: 100, y: 90, width: 320, height: 150, rx: 6, fill: 'rgba(30,44,36,.85)', stroke: '#bfae92', 'stroke-width': 2.4 }, board); text(board, 260, 150, '语法课', { s: 30, c: LIGHT }); text(board, 260, 200, '主语 · 谓语 · 宾语', { s: 22, c: SOFT });
+    const board = g0(svg); mk('rect', { x: 100, y: 90, width: 320, height: 150, rx: 6, fill: 'rgba(30,44,36,.85)', stroke: '#bfae92', 'stroke-width': 2.4 }, board); const bTx = g0(svg); text(bTx, 260, 150, '语法课', { s: 30, c: LIGHT }); text(bTx, 260, 200, '主语 · 谓语 · 宾语', { s: 22, c: SOFT });
     const noX = bigX(svg, 260, 165, 60);
     const kid = person(svg, { x: 260, y: GY, h: 150, kind: 'child', hair: true, op: 0 }); kid.face(tl, 0, 'talkh', .01);
     const kb = [bubble(svg, 190, 190, 150, 52, 240, 260, { t: '妈妈，我要', s: 22, c: WARM, tc: WARM }), bubble(svg, 330, 140, 170, 52, 280, 254, { t: '那个红的！', s: 22, c: WARM, tc: WARM })];
     const ad = person(svg, { x: 740, y: GY, h: 220, op: 0 }); ad.face(tl, 0, 'worry', .01); ad.pose(tl, 0, { a1: 30, e1: 110, a2: 30, e2: 110, head: 16 }, .01);
     const bookE = g0(svg); mk('rect', { x: 700, y: 236, width: 80, height: 56, rx: 3, fill: 'rgba(20,18,16,.85)', stroke: COOL, 'stroke-width': 2 }, bookE); text(bookE, 740, 272, 'ABC', { s: 20, c: COOL, font: 'Cormorant Garamond' });
     const ab = bubble(svg, 760, 130, 210, 56, 760, 196, { t: 'H… Hel… lo?', s: 24, c: COOL, tc: COOL, font: 'Cormorant Garamond' });
-    const lKid = lab(svg, 260, GY + 34, '三岁：一口很溜的母语', { s: 24, c: WARM }), lTen = lab(svg, 740, GY + 34, '学了十年，还说不利索', { s: 24, c: COOL });
-    on(tl, board, tE - .4, .6); tl.to(noX, { opacity: 1, duration: .4 }, t0 + .6);
-    kid.show(tl, tKid - .5, .6); fadeOut(tl, [board, noX], tKid - .4, .4); POP(tl, kb[0], tKid); POP(tl, kb[1], tKid + .9); kid.talk(tl, tKid, 2, 'talkh'); kid.hop(tl, tKid + .3, 8, 2); SHOW(tl, lKid, tKid + .2);
+    const lKid = lab(svg, 260, GY + 34, '三岁：一口很流利的母语', { s: 24, c: WARM }), lTen = lab(svg, 740, GY + 34, '学了十年，还说不利索', { s: 24, c: COOL });
+    const tG = OPT(AT, s, 'gram', t0 + .3); on(tl, board, tE - .4, .6); on(tl, bTx, tG, .5); tl.to(noX, { opacity: 1, duration: .4 }, tG + .9);
+    kid.show(tl, tKid - .5, .6); fadeOut(tl, [board, bTx, noX], tKid - .4, .4); POP(tl, kb[0], tKid); POP(tl, kb[1], tKid + .9); kid.talk(tl, tKid, 2, 'talkh'); kid.hop(tl, tKid + .3, 8, 2); SHOW(tl, lKid, OPT(AT, s, 'fluent', tKid + .2));
     ad.show(tl, tAd - .4, .6); on(tl, bookE, tAd - .3, .5); POP(tl, ab, tAd + .3); ad.talk(tl, tAd + .3, 1.6, 'talk'); ad.sweat(tl, tTen, 1.6); SHOW(tl, lTen, tTen);
   };
 
@@ -347,7 +347,7 @@
     const no = [0, 1, 2].map(() => X(svg, 0, 0, 34)), names = ['水？', '玩具？', '饼干？'];
     const lBird = lab(svg, 500, 70, '原来是一只小鸟落在窗台上', { s: 26, c: GOLD });
     on(tl, win, tE - .4, .6); kid.show(tl, tE - .3, .6); mom.show(tl, tE - .3, .6); mom.breathe(tl, t0, tBird + 6);
-    kid.pose(tl, t0, 'point', .4); kid.turn(tl, t0, 1, .01); POP(tl, aa, t0 + .2); kid.talk(tl, t0 + .2, 1.4, 'talk');
+    const tAh = OPT(AT, s, 'ah', t0 + .2); kid.pose(tl, t0, 'point', .4); kid.turn(tl, t0, 1, .01); POP(tl, aa, tAh); kid.talk(tl, tAh, 1.4, 'talk');
     [tW, tT, tC].forEach((t, i) => {
       const it = items[i], x = 430, y = GY - 120;
       mom.pose(tl, t - .1, 'give', .4); mom.walk(tl, t - .4, 340, .4);
@@ -361,7 +361,7 @@
     mom.face(tl, tBird + .3, 'laugh'); kid.face(tl, tBird + .6, 'happy');
   };
 
-  // ── 诗篇三十八篇：一个人心里一团乱线（很多话），说出来就变了样（别人听了皱眉、摊手）；最深的那一点说不出来 → 上面的光把那些叹息都接住了：人听不懂的，神听得懂
+  // ── 诗篇三十八篇：一个人心里一团乱线（很多话），说出来就变了样（别人听了皱眉、摊手）；最深的那一点说不出来 → 上面的光把那些叹息都接住了：人听不懂的，神都能听懂
   A.sighs = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 440), GY = 400;
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
@@ -375,7 +375,7 @@
     const light = glow(svg, 560, 50, 100, { rays: 10, a: .7, ray: .2 });
     const sig = [0, 1, 2].map(i => mk('circle', { cx: 360, cy: 230, r: 5, fill: '#fff1c8', opacity: 0 }, svg));
     const lCh = lab(svg, 520, GY + 34, '心里有很多话，说出来就变了样', { s: 24, c: WARM }), lDeep = lab(svg, 520, GY + 34, '最深的那一点，怎么也说不出来', { s: 24, c: COOL }),
-      lG = lab(svg, 520, GY + 34, '人听不懂的，神听得懂', { s: 26, c: GOLD });
+      lG = lab(svg, 520, GY + 34, '人听不懂的，神都能听懂', { s: 26, c: GOLD });
     me.show(tl, tE - .4, .7); other.show(tl, tE - .3, .7); drawOn(tl, knot, t0, 1.2); me.breathe(tl, t0, tG + 6);
     SHOW(tl, lCh, tCh); POP(tl, said, tCh + .2); me.talk(tl, tCh + .2, 1.2); other.face(tl, tCh + 1, 'frown'); other.pose(tl, tCh + 1.2, 'shrug', .4); tl.to(shrug, { opacity: 1, duration: .3 }, tCh + 1.3);
     fadeOut(tl, lCh, tDeep - .3, .3); SHOW(tl, lDeep, tDeep); UNPOP(tl, said, tDeep + .4); me.face(tl, tDeep + .3, 'sad');
@@ -385,7 +385,7 @@
     fadeOut(tl, lDeep, tG - .3, .3); SHOW(tl, lG, tG); me.face(tl, tG + .2, 'content'); tl.to(knot, { opacity: .3, duration: 1 }, tG);
   };
 
-  // ── 苹果：妈妈拿起一个苹果，指着它说“苹果”；孩子看着，记下来了（头顶亮一下）；过几天他想吃了，就指着说“果果！”
+  // ── 苹果：妈妈拿起一个苹果，指着它说“苹果”；孩子看了看，记下来了（头顶亮一下）；过几天他想吃了，就指着说“果果！”
   A.apple = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 440), GY = 400;
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
@@ -396,7 +396,7 @@
     const ap = apple(svg, 0, 0, 20); const am = mover(ap, 400, GY - 150);
     const bS = bubble(svg, 250, 140, 140, 56, 316, 196, { t: '苹果', s: 26, c: WARM, tc: WARM }), bG = bubble(svg, 700, 170, 140, 56, 620, 246, { t: '果果！', s: 26, c: GOLD, tc: GOLD });
     const tbl = table(svg, 700, 860, GY - 70, GY); hide(tbl);
-    const lRem = lab(svg, 500, GY + 34, '孩子看着，记下来了', { s: 24, c: WARM }), lLater = lab(svg, 500, 70, '过几天……', { s: 24, c: SOFT });
+    const lRem = lab(svg, 500, GY + 34, '孩子看了看，记下来了', { s: 24, c: WARM }), lLater = lab(svg, 500, 70, '过了几天……', { s: 24, c: SOFT });
     mom.show(tl, tE - .4, .7); kid.show(tl, tE - .3, .6); mom.pose(tl, tE - .2, 'give', .5); on(tl, ap, t0, .4); mom.breathe(tl, t0, tGG + 6);
     mom.pose(tl, tSay, 'point', .3); POP(tl, bS, tSay); mom.talk(tl, tSay, 1, 'talkh');
     SHOW(tl, lRem, tRem); sparkle(tl, svg, 600, GY - 160, tRem + .2); kid.nod(tl, tRem + .2, 2); UNPOP(tl, bS, tRem + .6);
@@ -458,7 +458,7 @@
       return g; };
     const an = [animal(0), animal(1), animal(2)], names = ['牛', '鸟', '马'];
     const nm = names.map((t, i) => lab(svg, 0, 0, `“${t}”`, { s: 24, c: GOLD }));
-    const lAd = lab(svg, 560, GY + 34, '都带到那人面前，看他叫什么', { s: 24, c: WARM }), lIm = lab(svg, 560, GY + 34, '人照着那位会说话的神的形像造的', { s: 24, c: GOLD });
+    const lAd = lab(svg, 560, GY + 34, '都带到那人的面前，看他叫什么', { s: 24, c: WARM }), lIm = lab(svg, 560, GY + 34, '人照着那位会说话的神的形像造的', { s: 24, c: GOLD });
     on(tl, light, tE - .4, .8); on(tl, day, t0, .6); SHOW(tl, tD, t0 + .2); on(tl, night, tN, .6); SHOW(tl, tNi, tN + .2);
     tl.to([day, night, light, tD, tNi], { opacity: .25, duration: .8 }, tAd - .6);
     adam.show(tl, tAd - .5, .7); adam.breathe(tl, tAd, tIm + 6); SHOW(tl, lAd, tAd);
@@ -501,7 +501,7 @@
     UNPOP(tl, bub, tSm - .4); fadeOut(tl, q, tSm - .3, .3);
     loc.face(tl, tSm, 'laugh'); me.face(tl, tSm + .4, 'smile'); SHOW(tl, tags[0], tSm);
     fadeOut(tl, tags[0], tFr - .3, .3); loc.face(tl, tFr, 'frown'); me.face(tl, tFr + .4, 'worry'); SHOW(tl, tags[1], tFr);
-    fadeOut(tl, tags[1], tBe - .3, .3); loc.face(tl, tBe, 'smile'); loc.pose(tl, tBe, 'wave', .4); loc.waveHand(tl, tBe + .3, 1.6); SHOW(tl, tags[2], tBe); me.walk(tl, tBe + 1, 470, 1);
+    fadeOut(tl, tags[1], tBe - .3, .3); loc.face(tl, tBe, 'smile'); loc.pose(tl, tBe, 'wave', .4); loc.waveHand(tl, tBe + .3, 1.6); SHOW(tl, tags[2], OPT(AT, s, 'come', tBe)); me.walk(tl, tBe + 1, 470, 1);
   };
 
   // ── 四样，很像小孩子（2×2 四格）：要求（张开手要抱抱）、保留（玩具紧紧抱在怀里）、拒绝（一勺青菜送到嘴边，头一扭）、逃避（陌生人来了，躲到妈妈腿后面）
@@ -509,7 +509,7 @@
     const { svg } = base(el, 520);
     const tE = Math.min(AT(s.at), OPT(AT, s, 'enter', AT(s.at)));   // 这一场开始的时刻：画面从这时就有东西，不空着
     const t0 = AT(s.at), tA = OPT(AT, s, 'ask', t0 + 1), tK = OPT(AT, s, 'keep', tA + 2), tR = OPT(AT, s, 'refuse', tK + 2), tF = OPT(AT, s, 'flee', tR + 2);
-    const cell = (x, y, name) => { const g = g0(svg); mk('rect', { x: x - 230, y: y - 120, width: 460, height: 240, rx: 14, fill: 'rgba(14,13,16,.45)', stroke: '#6f6658', 'stroke-width': 1.6 }, g); text(g, x - 180, y - 84, name, { s: 26, c: GOLD }); ground(g, x - 200, x + 200, y + 100, { a: .3 }); return g; };
+    const NM = []; const cell = (x, y, name) => { const g = g0(svg); mk('rect', { x: x - 230, y: y - 120, width: 460, height: 240, rx: 14, fill: 'rgba(14,13,16,.45)', stroke: '#6f6658', 'stroke-width': 1.6 }, g); const nm = g0(svg); text(nm, x - 180, y - 84, name, { s: 26, c: GOLD }); NM.push(nm); ground(g, x - 200, x + 200, y + 100, { a: .3 }); return g; };
     const C = [[260, 130, '要求'], [740, 130, '保留'], [260, 390, '拒绝'], [740, 390, '逃避']].map(([x, y, n]) => cell(x, y, n));
     // 要求：小孩张开两只手；大人弯腰
     const k1 = person(C[0], { x: 200, y: 230, h: 100, kind: 'child', hair: true }); k1.face(tl, 0, 'smile', .01);
@@ -525,7 +525,7 @@
     const mom4 = person(C[3], { x: 700, y: 490, h: 170, hair: true, dress: true }); mom4.face(tl, 0, 'smile', .01);
     const k4 = person(C[3], { x: 770, y: 490, h: 96, kind: 'child', f: -1 }); k4.face(tl, 0, 'neutral', .01);
     const str = person(C[3], { x: 900, y: 490, h: 176, f: -1, beard: true }); str.face(tl, 0, 'smile', .01); gsap.set(str.outer, { opacity: 0 });
-    tl.to(C, { opacity: 1, duration: .5, stagger: .12 }, tE - .4);
+    tl.to(C, { opacity: 1, duration: .5, stagger: .12 }, tE - .4); [['nask', tA], ['nkeep', tK], ['nrefuse', tR], ['nflee', tF]].forEach(([k, d], i) => on(tl, NM[i], OPT(AT, s, k, d - .8), .4));
     k1.pose(tl, tA, 'up', .4); k1.hop(tl, tA + .3, 6, 2); a1.pose(tl, tA + .5, 'reach', .5);
     k2.pose(tl, tK, 'hug', .4); k2b.pose(tl, tK + .3, 'reach', .4); k2.turn(tl, tK + .5, -1); k2.face(tl, tK + .4, 'angry');
     sm.to(tl, tR, .5, { x: -10 }); k3.to(tl, tR + .5, .25, { head: -24 }); k3.face(tl, tR + .5, 'frown'); k3.turn(tl, tR + .7, -1);
@@ -545,8 +545,8 @@
     const light = glow(svg, 500, 70, 120, { rays: 12, a: .75, ray: .22 });
     const lOne = lab(svg, 500, GY + 34, '从一本造出万族的人', { s: 24, c: WARM }), lB = lab(svg, 500, GY + 34, '巴别塔：口音被变乱了', { s: 24, c: BADL }), lP = lab(svg, 500, GY + 34, '各国、各族、各民、各方，一同赞美', { s: 24, c: GOLD });
     ppl.forEach((p, i) => { p.show(tl, tE - .4 + i * .06, .5); p.pose(tl, t0, { a1: 60, e1: 0, a2: 60, e2: 0 }, .5); p.breathe(tl, t0, tP + 6); });
-    SHOW(tl, lOne, t0 + .3);
-    fadeOut(tl, lOne, tB - .3, .3); on(tl, tower, tB - .2, .6); SHOW(tl, lB, tB);
+    SHOW(tl, lOne, OPT(AT, s, 'one', t0 + .3));
+    fadeOut(tl, lOne, tB - .3, .3); on(tl, tower, tB - .2, .6); SHOW(tl, lB, OPT(AT, s, 'confuse', tB));
     scr.forEach((b, i) => POP(tl, b, tB + .3 + i * .2)); ppl.forEach((p, i) => { p.pose(tl, tB + .4, 'shrug', .4); p.face(tl, tB + .4, i % 2 ? 'frown' : 'worry'); p.walk(tl, tB + 1.2, X7[i] + (i - 3) * 30, .8); });
     scr.forEach(b => UNPOP(tl, b, tR - .5)); fadeOut(tl, [tower, lB], tR - .4, .4);
     on(tl, light, tR, 1.2); ppl.forEach((p, i) => { p.walk(tl, tR + .2, X7[i], .8); p.turn(tl, tR + .2, 1); p.pose(tl, tR + 1, 'up', .6); p.face(tl, tR + 1, 'happy'); });
@@ -593,9 +593,9 @@
     const D = [240, 360, 480].map((x, i) => person(svg, { x, y: GY, h: 200 + (i % 2) * 14, op: 0, beard: i !== 1, hair: i === 1 }));
     D.forEach(p => p.face(tl, 0, 'look', .01));
     const ask = bubble(svg, 380, 150, 280, 60, 480, 214, { t: '求主教导我们祷告', s: 24, c: WARM, tc: WARM });
-    const scroll = g0(svg); mk('rect', { x: 560, y: 250, width: 240, height: 120, rx: 6, fill: 'rgba(246,239,224,.12)', stroke: '#d9c9a8', 'stroke-width': 2.2 }, scroll);
+    const scroll = g0(svg); mk('rect', { x: 540, y: 250, width: 280, height: 120, rx: 6, fill: 'rgba(246,239,224,.12)', stroke: '#d9c9a8', 'stroke-width': 2.2 }, scroll);
     ['我们在天上的父，', '愿人都尊你的名为圣……'].forEach((t, i) => text(scroll, 680, 296 + i * 38, t, { s: 21, c: LIGHT }));
-    const loops = lab(svg, 500, GY + 34, '一遍一遍地念主祷文，一遍一遍地读诗篇', { s: 24, c: GOLD });
+    const loops = lab(svg, 500, GY + 34, '一遍一遍地诵读主祷文，一遍一遍地读诗篇', { s: 24, c: GOLD });
     on(tl, light, tE - .4, 1); D.forEach((p, i) => { p.show(tl, tE - .3 + i * .1, .6); p.breathe(tl, t0, tAg + 6); });
     POP(tl, ask, tAsk); D[2].talk(tl, tAsk, 1.6); D[2].pose(tl, tAsk, 'open', .4);
     UNPOP(tl, ask, tTa - .3); on(tl, scroll, tTa, .6); D.forEach(p => p.pose(tl, tTa + .2, 'pray', .6));
@@ -614,11 +614,11 @@
     const light = glow(svg, 840, 120, 100, { rays: 10, a: .7, ray: .2 });
     const ad = person(svg, { x: 780, y: GY, h: 220, op: 0, f: 1 }); ad.pose(tl, 0, 'kneelPray', .01); ad.face(tl, 0, 'sad', .01);
     const th = bubble(svg, 640, 200, 300, 60, 740, 250, { t: '不要成就我的意思……', s: 22, c: GOLD, tc: GOLD });
-    const lW = lab(svg, 200, GY + 34, '说得最多的：“我要”', { s: 22, c: BADL }), lPa = lab(svg, 500, 70, '这一段路，比学说话长多了', { s: 26, c: WARM });
+    const lW = lab(svg, 200, GY + 34, '用得最多的：“我要”', { s: 22, c: BADL }), lPa = lab(svg, 500, 70, '这一段路，比学说话要长得多', { s: 26, c: WARM });
     kid.show(tl, tE - .4, .6); kid.breathe(tl, t0, tPa + 6);
     ws.forEach((b, i) => { POP(tl, b, tW + i * .5); }); kid.talk(tl, tW, 1.6, 'talkf'); kid.hop(tl, tW + .4, 8, 2); SHOW(tl, lW, tW + .2);
     ws.forEach(b => UNPOP(tl, b, tD - .4)); fadeOut(tl, lW, tD - .3, .3);
-    drawOn(tl, road, tD, 1.4); on(tl, light, tD + .6, 1); ad.show(tl, tD + 1, .7); POP(tl, th, tD + 1.6); ad.breathe(tl, tD, tPa + 6);
+    drawOn(tl, road, tD, 1.4); on(tl, light, tD + .6, 1); ad.show(tl, tD + 1, .7); POP(tl, th, OPT(AT, s, 'notmine', tD + 1.6)); ad.breathe(tl, tD, tPa + 6);
     SHOW(tl, lPa, tPa);
   };
 
@@ -673,7 +673,7 @@
     const trees = [180, 270, 360, 450, 540, 630, 720, 810].map((x, i) => { const g = g0(svg); mk('path', { d: `M${x},${GY} L${x},${GY - 40} M${x - 34},${GY - 40} L${x},${GY - 150 - (i % 3) * 20} L${x + 34},${GY - 40} Z`, fill: 'rgba(120,160,120,.18)', stroke: '#8fae8a', 'stroke-width': 2.2 }, g); return g; });
     const spark = mk('circle', { cx: 120, cy: 120, r: 5, fill: '#ffd28a', opacity: 0 }, svg);
     const flames = [180, 270, 360, 450, 540, 630, 720, 810].map((x, i) => { const e = mk('path', { d: `M${x - 26},${GY - 30} Q${x - 30},${GY - 100} ${x},${GY - 150} Q${x + 30},${GY - 100} ${x + 26},${GY - 30} Z`, fill: 'rgba(240,140,80,.45)', stroke: '#f0a060', 'stroke-width': 2, opacity: 0 }, svg); return e; });
-    const lS = lab(svg, 500, 70, '舌头在百体里也是最小的', { s: 24, c: WARM }), lF = lab(svg, 500, GY + 34, '最小的火能点着最大的树林', { s: 26, c: BADL });
+    const lS = lab(svg, 500, 70, '舌头在百体里也是最小的', { s: 24, c: WARM }), lF = lab(svg, 500, GY + 34, '最小的火能点着最大的森林', { s: 26, c: BADL });
     tl.to(trees, { opacity: 1, duration: .5, stagger: .06 }, tE - .4); SHOW(tl, lS, t0);
     tl.fromTo(spark, { opacity: 0, attr: { cx: 120, cy: 100 } }, { opacity: 1, attr: { cx: 180, cy: GY - 60 }, duration: 1.2, ease: 'power1.in', immediateRender: false }, tF - 1);
     flames.forEach((f, i) => { const t = tF + i * .25; tl.fromTo(f, { opacity: 0, scale: .3, transformOrigin: '50% 100%' }, { opacity: 1, scale: 1, duration: .5, immediateRender: false }, t); tl.to(f, { scaleY: 1.12, duration: .3, yoyo: true, repeat: 9, transformOrigin: '50% 100%' }, t + .5); });
@@ -691,7 +691,7 @@
     const kid = person(svg, { x: 680, y: GY, h: 160, kind: 'child', hair: true, op: 0 }); kid.face(tl, 0, 'neutral', .01);
     const vase = g0(svg); mk('path', { d: `M560,${GY} L572,${GY - 8} L586,${GY} M594,${GY} L604,${GY - 12} L612,${GY - 2} M548,${GY - 4} L556,${GY - 14}`, fill: 'none', stroke: '#d8c08c', 'stroke-width': 2.4 }, vase);
     const lie = bubble(svg, 780, 170, 150, 56, 700, 236, { t: '不是我', s: 26, c: BADL, tc: BADL });
-    const lM = lab(svg, 260, GY + 34, '刚学会叫“妈妈”', { s: 22, c: WARM }), lL = lab(svg, 680, GY + 34, '过不了几年，就学会了说谎', { s: 22, c: BADL });
+    const lM = lab(svg, 260, GY + 34, '刚学会叫“妈妈”', { s: 22, c: WARM }), lL = lab(svg, 680, GY + 34, '过不了几年，一下子就学会了说谎', { s: 22, c: BADL });
     const arrow = pen(svg, `M380,${GY - 120} L540,${GY - 120}`, { c: '#8f8270', w: 2, go: .2 }); hide(arrow); const tip = pen(svg, tipD([540, GY - 120, 0], 12), { c: '#8f8270', w: 2, go: .2 }); hide(tip);
     b.show(tl, tE - .4, .6); POP(tl, ma, tM); hearts(tl, svg, 260, GY - 140, tM + .2, 3); SHOW(tl, lM, tM + .1);
     drawOn(tl, arrow, tL - .8, .5); drawOn(tl, tip, tL - .3, .2);
@@ -714,7 +714,7 @@
     tl.to(st, { ph: Math.PI * 12, duration: Math.max(3, tRb - t0 + 1), ease: 'none', onUpdate: () => W.forEach((w, i) => w.setAttribute('d', waveD(40, 960, SEA + 10 + i * 34, st.a * (1 - i * .2), st.ph + i, 8))) }, tE - .3);
     tl.to(bm.st, { r: 14, duration: .5, yoyo: true, repeat: Math.max(3, Math.round((tRb - t0) / .5)), ease: 'sine.inOut', onUpdate: bm.draw }, t0);
     SHOW(tl, lSk, tSk); sailors.forEach(p => p.pose(tl, tSk, 'up', .4));
-    fadeOut(tl, lSk, tRb - .3, .3); on(tl, light, tRb - .3, .8); POP(tl, word, tRb);
+    fadeOut(tl, lSk, tRb - .3, .3); on(tl, light, tRb - .3, .8); POP(tl, word, OPT(AT, s, 'peace', tRb));
     tl.to(st, { a: 1.5, duration: 1.4, ease: 'power2.out', onUpdate: () => W.forEach((w, i) => w.setAttribute('d', waveD(40, 960, SEA + 10 + i * 34, st.a * (1 - i * .2), st.ph + i, 8))) }, tC);
     tl.to(bm.st, { r: 0, duration: 1, ease: 'power2.out', onUpdate: bm.draw }, tC); sailors.forEach(p => { p.pose(tl, tC + .4, 'stand', .5); p.face(tl, tC + .4, 'wow'); });
     UNPOP(tl, word, tC + 1.4); SHOW(tl, lC, tC + .2);
