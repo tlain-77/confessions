@@ -93,10 +93,11 @@ def init_qp(avcc):
 def match_pps(base, tail, pl, br):
     """两遍编码时 PPS 的初始 QP 由第一遍定（第一遍码率越高、QP 越低），跟第二遍的目标码率无关。
     所以：第一遍的码率从这一段的码率开始试，每试一次只编第二遍的一帧看参数头；QP 高了加码率、低了减（对半找），
-    直到参数头跟原片逐字节一样。第二遍正式编码还是用这一段原来的码率 br。"""
+    直到参数头跟原片逐字节一样。第二遍正式编码还是用这一段原来的码率 br（带 VBV）。第一遍不带 VBV：
+    第一遍只用来统计复杂度，码率上限只约束成片；带着上限的话，细节多的段第一遍平均 QP 压不下来，参数头就对不上。"""
     t = f'{W}/probe.mp4'; want = init_qp(A0); lo = hi = None; b1 = br
     for _ in range(20):
-        run(base + ['-b:v', f'{b1}k', '-pass', '1', '-passlogfile', pl] + tail + ['-f', 'null', '/dev/null'])
+        run(base + ['-b:v', f'{b1}k', '-pass', '1', '-passlogfile', pl] + tail[len(vbv):] + ['-f', 'null', '/dev/null'])   # 第一遍不加 VBV：细节多的段要更高码率才能把平均 QP 压到原片的初始 QP
         run(base + ['-b:v', f'{br}k', '-pass', '2', '-passlogfile', pl, '-frames:v', '1'] + tail + [t])
         e = extradata(t); os.remove(t)
         if e == A0: return b1
