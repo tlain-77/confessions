@@ -18,6 +18,8 @@ ap.add_argument('page'); ap.add_argument('src'); ap.add_argument('dst'); ap.add_
 ap.add_argument('--offset', type=int, default=0); ap.add_argument('--workers', type=int, default=3); ap.add_argument('--tag', default=None)
 ap.add_argument('--keep', action='store_true', help='保留中间文件')
 ap.add_argument('--full', action='store_true', help='扩到关键帧多出来的帧也重渲')
+ap.add_argument('--budget', type=float, default=410, help='成片最多多少 MB：重编各段的码率按原片这几段的码率等比放宽或收紧（发送上限 419.4 MB）')
+ap.add_argument('--keep-crf', action='store_true', help='原片是 CRF 编码时仍用同一个 CRF 重编（新画细节多时成片会变大）')
 A = ap.parse_args()
 TAG = A.tag or A.page
 W = f'out/ms_{TAG}'; os.makedirs(W, exist_ok=True)
@@ -132,7 +134,10 @@ for a, b in json.loads(A.ranges):
 if A.full:
     for sg in segs: sg[2] = [[sg[0], sg[1]]]
 tot = sum(b - a for a, b, _ in segs); ren = sum(b - a for _, _, r in segs for a, b in r)
+S = sum(size_at.get(j, 0) for ka, kb, _ in segs for j in range(ka, kb)); total0 = os.path.getsize(A.src)
+FAC = max(0.8, min(1.25, (A.budget * 1e6 - (total0 - S)) / S)) if S else 1.0
 print(f'  {len(segs)} 段要重新编码，共 {tot} 帧（{tot / FPS:.1f} 秒，占 {tot / N * 100:.0f}%）；其中要重渲 {ren} 帧（{ren / FPS:.1f} 秒）', flush=True)
+print(f'  原片 {total0 / 1e6:.1f} MB，这几段原来 {S / 1e6:.1f} MB；两遍编码，码率取原片各段 ×{FAC:.3f}（成片目标 ≤ {A.budget:.0f} MB）', flush=True)
 
 # 2) 3) 每段：重渲 → 用原片参数编码
 aq = O.get('aq', '3:1.00').split(':'); db = O.get('deblock', '1:0:0').split(':')
@@ -166,9 +171,10 @@ for i, (ka, kb, chg) in enumerate(segs):
         fg += ''.join(f'[p{j}]' for j in range(len(parts))) + f'concat=n={len(parts)}:v=1:a=0[v]'
         base = ['ffmpeg', '-nostdin', '-v', 'error', '-y'] + ins + ['-filter_complex', fg, '-map', '[v]', '-c:v', 'libx264', '-preset', 'slow']
         tail = vbv + ['-pix_fmt', 'yuv420p', '-profile:v', 'high', '-x264-params', xp] + colorflags + ['-an']
-        if O.get('rc') in ('2pass', 'abr'):
-            # 码率：原片这一段实际用了多少（让新段的画质跟前后接得上）
-            br = sum(size_at.get(j, 0) for j in range(ka, kb)) * 8 / ((kb - ka) / FPS) / 1000
+        if O.get('rc') in ('2pass', 'abr') or not A.keep_crf:
+            # 码率：原片这一段实际用了多少 × FAC（让新段的画质跟前后接得上，整片又不超过预算）。原片是 CRF 的也这样：
+            # 同一个 CRF 重编，新换的画细节多，体积会涨三成多；两遍编码时参数头的初始 QP 由第一遍定，match_pps 会调到跟原片一样
+            br = sum(size_at.get(j, 0) for j in range(ka, kb)) * 8 / ((kb - ka) / FPS) / 1000 * FAC
             br = max(600, min(int(O.get('vbv_maxrate', 7000)) * 0.9, br))
             pl = f'{W}/p_{ka}'
             match_pps(base, tail, pl, int(br))      # 第一遍（码率调到参数头跟原片一样）
