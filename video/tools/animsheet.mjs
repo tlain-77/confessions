@@ -10,7 +10,7 @@ const ctx = await browser.newContext({ viewport: { width: 1920, height: 1080 }, 
 const page = await ctx.newPage(); page.on('pageerror', e => console.error('PAGE ERROR', e.message));
 const bg = bgArg.startsWith('bg=') ? '&bg=' + bgArg.slice(3) : bgArg.startsWith('demo') ? '&demo=1&dur=' + (bgArg.split('=')[1] || 12) : '';
 await page.goto(`http://127.0.0.1:${port}/web/animtest.html?page=${pg}&anim=${anim}&n=${nth}${bg}`);
-await page.waitForFunction('window.READY === true', null, { timeout: 60000 });
+await page.waitForFunction('window.READY === true', null, { timeout: 240000 });   // 机器忙（同时在渲染）的时候页面要载好一会儿
 const [t0, t1] = await page.evaluate(() => window.RANGE);
 const times = spec.includes(',') || spec.includes('.') ? spec.split(',').map(Number) : Array.from({ length: +spec }, (_, i) => t0 + .3 + (t1 - t0 - .5) * i / (+spec - 1));
 let cur = Math.max(0, t0 - 1.5); const files = [];

@@ -158,6 +158,9 @@
 | letter.jpg | 维米尔《读信的蓝衣女子》 约1663 | Wikimedia Commons: Brieflezende vrouw Rijksmuseum SK-C-251.jpeg |
 | fools.jpg | 博斯《愚人船》 约1500 | Wikimedia Commons: La Nef des fous - Jérôme Bosch - Musée du Louvre Peintures RF 2218.jpg |
 | eternity.jpg | 梵高《悲伤的老人（在永恒的门口）》 1890 | Wikimedia Commons: Van Gogh - Trauernder alter Mann.jpeg |
+| schoolmistress.jpg | 让-西美翁·夏尔丹《年轻的女教师》 1740年后 | Wikimedia Commons: Jean Siméon Chardin, The Little Schoolmistress, after 1740, NGA 98.jpg（CC0） |
+| grace.jpg | 夏尔丹《饭前祷告》 1744 | Wikimedia Commons: Le Bénédicité de Jean Siméon Chardin.jpg |
+| games.jpg | 老彼得·勃鲁盖尔《儿童游戏》 1560 | Wikimedia Commons: Children's Games (Bruegel).jpg |
 
 ## 按改革宗教义不用的画
 
