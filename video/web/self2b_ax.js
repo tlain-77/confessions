@@ -36,7 +36,7 @@ window.ASIDES = tl => { const D = window.EPD, P = (p, n) => atP(D, p, n);
       lines: [{ t: '“那可以啊，', at: P('那可以啊'), cls: 'big' }, { t: '这个人挺有趣的，挺有意思的——”', at: P('这个人挺有趣的'), cls: 'kai' }] },
     { a: P('你自己16岁') - 0.2, b: P('那你可能还会说') - 0.3, k: '你 自 己 的',
       img: { src: 'v_youth', fit: 'cover', side: 'c', pos: '50% 50%', cap: CP('v_youth'), kb: [1.0, 0, 0, 1.1, 0, -1],
-        alts: [al('isle', P('你那些不愿意想的事')), al('lightworld', P('如果也是在这样的神面前')), al('wanderer', P('我不知道'))] },
+        alts: [al('isle', P('你那些不愿意想的事')), al('sunbeams', P('如果也是在这样的神面前')), al('wanderer', P('我不知道'))] },
       lines: [{ t: '16 岁 · 25 岁', at: P('你自己16岁') + 0.3, cls: 'big gold' }, { t: '那些不愿意想的事，那些觉得天塌了的事', at: P('你那些不愿意想的事'), cls: 'kai' },
         { t: '如果也在这样的神面前过一遍——你会看到什么？', at: P('如果也是在这样的神面前'), cls: 'sm' }],
       foot: { t: '我不知道。但值得试一试——这也是我想慢慢读这本书的原因。', at: P('我不知道') } },

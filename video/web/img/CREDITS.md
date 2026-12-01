@@ -144,6 +144,29 @@
 | dehooch.jpg | 彼得·德·霍赫《摇篮边系胸衣的母亲》 1659—1660 | Wikimedia Commons: Pieter de Hooch - Mother Lacing Her Bodice beside a Cradle - WGA11698.jpg |
 | breakfast.jpg | 玛丽·卡萨特《床上的早餐》 1897 | Wikimedia Commons: Breakfast in Bed (1897) by Mary Cassatt, Huntington Library.jpg |
 | footwash.jpg | 福特·马多克斯·布朗《耶稣为彼得洗脚》 1852—1856 | Wikimedia Commons: Jesus washing Peter's feet.jpg |
+| sierra.jpg | 阿尔伯特·比尔施塔特《内华达山脉间》 1868 | Wikimedia Commons: Albert Bierstadt - Among the Sierra Nevada, California - Google Art Project.jpg |
+| cranach.jpg | 老卢卡斯·克拉纳赫《亚当与夏娃》 1526 | Wikimedia Commons: Lucas Cranach d.Ä. - Adam und Eva (Courtauld Institute of Art).jpg |
+| sunbeams.jpg | 威廉·哈默修伊《阳光中飞舞的微尘》 1900 | Wikimedia Commons: Hammershøi Dust motes dancing.jpg |
+| flock.jpg | 安东·莫夫《牧羊人与羊群》 约1880 | Wikimedia Commons: 'Shepherd and Sheep' by Anton Mauve, Cincinnati Art Museum.JPG |
+| census.jpg | 老彼得·勃鲁盖尔《伯利恒的户口登记》 1566 | Wikimedia Commons: Pieter Bruegel the Elder - The Numbering at Bethlehem - Google Art Project.jpg |
+| niagara.jpg | 弗雷德里克·丘奇《尼亚加拉瀑布》 1857 | Wikimedia Commons: Frederic Edwin Church, Niagara, 1857, NGA 166436.jpg（CC0） |
+| easter.jpg | 卡斯帕·大卫·弗里德里希《复活节的早晨》 约1828—1835 | Wikimedia Commons: Caspar David Friedrich - Ostermorgen.jpg |
+| anslo.jpg | 伦勃朗《传道人安斯洛和他的妻子》 1641 | Wikimedia Commons: Rembrandt - The Mennonite Preacher Anslo and his Wife - Google Art Project.jpg |
+| siesta.jpg | 梵高《午睡（仿米勒）》 1890 | Wikimedia Commons: Noon, rest from work - Van Gogh.jpeg |
+| choir.jpg / choir2.jpg | 汉斯·梅姆林《奏乐的天使》（纳赫拉祭坛画的两翼） 1480年代 | Wikimedia Commons: Hans Memling - Music-Making Angels - KMSKA 779.jpg / KMSKA 780.jpg |
+| balticcross.jpg | 弗里德里希《波罗的海边的十字架》 1815 | Wikimedia Commons: Caspar David Friedrich - Kreuz an der Ostsee - Schloss Carlottenburg, Neuer Pavillon.jpg |
+| letter.jpg | 维米尔《读信的蓝衣女子》 约1663 | Wikimedia Commons: Brieflezende vrouw Rijksmuseum SK-C-251.jpeg |
+| fools.jpg | 博斯《愚人船》 约1500 | Wikimedia Commons: La Nef des fous - Jérôme Bosch - Musée du Louvre Peintures RF 2218.jpg |
+| eternity.jpg | 梵高《悲伤的老人（在永恒的门口）》 1890 | Wikimedia Commons: Van Gogh - Trauernder alter Mann.jpeg |
+
+## 按改革宗教义不用的画
+
+不以任何形像表现三一神的任何一位（《威斯敏斯特大要理问答》第 109 问，《海德堡要理问答》第 97—98 问）。画着耶稣（包括圣婴、十字架上的基督、羔羊）、父神或圣灵（鸽子）的画都不再用：
+creation、rebuke、lightworld、shepherd、nativity、pentecost、lazarus、mount、restflight、thomas、lamb、crucified、entry、footwash、annunc、fathers、augchild、sins、jacob（雅各摔跤的那一位，改革宗一般认为是道成肉身以前的基督）。文件还留在库里，只是各讲都换掉了，以后也不要再用。
+
+修过的两幅（原图在 git 历史里）：
+- portrait.jpg（尚帕涅《圣奥古斯丁》）：胸前扣饰上原有一个很小的基督头像，改画成一颗红宝石，别处不动。
+- carpaccio.jpg（卡尔帕乔《圣奥古斯丁的异象》）：后面壁龛里原有一尊复活基督的小雕像（连同旗杆），修掉了，露出后面的红墙。
 
 `soft/`、`blur/` 里是同一批画的柔化版和模糊版（tools/focus.py 生成），用作逐句换背景的底图。
 

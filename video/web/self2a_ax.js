@@ -91,7 +91,7 @@ window.ASIDES = tl => { const D = window.EP2, P = (p, n) => atP(D, p, n);
     // 西塞罗 vs 圣经
     { a: P('我也找了三句话') - 0.1, b: P('当然他后面进了摩尼教') - 0.3, k: '文 笔 对 比', cls: 'cic',
       img: { src: 'cicero', fit: 'cover', side: 'c', pos: '50% 50%', cap: PAINT.cicero, kb: [1.0, 0, 0, 1.1, -2, 0] ,
-        alts: [al('cicero', P('这些学问滋养少年'), { f: DT('cicero', 0), z: 1.4 }), al('athens', P('我们人人都想要幸福')), al('bible', P('我们再对比圣经')), al('creation', P('神说要有光')), al('lazarus', P('耶稣哭了')), al('mount', P('虚心的人有福了')), al('paulathens', P('弟兄们从前我'))] },
+        alts: [al('cicero', P('这些学问滋养少年'), { f: DT('cicero', 0), z: 1.4 }), al('athens', P('我们人人都想要幸福')), al('bible', P('我们再对比圣经')), al('sierra', P('神说要有光')), al('eternity', P('耶稣哭了')), al('prayer', P('虚心的人有福了')), al('paulathens', P('弟兄们从前我'))] },
       cols: [{ h: '西 塞 罗', cls: 'l', at: P('西塞罗的三句话'), lines: [
         { t: '喀提林，你到底还要滥用我们的耐心到什么时候？……你那脱了缰的狂妄，要放肆到哪一步才算完？', at: P('喀提林') },
         { t: '《反喀提林》', at: P('喀提林') + 0.6, cls: 'src' },

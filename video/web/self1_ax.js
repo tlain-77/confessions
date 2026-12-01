@@ -16,8 +16,8 @@ window.ASIDES = tl => { const D = window.EP, P = (p, n) => atP(D, p, n);
       lines: [{ t: '所谓的前进？', at: P('是被时代裹挟') + 0.9, cls: 'big' }, { t: '变化之后，', at: P('变化之后还是自己希望的样子吗'), cls: 'kai' }, { t: '还是自己希望的样子吗？', at: P('变化之后还是自己希望的样子吗') + 0.8, cls: 'kai gold' }] },
     // 这个人为什么这么出名
     { a: P('你的脑袋究竟是怎么长出来的') - 0.2, b: P('所以我们今天不急着') - 0.3, k: '这 个 人', kAt: P('那为什么这个人') - 0.1,
-      img: { src: 'fathers', fit: 'frame', side: 'l', box: [740, 396], pos: '50% 50%', cap: '米夏埃尔·帕赫《教父祭坛画》 1483 · 左二为奥古斯丁', kb: [1.06, 0, 0, 1.0, 0, 0],
-        alts: [al('fathers', P('那为什么这个人'), { f: window.FOCUS.fathers[3][0], z: 1.5, cap: '米夏埃尔·帕赫《教父祭坛画》 1483 · 局部' })] },
+      img: { src: 'conversion', fit: 'frame', side: 'l', box: [740, 396], pos: '50% 50%', cap: '菲利普·德·尚帕涅《圣奥古斯丁的归信》 17世纪', kb: [1.06, 0, 0, 1.0, 0, 0],
+        alts: [al('conversion', P('那为什么这个人'), { f: window.FOCUS.conversion[3][0], z: 1.5, cap: '菲利普·德·尚帕涅《圣奥古斯丁的归信》 17世纪 · 局部' })] },
       lines: [{ t: '你的脑袋，<br>究竟是怎么长出来的？', at: P('你的脑袋究竟是怎么长出来的'), cls: 'kai' }, { t: '为什么他在基督教里<br>这么出名？', at: P('那为什么这个人'), cls: 'gold' }] },
   ]);
   makeFx(tl, [
