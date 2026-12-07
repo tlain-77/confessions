@@ -35,7 +35,7 @@
   const Q = new URLSearchParams(location.search), PG = Q.get('page') || 'self10';
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   (async () => {
-    for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'ill.js', PG + '_lec.js']) await load(f);   // fig11.js：第九讲起的动画
+    for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'fig16.js', 'fig17.js', 'fig18.js', 'ill.js', PG + '_lec.js']) await load(f);   // fig11.js：第九讲起的动画
     await window.ILL_LOAD(); await document.fonts.ready;
     const D = window.EPD || window.EP; const P = (p, n = 0) => atP(D, p, n);
     const AT = a => typeof a === 'number' ? a : Array.isArray(a) ? P(a[0], a[1]) : a && typeof a === 'object' ? P(a.p, a.n || 0) + (a.d || 0) : P(a);

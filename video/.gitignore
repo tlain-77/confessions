@@ -13,3 +13,6 @@ rec/self*_voice_x.wav
 # 克隆声音每一版的试合成（挑中的那一版、切好的片段和样本照常进 git）
 rec/fix*/*_t[0-9].wav
 rec/fix*/*_t[0-9][0-9].wav
+# 单声道原始录音（可由 rec/selfN/src.mp3 重新生成）
+rec/part1[4-9].wav
+rec/part2[0-9].wav
