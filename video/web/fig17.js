@@ -552,7 +552,7 @@
 
   // ════════ 第四句 ════════
   // ── 他老实承认：不是找到了更好的事（扔下书去玩球，挠挠头）。有的孩子不听，是因为父母要他做错事
-  //    （爸爸接电话：“就说我不在家”；孩子：“我不能说谎”✓）——可是奥古斯丁说，我不是这样的 ✗
+  //    （爸爸接电话：“就说爸爸出门了”；孩子：“我不能说谎”✓）——可是奥古斯丁说，我不是这样的 ✗
   A.notbetter10 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
     const t0 = AT(s.at), tHo = OPT(AT, s, 'honest', t0 + 3), tSo = OPT(AT, s, 'some', tHo + 1.2), tWr = OPT(AT, s, 'wrong', tSo + 2), tRi = OPT(AT, s, 'right', tWr + 1.4), tNm = OPT(AT, s, 'notme', tRi + 1.2);
@@ -565,7 +565,7 @@
     const D = person(svg, { x: 590, y: GY, h: 218, op: 0, hair: true }); D.face(tl, 0, 'neutral', .01); D.pose(tl, 0, { a1: 40, e1: 130 }, .01);
     const ph = screenG(D.root, 0, 0, 24, 38); D.hold(ph, 1, 4, -8);
     const K2 = person(svg, { x: 790, y: GY, h: 128, op: 0, kind: 'child', hair: true, f: -1 }); K2.face(tl, 0, 'neutral', .01);
-    const bW = bubble(svg, 610, 96, 230, 54, 606, 148, { t: '就说我不在家', s: 24, c: BADL, tc: BADL });
+    const bW = bubble(svg, 610, 96, 262, 54, 606, 148, { t: '就说爸爸出门了', s: 24, c: BADL, tc: BADL });
     const bR = bubble(svg, 820, 168, 196, 54, 796, 236, { t: '我不能说谎', s: 24, c: GREEN, tc: GREEN });
     const ok = OK(svg, 900, 300, 46), lRi = lab(svg, 690, 410, '他选了对的', { s: 22, c: GREEN });
     const xx = X(svg, 300, 220, 58), lNm = lab(svg, 210, 410, '我不是这样的', { s: 24, c: BADL });
@@ -591,7 +591,7 @@
     const { svg } = base(el, 420), GY = 384, tE = tEnter(AT, s);
     const t0 = AT(s.at), tFi = OPT(AT, s, 'fight', t0 + 1.2), tSt = OPT(AT, s, 'story', tFi + 2.2), tEa = OPT(AT, s, 'ear', tSt + 1.6), tEy = OPT(AT, s, 'eye', tEa + 2.2), tSh = OPT(AT, s, 'show', tEy + 1.6), tAr = OPT(AT, s, 'arena', tSh + 1.4);
     ground(svg, 40, 960, GY, { a: .34 });
-    const TX = [150, 370, 590, 820], tags = ['玩儿', '打赢的得意', '听故事', '看戏'].map((t, i) => lab(svg, TX[i], 44, t, { s: 24, c: i === 3 ? COOL : WARM }));
+    const TX = [150, 370, 590, 820], tags = ['玩儿', '打赢的得意', '听故事', '看大人的戏'].map((t, i) => lab(svg, TX[i], 44, t, { s: 24, c: i === 3 ? COOL : WARM }));
     const K = person(svg, { x: 330, y: GY, h: 130, op: 0, kind: 'child', hair: true }); K.face(tl, 0, 'neutral', .01);
     const ball = ballG(svg, 14), bm = mover(ball, 400, GY - 14);
     const K2 = person(svg, { x: 470, y: GY, h: 124, op: 0, kind: 'child', c: '#cfc6b6', f: -1 }); K2.face(tl, 0, 'angry', .01);

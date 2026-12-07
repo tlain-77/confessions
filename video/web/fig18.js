@@ -150,7 +150,7 @@
   //    ③ 日历翻过二十多年；④ 已经当了主教的奥古斯丁回头看，打一个问号
   A.story11 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), tE = tEnter(AT, s);
-    const t0 = AT(s.at), tFe = OPT(AT, s, 'fever', t0 + 3), tAs = OPT(AT, s, 'ask', tFe + 2.3), tWe = OPT(AT, s, 'well', tAs + 2.2), tSt = OPT(AT, s, 'stop', tWe + 2.2), tYe = OPT(AT, s, 'years', tSt + 2), tLa = OPT(AT, s, 'later', tYe + 2.8), tWh = OPT(AT, s, 'why', tLa + 5);
+    const t0 = AT(s.at), tFe = OPT(AT, s, 'fever', t0 + 3), tAs = OPT(AT, s, 'ask', tFe + 2.3), tWe = OPT(AT, s, 'well', tAs + 2.2), tSt = OPT(AT, s, 'stop', tWe + 2.2), tYe = OPT(AT, s, 'years', tSt + 2), tYr = OPT(AT, s, 'yrs', tYe + 1), tLa = OPT(AT, s, 'later', tYe + 2.8), tWh = OPT(AT, s, 'why', tLa + 5);
     // ① 病床（左边一格）
     const p1 = panelG(svg, 190, 205, 330, 290), BT = 270, B0 = 52;
     const bed = bedG(svg, B0, B0 + 250, BT, BT + 70);
@@ -174,7 +174,7 @@
     UNPOP(tl, bA, tWe - .2); on(tl, p2, tWe - .3, .6); kid2.show(tl, tWe); kid2.hop(tl, tWe + .4, 14, 2); kid2.pose(tl, tWe + .3, 'up', .5); on(tl, bas, tWe, .6); sparkle(tl, svg, 470, 170, tWe + .4, { r: 24 });
     mom.face(tl, tWe, 'smile'); kid.face(tl, tWe, 'smile');
     bm.to(tl, tSt, .9, { x: 50 }, 'power2.inOut'); tl.to(bas, { opacity: .3, duration: .9 }, tSt); kid2.pose(tl, tSt + .2, 'relax', .5); SHOW(tl, lSt, tSt + .4);
-    on(tl, p3, tYe - .3, .6); on(tl, cal.g, tYe, .5); SHOW(tl, lYe, tYe + .2);
+    on(tl, p3, tYe - .3, .6); on(tl, cal.g, tYe, .5); SHOW(tl, lYe, tYr);
     cal.pages.forEach((pg, i) => tl.to(pg, { scaleY: 0, svgOrigin: cal.o, opacity: 0, duration: .35, ease: 'power2.in' }, tYe + .5 + i * .38));
     bp.show(tl, tLa); SHOW(tl, lLa, tLa + .3); bp.breathe(tl, tLa, tWh + 4); bp.to(tl, tLa + 1, .6, { head: 10 }); bp.face(tl, tLa + 1.2, 'sad');
     on(tl, q, tWh, .5); tl.fromTo(q, { scale: .6, svgOrigin: '900 80' }, { scale: 1, svgOrigin: '900 80', duration: .5, ease: 'back.out(2)', immediateRender: false }, tWh);
@@ -197,7 +197,7 @@
     const ad = person(svg, { x: 370, y: GY, h: 196, op: 0, f: -1 }); ad.face(tl, 0, 'neutral', .01);
     const bT = bubble(svg, 430, 110, 150, 52, 380, 168, { t: '等一等', s: 22, c: COOL, tc: COOL });
     const th = bubble(svg, 690, 90, 120, 90, 770, 150, { kind: 'think' }), q = QM(th.inner, 690, 108, 56, GOLD); gsap.set(q, { opacity: 1 });
-    kid.show(tl, tE - .3); on(tl, bas, tE - .3, .6); kid.breathe(tl, tE, tAs + 8); kid.face(tl, t0, 'cry'); SHOW(tl, l1, t0 + .2);
+    kid.show(tl, tE - .3); on(tl, bas, tE - .3, .6); kid.breathe(tl, tE, tAs + 8); kid.face(tl, t0, 'cry'); SHOW(tl, l1, OPT(AT, s, 'beg', t0 + 1.8));
     drawOn(tl, ar, tBi - .2, .9); SHOW(tl, lAr, tBi + .3); bp.show(tl, tBi); SHOW(tl, l2, tBi + .3); bp.breathe(tl, tBi, tAs + 8); bp.to(tl, tBi + .8, .6, { head: 8 });
     POP(tl, bW, tWa); kid.pose(tl, tWa, 'kneelUp', .5); kid.talk(tl, tWa + .1, 1.2);
     UNPOP(tl, bW, tWt - .2); fadeOut(tl, [ar, lAr], tWt - .5, .4); ad.show(tl, tWt - .3); ad.pose(tl, tWt, { a1: 92, e1: -6 }, .5); POP(tl, bT, tWt + .2); ad.talk(tl, tWt + .2, .9);
@@ -572,7 +572,7 @@
     lights.forEach((g, i) => on(tl, g, t0 + i * .15, .6)); SHOW(tl, l1, t0 + .1);
     dad.pose(tl, tDa, 'cross', .5); dad.turn(tl, tDa + .4, 1); dad.face(tl, tDa + .5, 'frown'); SHOW(tl, l2, tDa + .2);
     fadeOut(tl, l1, tMo - .3, .3); fadeOut(tl, l2, tMo - .3, .3); mom.walk(tl, tMo, 370, .7); mom.pose(tl, tMo + .7, { a1: 46, e1: 30 }, .5); SHOW(tl, l3, tMo + .2); kid.face(tl, tMo + .8, 'happy');
-    mom.pose(tl, tWa, 'kneelPray', .7); kid.pose(tl, tWa + .2, 'pray', .6); kid.face(tl, tWa + .3, 'content'); on(tl, big, tWa + .6, 1.2); SHOW(tl, l4, tWa + 1);
+    mom.pose(tl, tWa, 'kneelPray', .7); kid.pose(tl, tWa + .2, 'pray', .6); kid.face(tl, tWa + .3, 'content'); on(tl, big, tWa + .6, 1.2); SHOW(tl, l4, OPT(AT, s, 'heaven', tLe + 1.6));
     fadeOut(tl, [l3, ...lights.slice(0, 2)], tLe - .4, .5); mom.pose(tl, tLe - .4, 'stand', .5); kid.pose(tl, tLe - .3, 'relax', .5);
     mom.walk(tl, tLe + .2, 670, 2.4, { amp: .8 }); kid.walk(tl, tLe + .2, 740, 2.4, { amp: .8 }); fadeOut(tl, lights.slice(2), tLe + .2, .4);
     sparkle(tl, svg, 742, 214, tLe + 2.8, { r: 26 });
@@ -592,7 +592,7 @@
     const l1 = lab(svg, 300, 412, '没有看不起丈夫', { s: 24, c: WARM }), l2 = lab(svg, 520, 120, '更好地服侍丈夫', { s: 24, c: GOLD });
     const lt = glow(svg, 360, 76, 54, { a: .8, rays: 10 }), l3 = lab(svg, 520, 120, '也是服侍神', { s: 26, c: GOLD });
     on(tl, [tb, ch], tE - .4, .6); dad.show(tl, tE - .3); mo.show(tl, tE - .2); dad.breathe(tl, tE, tGo + 5); mo.breathe(tl, tE, tGo + 5);
-    mo.face(tl, t0 + .2, 'content'); mo.nod(tl, t0 + .5, 1, 6); SHOW(tl, l1, t0 + .2);
+    mo.face(tl, t0 + .2, 'content'); mo.nod(tl, t0 + .5, 1, 6); SHOW(tl, l1, OPT(AT, s, 'look', t0 + 1.8));
     on(tl, bw, tSe - .5, .4); mo.pose(tl, tSe - .5, 'carry', .5); mo.walk(tl, tSe, 470, 1.4); mo.pose(tl, tSe + 1.5, 'give', .5);
     tl.to(bw, { opacity: 0, duration: .3 }, tSe + 2); popIn(tl, bw2, tSe + 2, .4); steam(tl, svg, 560, GY - 124, tSe + 2.3, 2); mo.pose(tl, tSe + 2.4, 'relax', .5); SHOW(tl, l2, tSe + .2);
     dad.to(tl, tSe + 2.6, .5, { head: 10 }); dad.face(tl, tSe + 3, 'neutral');
@@ -609,7 +609,7 @@
     const cal = calendarG(svg, 300, 220, 4), l1 = lab(svg, 300, 320, '去世前不久', { s: 24, c: SOFT });
     const lt = glow(svg, 560, 76, 58, { a: .85, rays: 12 }), beam = beamQ(svg, 560, 106, 440, 640, GY, .1);
     const l2 = lab(svg, 760, 200, '真的信了主', { s: 28, c: GOLD });
-    on(tl, ch, tE - .4, .5); pa.show(tl, tE - .3); pa.breathe(tl, tE, tBe + 5); on(tl, cal.g, t0, .4); SHOW(tl, l1, t0 + .2);
+    on(tl, ch, tE - .4, .5); pa.show(tl, tE - .3); pa.breathe(tl, tE, tBe + 5); on(tl, cal.g, t0, .4); SHOW(tl, l1, OPT(AT, s, 'late', t0 + 1.4));
     cal.pages.forEach((pg, i) => tl.to(pg, { scaleY: 0, svgOrigin: cal.o, opacity: 0, duration: .3, ease: 'power2.in' }, t0 + .5 + i * .4));
     on(tl, lt, tBe - .4, .8); on(tl, beam, tBe - .1, .8); pa.pose(tl, tBe, { a1: 32, e1: 98, a2: 38, e2: 92, head: -14, lean: 0 }, .7); pa.face(tl, tBe + .3, 'content'); SHOW(tl, l2, tBe + .2); sparkle(tl, svg, 500, 200, tBe + .8, { r: 24 });
   };
@@ -710,16 +710,16 @@
     const cal = calendarG(svg, 580, 250, 6);
     const yo = person(svg, { x: 820, y: GY, h: 200, op: 0, hair: true }); yo.face(tl, 0, 'neutral', .01);
     const F = { s: 22, font: 'LXGW WenKai', wt: 400, ls: '0.06em' };
-    const B2 = (x, w, tx, ty, a, b) => { const g = bubble(svg, x, 96, w, 88, tx, ty, { c: LIGHT }); text(g.inner, x, 91, a, { ...F, c: LIGHT }); text(g.inner, x, 121, b, { ...F, c: LIGHT }); return g; };
+    const B2 = (x, w, tx, ty, a, b) => { const g = bubble(svg, x, 96, w, 88, tx, ty, { c: LIGHT }); text(g.inner, x, 91, a, { ...F, c: LIGHT }); g.l2 = text(g.inner, x, 121, b, { ...F, c: LIGHT }); gsap.set(g.l2, { opacity: 0 }); return g; };
     const b1 = B2(150, 220, 124, 166, '他还年轻，', '让他多玩几年。'), b2 = B2(480, 210, 476, 160, '等我老了，', '再好好地信。'), b3 = B2(820, 250, 818, 164, '先把这个机会抓住，', '以后我再悔改。');
     mo.show(tl, tE - .3); so.show(tl, tE - .3); man.show(tl, tE - .2); yo.show(tl, tE - .1); [mo, so, man, yo].forEach(p => p.breathe(tl, tE, tCh + 5));
     on(tl, ball, tE, .4); const n = Math.max(2, Math.round((tCh + 4 - tE) / .8));
     for (let i = 0; i < n; i++) { bm.to(tl, tE + .2 + i * .8, .4, { y: GY - 64 }, 'power2.out'); bm.to(tl, tE + .6 + i * .8, .4, { y: GY - 12 }, 'power2.in'); }
-    POP(tl, b1, t0); mo.talk(tl, t0, 1.6); mo.gesture(tl, t0 + .2, 1.4, .6); mo.face(tl, t0 + 1.8, 'smile');
-    POP(tl, b2, tOl); man.talk(tl, tOl, 1.6); man.pose(tl, tOl, 'shrug', .5); man.face(tl, tOl + 1.7, 'grin'); on(tl, cal.g, tOl + .2, .4);
+    POP(tl, b1, t0); on(tl, b1.l2, OPT(AT, s, 'play', t0 + 1), .4); mo.talk(tl, t0, 1.6); mo.gesture(tl, t0 + .2, 1.4, .6); mo.face(tl, t0 + 1.8, 'smile');
+    POP(tl, b2, tOl); on(tl, b2.l2, OPT(AT, s, 'old2', tOl + 1), .4); man.talk(tl, tOl, 1.6); man.pose(tl, tOl, 'shrug', .5); man.face(tl, tOl + 1.7, 'grin'); on(tl, cal.g, tOl + .2, .4);
     cal.pages.forEach((pg, i) => tl.to(pg, { scaleY: 0, svgOrigin: cal.o, opacity: 0, duration: .3, ease: 'power2.in' }, tOl + .7 + i * .35));
     yo.pose(tl, tCh - .5, 'hug', .5); const [hx, hy] = yo.handAt(1), pu = purseG(svg, hx + 4, hy - 4, 1.3);
-    POP(tl, b3, tCh); yo.talk(tl, tCh, 2); popIn(tl, pu, tCh + .3, .4); yo.face(tl, tCh + 2.1, 'grin');
+    POP(tl, b3, tCh); on(tl, b3.l2, OPT(AT, s, 'chance2', tCh + 1.4), .4); yo.talk(tl, tCh, 2); popIn(tl, pu, tCh + .3, .4); yo.face(tl, tCh + 2.1, 'grin');
   };
 
   // ════════ 第九句 ════════
