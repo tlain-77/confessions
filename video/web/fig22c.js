@@ -259,6 +259,7 @@
     [t0 + 1.4, t0 + 4.2].forEach(t => { man.to(tl, t, .45, { a1: 84, e1: 96, head: -10 }); man.to(tl, t + 1, .45, { a1: 58, e1: 74, head: -4 }); });
     // 舒舒服服
     SHOW(tl, lC, OPT(AT, s, 'cl', tCo + 1.4) + .1); man.face(tl, tCo + .1, 'grin'); man.to(tl, tCo + .3, .6, { lean: -20 });
+    { const [x2, y2] = man.handAt(1); cf.st.x = x2; cf.st.y = y2; cf.draw(); }   // 放下杯子时换成桌外的杯子：位置按后仰之后的手
     // 却能让我们离开神的毒药：杯子发出病恹恹的绿光
     on(tl, cg, tAw + .2, .8); SHOW(tl, lA, tAw + .8); man.face(tl, tAw + 1, 'tired');
     // 拉出来：光里伸来一道金线，他放下杯子站起来
