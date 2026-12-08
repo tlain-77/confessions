@@ -16,7 +16,7 @@ for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range
   if [ ! -f $f ]; then
     FRAMES_DIR=/dev/shm/frames_s20 PAGE=self20.html node render.mjs --fps 30 --workers ${WORKERS:-3} --crf ${CRF:-16} --preset ${PRESET:-fast} --from $s --to $to --audio none --out $f.tmp.mp4 2>&1 | grep --line-buffered -v "warning"
     n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 $f.tmp.mp4)
-    want=$(python3 -c "print(round($to * 30) - round($s * 30))")
+    want=$(python3 -c "import math; print(math.floor($to * 30 + .5) - math.floor($s * 30 + .5))")   # 跟 render.mjs 的 Math.round 一样（.5 进位）
     echo "CHUNK self20 $s frames $n (want $want)"; [ "$n" = "$want" ]
     mv $f.tmp.mp4 $f
   fi
