@@ -117,7 +117,7 @@
     fadeOut(tl, fly, tWr + .2, .5);
     // 第十三章：坐在地上读故事
     SHOW(tl, l13, tCh + .1); fadeOut(tl, [xx, lWr], tCh - .1, .5); tl.to(th, { opacity: .4, duration: .6 }, tCh);
-    tl.set(mg, { opacity: 0 }, tCh + .3); kid.turn(tl, tCh + .2, 1); kid.pose(tl, tCh + .3, 'sitFloor', .45, { a1: 66, e1: 46, a2: 58, e2: 52, head: 14 }); on(tl, sc, tCh + .6, .4); kid.face(tl, tCh + .5, 'look');
+    tl.to(mg, { opacity: 0, duration: .3 }, tCh + .15); kid.turn(tl, tCh + .2, 1); kid.pose(tl, tCh + .3, 'sitFloor', .45, { a1: 66, e1: 46, a2: 58, e2: 52, head: 14 }); on(tl, sc, tCh + .6, .4); kid.face(tl, tCh + .5, 'look');
     // 他的好奇心跑到了狄多的故事里：船开走了，岸上起了火；他读得哭了
     on(tl, pn, tDi - .4, .6); flicker(tl, fi, tDi, tDi + 3.4); tl.to(sh, { x: -34, duration: 3, ease: 'sine.inOut' }, tDi); SHOW(tl, lDi, OPT(AT, s, 'dl', tDi + 1.6) + .15);
     kid.face(tl, tDi + .8, 'cry'); kid.tears(tl, tDi + 1, 2.4);

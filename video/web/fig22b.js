@@ -95,7 +95,7 @@
     const qm = at_(QM(svg, 492, 236, 50), 492, 218);
     const rd = rulerG(svg, 860, 116, -24, 100), xx = at_(X(svg, 860, 128, 56), 860, 108), lN = L(svg, 860, 186, '一点都不怕', GOLD, 22);
     const ball = mk('g', { opacity: 0 }, svg); mk('circle', { cx: 520, cy: 300, r: 11, fill: 'rgba(240,180,140,.4)', stroke: '#f0b48c', 'stroke-width': 2.2 }, ball); P(ball, 'M509,300 Q520,294 531,300', { c: '#f0b48c', w: 1.6 }); ball._o = '520 300';
-    const w1 = wavesG(svg, 372, 210, 1, 3, LIGHT), w2 = wavesG(svg, 648, 206, -1, 3, LIGHT);
+    const w1 = wavesG(svg, 372, 210, 1, 3, LIGHT), w2 = wavesG(svg, 648, 206, -1, 3, LIGHT); [w1, w2].forEach(w => w.ws.forEach(a => gsap.set(a, { opacity: 0 })));   // 波纹先藏着，由 pulse 一道道亮起来（不然组一亮就先整个闪一下）
     const say = sayB(svg, 560, 200, 492, 290, GOLD, 86), lE = L(svg, 560, 140, '就学会了', GOLD, 24);
     on(tl, sl, tE - .3, .5); nu.show(tl, tE - .3); kid.show(tl, tE - .2); [nu, kid].forEach(p => p.breathe(tl, tE, tLe + 6)); SHOW(tl, lL, t0 + .5);
     // 一开始他也不会

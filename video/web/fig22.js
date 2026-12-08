@@ -381,7 +381,7 @@
     ng.forEach((n, i) => tl.fromTo(n, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .6, immediateRender: false }, tEn + .3 + i * .25));
     // 学到后来，连英文歌都不想听了：摘下耳机，音符变灰掉下去
     fadeOut(tl, [hp, l1], tSo, .4); st.face(tl, tSo + .1, 'tired'); st.to(tl, tSo + .2, .5, { head: 14 });
-    ng.forEach((n, i) => fadeOut(tl, n, tSo + .1 + i * .08, .3)); nd.forEach((n, i) => { tl.set(n, { opacity: 1 }, tSo + .1 + i * .08); tl.to(n, { y: 120, opacity: 0, duration: 1.2, ease: 'power2.in' }, tSo + .25 + i * .1); }); SHOW(tl, l2, tSo + .2);
+    ng.forEach((n, i) => fadeOut(tl, n, tSo + .1 + i * .08, .3)); nd.forEach((n, i) => { tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, tSo + .1 + i * .08); tl.to(n, { y: 120, opacity: 0, duration: 1.2, ease: 'power2.in' }, tSo + .25 + i * .1); }); SHOW(tl, l2, tSo + .2);
     // 不是歌不好听：一个大音符重新亮起，打勾
     popIn(tl, big, tNs + .1, .5); popIn(tl, okN, tNs + .5, .4); st.to(tl, tNs + .2, .4, { head: 0 }); st.face(tl, tNs + .3, 'neutral');
     // 是背单词、考试：一叠单词卡、一张打满红叉的卷子
