@@ -119,7 +119,7 @@
     SHOW(tl, l13, tCh + .1); fadeOut(tl, [xx, lWr], tCh - .1, .5); tl.to(th, { opacity: .4, duration: .6 }, tCh);
     tl.set(mg, { opacity: 0 }, tCh + .3); kid.turn(tl, tCh + .2, 1); kid.pose(tl, tCh + .3, 'sitFloor', .45, { a1: 66, e1: 46, a2: 58, e2: 52, head: 14 }); on(tl, sc, tCh + .6, .4); kid.face(tl, tCh + .5, 'look');
     // 他的好奇心跑到了狄多的故事里：船开走了，岸上起了火；他读得哭了
-    on(tl, pn, tDi - .4, .6); flicker(tl, fi, tDi, tDi + 3.4); tl.to(sh, { x: -34, duration: 3, ease: 'sine.inOut' }, tDi); SHOW(tl, lDi, tDi + .5);
+    on(tl, pn, tDi - .4, .6); flicker(tl, fi, tDi, tDi + 3.4); tl.to(sh, { x: -34, duration: 3, ease: 'sine.inOut' }, tDi); SHOW(tl, lDi, OPT(AT, s, 'dl', tDi + 1.6) + .15);
     kid.face(tl, tDi + .8, 'cry'); kid.tears(tl, tDi + 1, 2.4);
   };
 
@@ -232,10 +232,10 @@
       tl.fromTo(p, { opacity: 0, y: 4 }, { opacity: .75, y: -8, duration: .3, immediateRender: false }, t + i * .4); tl.to(p, { opacity: 0, y: -26, duration: .45 }, t + i * .4 + .3); } }
     // 你的法律有一种辛酸：喝下去，苦得皱眉
     tl.to(cup.st, { rot: 34, duration: .4, yoyo: true, repeat: 1, repeatDelay: .3, ease: 'sine.inOut', onUpdate: () => cup.draw() }, tBi - .5);
-    kid.face(tl, tBi - .1, 'frown'); kid.shakeBody(tl, tBi, .7, 1); SHOW(tl, lB, tBi + .2);
+    kid.face(tl, tBi - .1, 'frown'); kid.shakeBody(tl, tBi, .7, 1); SHOW(tl, lB, OPT(AT, s, 'bl', tBi + 1.5) + .1);
     // 可是这种辛酸是有益的：病好了，坐起来笑
     mo.pose(tl, tGo - .6, 'stand', .5, { a1: 22, e1: 40 }); kid.pose(tl, tGo - .3, 'sitFloor', .7, { a1: 30, e1: 40, a2: 24, e2: 46 }); kid.face(tl, tGo + .2, 'happy');
-    on(tl, kg, tGo, .8); sparkle(tl, svg, 540, TOP - 70, tGo + .4, { r: 26 }); SHOW(tl, lG, tGo + .4); mo.face(tl, tGo + .3, 'happy'); hearts(tl, svg, 450, 190, tGo + .8, 2, { s: 9 });
+    on(tl, kg, tGo, .8); sparkle(tl, svg, 540, TOP - 70, tGo + .4, { r: 26 }); SHOW(tl, lG, OPT(AT, s, 'gl', tGo + 1.2) + .3); mo.face(tl, tGo + .3, 'happy'); hearts(tl, svg, 450, 190, tGo + .8, 2, { s: 9 });
     // 有益在哪里？
     popIn(tl, q, tWh + .05, .45);
   };
@@ -258,7 +258,7 @@
     // 慢慢地喝
     [t0 + 1.4, t0 + 4.2].forEach(t => { man.to(tl, t, .45, { a1: 84, e1: 96, head: -10 }); man.to(tl, t + 1, .45, { a1: 58, e1: 74, head: -4 }); });
     // 舒舒服服
-    SHOW(tl, lC, tCo + .2); man.face(tl, tCo + .1, 'grin'); man.to(tl, tCo + .3, .6, { lean: -20 });
+    SHOW(tl, lC, OPT(AT, s, 'cl', tCo + 1.4) + .1); man.face(tl, tCo + .1, 'grin'); man.to(tl, tCo + .3, .6, { lean: -20 });
     // 却能让我们离开神的毒药：杯子发出病恹恹的绿光
     on(tl, cg, tAw + .2, .8); SHOW(tl, lA, tAw + .8); man.face(tl, tAw + 1, 'tired');
     // 拉出来：光里伸来一道金线，他放下杯子站起来
@@ -290,7 +290,7 @@
     // 现在却遵守你的话：站起来，拿着神的话，转身回到路上
     fadeOut(tl, l1, tKe + .7, .4); man.pose(tl, tKe, 'stand', .4, READ); on(tl, bk, tKe + .1, .4); man.face(tl, tKe + .2, 'content'); man.walk(tl, tKe + .4, 560, 1.8); SHOW(tl, l2, tKe + .6);
     // 我受苦是与我有益：荆棘那里亮起一点光
-    on(tl, tg, tGo, .8); sparkle(tl, svg, 200, GY - 40, tGo + .2, { r: 30 }); SHOW(tl, l3, tGo + .3); tl.to(th, { opacity: .55, duration: .6 }, tGo + .2);
+    on(tl, tg, tGo, .8); sparkle(tl, svg, 200, GY - 40, tGo + .2, { r: 30 }); SHOW(tl, l3, OPT(AT, s, 'gl', tGo + 1.3) + .1); tl.to(th, { opacity: .55, duration: .6 }, tGo + .2);
     // 为要使我学习你的律例：走到光下，低头读
     fadeOut(tl, l2, tLe - .5, .4); man.walk(tl, tLe - .4, 770, 1.4); on(tl, bm, tLe + .4, .9); SHOW(tl, l4, tLe + .3); man.face(tl, tLe + 1, 'happy');
     sparkle(tl, svg, 800, GY - 90, tLe + 1.3, { r: 22 }); void bg;
@@ -414,12 +414,12 @@
     on(tl, lt, tRo, .7); ps.forEach((p, i) => { p.show(tl, tRo + .2 + i * .12, .6); p.breathe(tl, tRo, tKn + 4); p.to(tl, tRo + 1 + i * .2, .5, { a1: 150 }); p.to(tl, tRo + 1.5 + i * .2, .5, { a1: 140 }); });
     // 没有一个因行律法能在神的面前称义：举着的石版上一个个打叉
     const xs = ps.map(p => { const [x, y] = p.handAt(1); return at_(X(g2, x, y - 13, 34), x, y - 25); });
-    const lN = L(g2, 500, 96, '没有一个因行律法能在神的面前称义', SOFT, 22), lK = L(g2, 500, 96, '叫人知罪', GOLD, 26);
+    const lN = L(g2, 500, 96, '没有一个因行律法能在神的面前称义', SOFT, 22);   // “叫人知罪”是这一场最后几个字，标签来不及看清就换场了：不加标签，下面经文卡里有
     xs.forEach((x, i) => popIn(tl, x, tNo + .3 + i * .18, .4)); SHOW(tl, lN, tNo + .4); ps.forEach((p, i) => p.face(tl, tNo + .4 + i * .18, 'sad'));
     // 因为律法本是叫人知罪：把石版放下来读，石版一亮，照出各人身上的暗斑，人都低下头
     fadeOut(tl, [...xs, lN], tKn - .3, .5); ps.forEach((p, i) => { p.pose(tl, tKn - .2 + i * .06, 'stand', .6, { a1: 24, e1: 62, a2: 14, e2: 20, head: 12 }); tl.to(p.ti, { y: 24, duration: .6, ease: 'power2.inOut' }, tKn - .2 + i * .06); });   // 石版放到胸前，不挡脸
     const tgs = ps.map(p => { const [x, y] = p.handAt(1); return glow(g2, x, y - 2, 26, { a: .6 }); }), sps = ps.map(p => { const [x, y] = p.chestAt(); return heartDark(g2, x - 2, y + 4, 7); });
-    on(tl, tgs, tKn + .4, .6); on(tl, sps, tKn + .7, .6); SHOW(tl, lK, tKn + .3);
+    on(tl, tgs, tKn + .4, .6); on(tl, sps, tKn + .7, .6);
     ps.forEach((p, i) => { p.to(tl, tKn + 1.1 + i * .08, .6, { head: 26 }); p.face(tl, tKn + 1, 'cry'); });
   };
 

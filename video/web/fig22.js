@@ -388,7 +388,7 @@
     fadeOut(tl, [big, okN, l2], tWo - .2, .4); popIn(tl, cw, tWo + .05, .5); SHOW(tl, l3, tWo + .1); st.face(tl, tWo + .3, 'worry'); st.pose(tl, tWo + .2, { ...SIT, head: 18 }, .5);
     popIn(tl, ex, tEx + .05, .5); SHOW(tl, l4, tEx + .1); st.sweat(tl, tEx + .3, 1.2); st.face(tl, tEx + .3, 'tired');
     // 把甜的东西变成苦的了：金色的糖变成绿色的
-    popIn(tl, cd, tBi - .4, .4); on(tl, cd2, tBi + .4, .8); fadeOut(tl, cd, tBi + .5, .8); SHOW(tl, l5, tBi + .3);
+    popIn(tl, cd, tBi - .4, .4); on(tl, cd2, tBi + .4, .8); fadeOut(tl, cd, tBi + .5, .8); SHOW(tl, l5, OPT(AT, s, 'bl', tBi + 2.1) + .1);
   };
 
   // ── 信仰也可能被我们弄苦：一间屋子，墙上的架子上一本圣经；父亲指着，孩子坐在桌边抄经文（纸一张张叠起来：抄十遍）；
