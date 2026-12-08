@@ -338,7 +338,7 @@
       tl.fromTo(e, { x: 0, y: 0 }, { x: -62 + i * 4, y: -56, duration: .5, ease: 'power2.out', immediateRender: false }, t);
       tl.to(e, { x: -90 + i * 12, y: 64, opacity: 0, duration: .7, ease: 'power2.in' }, t + .5); });
     L.k.shakeBody(tl, tNw + .6, .8, .3); popIn(tl, xL, tNw + 1, .4); SHOW(tl, lNw, tNw + .2);
-    fadeOut(tl, [okT, lGd], tWh - .3, .3); on(tl, lt, tWh, .7); on(tl, [rL, rR], tWh + .3, .7); popIn(tl, okL, tWh + .9, .4); popIn(tl, okR, tWh + 1.1, .4); SHOW(tl, lWh, tWh + .5);
+    fadeOut(tl, [okT, lGd], tWh - .3, .3); on(tl, lt, tWh, .7); on(tl, [rL, rR], tWh + .3, .7); popIn(tl, okL, tWh + .9, .4); popIn(tl, okR, tWh + 1.1, .4); SHOW(tl, lWh, OPT(AT, s, 'whatW', tWh + .5));
     const [hx1, hy1] = L.k.chestAt(), [hx2, hy2] = R.k.chestAt();
     const hL = heartStone(svg, hx1, hy1, 15), hR = heartGold(svg, hx2, hy2, 15), cL = rayG(svg, 480, 92, hx1, hy1, 50, .14), cR = rayG(svg, 480, 92, hx2, hy2, 50, .14);
     fadeOut(tl, [okL, okR, lWh, lNw, xL], tHo - .3, .3); tl.to([rL, rR], { opacity: .3, duration: .4 }, tHo - .3);
@@ -414,7 +414,7 @@
     const lQ = lab(svg, 500, 214, '但我的天主，你却使之有益于我', { s: 24, c: GOLD }), lCe = lab(svg, 500, 252, '整章的中心', { s: 24, c: WARM });
     const lKi = lab(svg, 230, 412, '孩子做得不好', { s: 24, c: BADL }), lGw = lab(svg, 500, 214, '可是神做得好', { s: 28, c: GOLD });
     on(tl, [ch, dk], tE - .4, .5); on(tl, bk, tE - .3, .4); kid.show(tl, tE - .3); ad.show(tl, tE - .2); kid.breathe(tl, tE, tGw + 6); ad.breathe(tl, tE, tGw + 6);
-    ad.pose(tl, t0 + .3, 'point', .4); ad.talk(tl, t0 + .5, 1.4, 'shout');
+    ad.pose(tl, t0 + .3, 'point', .4); ad.talk(tl, t0 + .5, 1.4, 'talkf');
     popIn(tl, xA, tNw + .3, .4); SHOW(tl, lNw, tNw + .2);
     on(tl, lt, tGo, .8); SHOW(tl, lQ, tGo + .3); kid.face(tl, tGo + .4, 'look'); ad.pose(tl, tGo, 'relax', .5);
     tl.to(lt, { scale: 1.2, svgOrigin: '500 100', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tCe); SHOW(tl, lCe, tCe + .3);
@@ -577,7 +577,7 @@
     const lQ = lab(svg, 480, 70, '“确应受惩罚”', { s: 28, c: GOLD }), lCo = lab(svg, 730, 412, '抱怨过大人和老师', { s: 24, c: BADL }), lDe = lab(svg, 330, 412, '我挨打，也是我应得的', { s: 26, c: LIGHT });
     kid.show(tl, tE - .3); [te, m1, m2].forEach((p, i) => p.show(tl, tE - .2 + i * .08)); [kid, te, m1, m2].forEach(p => p.breathe(tl, tE, tDe + 6));
     SHOW(tl, lQ, tQu); kid.face(tl, tQu + .3, 'look');
-    kid.pose(tl, tCo, 'point', .35); kid.face(tl, tCo + .1, 'angry'); kid.talk(tl, tCo + .2, 1.6, 'shout'); steam(tl, svg, 330, GY - 150, tCo + .3, 1.6); SHOW(tl, lCo, tCo + .2);
+    kid.pose(tl, tCo, 'point', .35); kid.face(tl, tCo + .1, 'angry'); kid.talk(tl, tCo + .2, 1.6, 'talkf'); steam(tl, svg, 330, GY - 150, tCo + .3, 1.6); SHOW(tl, lCo, tCo + .2);
     te.face(tl, tCo + .5, 'frown'); m1.face(tl, tCo + .6, 'worry'); m2.face(tl, tCo + .6, 'frown');
     fadeOut(tl, lCo, tAd - .2, .3); kid.pose(tl, tAd, { a1: 32, e1: 118, a2: 10, e2: 20, head: 18 }, .6); kid.face(tl, tAd + .2, 'sad');
     SHOW(tl, lDe, tDe); kid.nod(tl, tDe + .4, 1, 8); te.face(tl, tDe + .6, 'neutral'); m1.face(tl, tDe + .6, 'content'); m2.face(tl, tDe + .6, 'neutral');
@@ -894,7 +894,7 @@
     on(tl, [hD, th], tE - .2, .5);
     drawOn(tl, ar, t0 + 1.3, .7); SHOW(tl, lOut, t0 + 1.6);
     tl.to(th, { scale: 1.12, svgOrigin: th._o, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tBe + .3); me.face(tl, tBe + .3, 'cry'); me.shakeBody(tl, tBe + .4, 1.2, .4); SHOW(tl, lBe, tBe + 1);
-    S.place(tl, tWa + .2, [L, F, W, C], 1.3); tl.to(L.inn, { opacity: 1, duration: .6 }, tWa + .9); sparkle(tl, svg, S.SX - 66, S.YS[0], tWa + 1.4, { r: 24 }); SHOW(tl, lWa, tWa + .8); fadeOut(tl, [ar, lOut], tWa + .2, .4);
+    S.place(tl, tWa + .2, [L, F, W, C], 1.3); tl.to(L.inn, { opacity: 1, duration: .6 }, Math.max(tWa + .9, tGo - .1)); sparkle(tl, svg, S.SX - 66, S.YS[0], tWa + 1.4, { r: 24 }); SHOW(tl, lWa, tWa + .8); fadeOut(tl, [ar, lOut], tWa + .2, .4);
     fadeOut(tl, lBe, tGo - .2, .3); fadeOut(tl, hD, tGo, .4); on(tl, hG, tGo, .4); tl.to(th, { y: 140, opacity: 0, duration: .8, ease: 'power2.in' }, tGo + .1);
     drawOn(tl, ln, tGo + .2, .6); SHOW(tl, lGo, tGo + .1); me.face(tl, tGo + .3, 'content'); sparkle(tl, svg, hx, hy, tGo + .4, { r: 22 });
   };

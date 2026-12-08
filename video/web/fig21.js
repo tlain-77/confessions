@@ -234,12 +234,12 @@
     on(tl, sc.g, tE - .4, .6); kid.show(tl, tE - .3); kid.breathe(tl, tE, tNo + 1);
     // 小时候：故事比读书写字更重要——左边沉下去
     kid.face(tl, t0 + .3, 'happy'); kid.pose(tl, tMo - .3, 'point', .4);
-    tl.to(sc.beam, { rotation: -12, svgOrigin: sc.o, duration: 1, ease: 'back.out(1.6)' }, tMo); SHOW(tl, l1, tMo + .3);
+    tl.to(sc.beam, { rotation: -12, svgOrigin: sc.o, duration: 1, ease: 'back.out(1.6)' }, tMo); SHOW(tl, l1, OPT(AT, s, 'moreW', tMo + .3));
     // 现在：一团光照到天平上
     kid.fade(tl, tNo - .2, 0, .6); fadeOut(tl, l1, tNo, .4); man.show(tl, tNo); man.breathe(tl, tNo, tBe + 6);
     on(tl, lt, tNo + .3, .7); on(tl, bm, tNo + .6, .8); man.face(tl, tNo + .6, 'look');
     // 不对：最早学的最基本的东西——天平翻过来，石板那边沉下去
-    tl.to(sc.beam, { rotation: 12, svgOrigin: sc.o, duration: 1.4, ease: 'power2.inOut' }, tBa + .2); SHOW(tl, l2, tBa + .6); man.nod(tl, tBa + 1.2, 2, 8);
+    tl.to(sc.beam, { rotation: 12, svgOrigin: sc.o, duration: 1.4, ease: 'power2.inOut' }, tBa + .2); SHOW(tl, l2, OPT(AT, s, 'basicW', tBa + .6)); man.nod(tl, tBa + 1.2, 2, 8);
     SHOW(tl, l3, tBe + .1); sparkle(tl, svg, 660, 206, tBe + .3, { r: 26 }); man.face(tl, tBe + .3, 'content');
   };
 
@@ -265,41 +265,31 @@
     SHOW(tl, l2, tTr + .1); au.face(tl, tTr + .3, 'content'); sparkle(tl, svg, cx, cy, tTr + .4, { r: 22 });
   };
 
-  // ── 感觉会骗人：左边一格，一根筷子插在水杯里，看起来是折的——一道绿色虚线：其实是直的；
-  //    右边一格，柏拉图的洞穴比喻：几个人被锁着，面朝洞壁坐着；后面一堆火，有人举着一个剪纸的鸟从火前经过，墙上一个大影子在动，他们指着影子当真；
+  // ── 感觉会骗人（两个真实的错觉）：左边一格，一根筷子插在水杯里，看起来是折的——一道绿色虚线：其实是直的；
+  //    右边一格，两条一样长的线：上面一条两头箭头朝外，下面一条两头箭头朝里，看起来下面那条长（≠）；两道绿色虚线从两头垂下来——其实一样长（=）；
   //    最后中间一本打开的圣经发出光，“不是如此！”
   A.cave19 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), tE = tEnter(AT, s);
-    const t0 = AT(s.at), tCa = OPT(AT, s, 'cave', t0 + 2.4), tWo = OPT(AT, s, 'word', tCa + 3), tSh = OPT(AT, s, 'shout', tWo + 2.4);
+    const t0 = AT(s.at), tLi = OPT(AT, s, 'lines', t0 + 1.6), tWo = OPT(AT, s, 'word', tLi + 4), tSh = OPT(AT, s, 'shout', tWo + 2.4);
     const pa = panelG(svg, 200, 196, 330, 300), pb = panelG(svg, 640, 196, 500, 300);
     // 左格：水杯和筷子
     const gl = glassG(svg, 200, 318); P(gl.g, 'M90,318 L310,318', { c: WOOD, w: 3 });
     const xb = at_(X(svg, gl.bend[0] - 26, gl.bend[1] + 14, 30), gl.bend[0] - 26, gl.bend[1]), ok = at_(OK(svg, gl.fix[0] + 28, gl.fix[1] + 6, 30), gl.fix[0] + 28, gl.fix[1] - 8);
-    // 右格：洞穴（左边洞壁，右边洞口有火光）
-    const cave = mk('g', { opacity: 0 }, svg);
-    mk('path', { d: 'M398,340 L398,92 Q420,58 470,56 L860,56 Q884,58 884,96', fill: 'none', stroke: STONE, 'stroke-width': 4, 'stroke-linecap': 'round' }, cave);
-    mk('rect', { x: 404, y: 96, width: 78, height: 240, fill: 'rgba(120,112,100,.22)', stroke: 'rgba(154,163,166,.6)', 'stroke-width': 2 }, cave);
-    P(cave, 'M390,340 L890,340', { c: STONE, w: 3 });
-    const fire = fireG(svg, 840, 340, 6, 70, 70);
-    const pr = [560, 625].map(x => { const p = person(svg, { x, y: 340, h: 110, op: 0, f: -1 }); p.pose(tl, 0, 'sitFloor', .01); p.face(tl, 0, 'look', .01); return p; });
-    const chains = P(svg, 'M530,330 L660,330', { c: '#8f8a80', w: 3, dash: '4 3', op: 0 });
-    const car = person(svg, { x: 790, y: 340, h: 120, op: 0, f: -1 }); car.face(tl, 0, 'neutral', .01);
-    const bird = held(mk('g', { opacity: 0 }, car.root)); mk('path', { d: 'M-16,0 Q-6,-14 4,-4 Q14,-16 22,-2 Q8,4 -16,0 Z', fill: 'rgba(217,201,168,.6)', stroke: SAND, 'stroke-width': 1.6 }, bird); car.hold(bird, 1, 0, -8);
-    const shG = mk('g', { opacity: 0 }, svg), shadow = mk('path', { d: 'M-48,0 Q-18,-42 12,-12 Q42,-48 66,-6 Q24,12 -48,0 Z', fill: 'rgba(4,4,6,.82)' }, shG), sm = mover(shG, 436, 206, 0, .62);
-    const lC = L(svg, 640, 384, '洞穴比喻', SOFT, 22);
+    // 右格：两条一样长的线（上：<——>，下：>——<）
+    const XA = 545, XB = 735, YA = 128, YB = 244, F = 22, ml = mk('g', { opacity: 0 }, svg);
+    P(ml, `M${XA},${YA} L${XB},${YA} M${XA + F},${YA - F} L${XA},${YA} L${XA + F},${YA + F} M${XB - F},${YA - F} L${XB},${YA} L${XB - F},${YA + F}`, { c: SAND, w: 4 });
+    P(ml, `M${XA},${YB} L${XB},${YB} M${XA - F},${YB - F} L${XA},${YB} L${XA - F},${YB + F} M${XB + F},${YB - F} L${XB},${YB} L${XB + F},${YB + F}`, { c: SAND, w: 4 });
+    const gd = P(svg, `M${XA},${YA - 44} L${XA},${YB + 44} M${XB},${YA - 44} L${XB},${YB + 44}`, { c: GREEN, w: 2.6, dash: '6 6' }); hide(gd);
+    const ne = at_(L(svg, 838, 204, '≠', BADL, 58), 838, 186), eq = at_(L(svg, 838, 204, '=', GREEN, 58), 838, 186);
     // 中间：圣经的光
     const bb = bibleG(svg, 500, 300, 1.15), sh = bubble(svg, 500, 120, 220, 80, 500, 236, { kind: 'shout', t: '不是如此！', s: 34, c: GOLD, tc: '#f3d38c' });
-    on(tl, [pa, gl.g], tE - .4, .6); on(tl, [pb, cave], tE - .3, .6);
+    on(tl, [pa, gl.g], tE - .4, .6); on(tl, pb, tE - .3, .6);
     // 我们的感觉常常会骗我们：筷子看起来是折的；绿色虚线——其实是直的
-    tl.to(gl.bent, { opacity: .5, duration: .4, yoyo: true, repeat: 3 }, t0 + .4); popIn(tl, xb, t0 + 1, .4); drawOn(tl, gl.real, t0 + 1.6, .6); popIn(tl, ok, t0 + 2.2, .4);
-    // 洞穴比喻：被锁着的人面朝洞壁；火光、举着鸟的人；墙上的影子在动，他们当真
-    on(tl, fire.g, tCa - .6, .5); flicker(tl, fire, tCa - .6, tSh + 4); pr.forEach((p, i) => p.show(tl, tCa - .5 + i * .1)); on(tl, chains, tCa - .3, .4);
-    car.show(tl, tCa); on(tl, bird, tCa, .3); car.pose(tl, tCa, { a1: 150, e1: 10 }, .01); SHOW(tl, lC, tCa + 1.2);
-    car.walk(tl, tCa + .4, 720, 2.4, { amp: .6 }); tl.to(shG, { opacity: 1, duration: .5 }, tCa + .4); sm.to(tl, tCa + .4, 2.4, { x: 450, y: 186 }, 'sine.inOut');
-    tl.to(shadow, { scaleY: .6, svgOrigin: '0 0', duration: .3, yoyo: true, repeat: 7, ease: 'sine.inOut' }, tCa + .4);
-    pr[0].pose(tl, tCa + 1, { a1: 150, e1: 0 }, .4); pr[0].face(tl, tCa + 1, 'wow'); pr[1].face(tl, tCa + 1.3, 'happy');
+    tl.to(gl.bent, { opacity: .5, duration: .4, yoyo: true, repeat: 3 }, t0 + .3); popIn(tl, xb, t0 + .8, .4); drawOn(tl, gl.real, t0 + 1.2, .6); popIn(tl, ok, t0 + 1.7, .4);
+    // 两条线：看起来不一样长；两道虚线垂下来——其实一样长
+    on(tl, ml, tLi, .5); popIn(tl, ne, tLi + .8, .4); drawOn(tl, gd, tLi + 1.5, .6); fadeOut(tl, ne, tLi + 2.1, .25); popIn(tl, eq, tLi + 2.3, .4);
     // 我们需要神的话：两格淡下去，中间一本圣经发出光；“不是如此！”
-    tl.to([pa, pb, gl.g, xb, ok, cave, chains, shG, lC], { opacity: .25, duration: .6 }, tWo - .2); pr.forEach(p => p.fade(tl, tWo - .2, .25, .6)); car.fade(tl, tWo - .2, .25, .6); tl.to(fire.g, { opacity: .25, duration: .6 }, tWo - .2);
+    tl.to([pa, pb, gl.g, xb, ok, ml, gd, eq], { opacity: .25, duration: .6 }, tWo - .2);
     popIn(tl, bb, tWo + .1, .7); sparkle(tl, svg, 500, 280, tWo + .7, { r: 30 });
     POP(tl, sh, tSh, .45); tl.to(sh, { scale: 1.08, svgOrigin: '500 236', duration: .2, yoyo: true, repeat: 1 }, tSh + .7);
   };
@@ -345,7 +335,7 @@
     au.face(tl, t0 + .2, 'look'); au.pose(tl, t0 + .3, { ...H1, a1: 84, a2: -46 }, .5); au.pose(tl, t0 + .9, { ...H1, a1: 62, a2: -70 }, .5); au.pose(tl, t0 + 1.5, H1, .4);
     // 宁可忘掉那个故事：故事那卷落下去，淡掉
     tl.set(scr, { opacity: 0 }, tFo + .2); tl.set(drop, { opacity: 1 }, tFo + .2); tl.to(drop, { y: GY - sy - 10, rotation: 30, svgOrigin: `${sx} ${sy}`, duration: .7, ease: 'power2.in' }, tFo + .2);
-    tl.to(drop, { opacity: 0, duration: .9 }, tFo + 1); SHOW(tl, l1, tFo + .3); au.pose(tl, tFo + .2, { ...H1, a2: -20, e2: 10 }, .4);
+    tl.to(drop, { opacity: 0, duration: .9 }, tFo + 1); SHOW(tl, l1, OPT(AT, s, 'forgetW', tFo + .3)); au.pose(tl, tFo + .2, { ...H1, a2: -20, e2: 10 }, .4);
     // 也不要忘掉读书写字：把石板举起来
     au.pose(tl, tKe, { ...H1, a1: 150, e1: 10, a2: -20, e2: 10, head: -10 }, .6); au.face(tl, tKe + .2, 'happy'); SHOW(tl, l2, tKe + .3);
     const [hx, hy] = au.handAt(1, { ...au.cur }); sparkle(tl, svg, hx, hy - 26, tKe + .7, { r: 26 });
@@ -498,7 +488,7 @@
     au.show(tl, tNo - .4); au.breathe(tl, tNo, tIl + 6); au.walk(tl, tNo - .2, 700, 1); au.face(tl, tNo + .5, 'frown');
     au.pose(tl, tNo + .4, { a1: 100, e1: 40 }, .3); au.waveHand(tl, tNo + .6, 1, 1); au.pose(tl, tNo + 1.7, 'relax', .3);
     // 那块帘子其实是遮着里面的毛病：他把帘子拉开——老师睡着，孩子在哭
-    au.pose(tl, tIl - .2, 'reach', .4); ct.open(tl, tIl, .14, 1); fadeOut(tl, [l1, l2], tIl, .4); SHOW(tl, l3, tIl + .6);
+    au.pose(tl, tIl - .2, 'reach', .4); ct.open(tl, tIl, .14, 1); fadeOut(tl, [l1, l2], tIl, .4); SHOW(tl, l3, OPT(AT, s, 'illW', tIl + .6));
     zzz(tl, svg, 470, GY - 170, tIl + .8, 3); kid.tears(tl, tIl + .8, 2.4); pb.face(tl, tIl + 1, 'wow'); pb.to(tl, tIl + 1, .4, { lean: -6 });
   };
 
@@ -615,7 +605,7 @@
 
   // ════════ 第五句（第十六句） ════════
   // ── 他向老师们提了一个问题：左边奥古斯丁问；中间一个小框——一条船从特洛伊开到迦太基（诗人说的）；这是真的吗？（问号）
-  //    右边两位老师：一位耸耸肩“不知道。”；一位摇摇手“没有这回事儿。”
+  //    右边两位老师：一位耸耸肩“不知道。”；一位摇摇手“没有这回事。”
   A.ask19 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 384, tE = tEnter(AT, s);
     const t0 = AT(s.at), tQ = OPT(AT, s, 'q', t0 + 2.4), tTr = OPT(AT, s, 'true', tQ + 2.8), tDu = OPT(AT, s, 'dunno', tTr + 1.2), tDw = OPT(AT, s, 'dunnow', tDu + 1.2),
@@ -631,7 +621,7 @@
     const qm = at_(QM(svg, 420, 112, 54), 420, 94);
     const t1 = person(svg, { x: 680, y: GY, h: 176, op: 0, f: -1, beard: true }); t1.face(tl, 0, 'neutral', .01);
     const t2 = person(svg, { x: 850, y: GY, h: 184, op: 0, f: -1, hair: true, beard: true }); t2.face(tl, 0, 'neutral', .01);
-    const b1 = bubble(svg, 640, 130, 150, 64, 670, 196, { t: '不知道。', s: 28, c: SOFT }), b2 = bubble(svg, 820, 100, 230, 64, 840, 186, { t: '没有这回事儿。', s: 28, c: GOLD, tc: '#f3d38c' });
+    const b1 = bubble(svg, 640, 130, 150, 64, 670, 196, { t: '不知道。', s: 28, c: SOFT }), b2 = bubble(svg, 820, 100, 230, 64, 840, 186, { t: '没有这回事。', s: 28, c: GOLD, tc: '#f3d38c' });
     au.show(tl, tE - .3); t1.show(tl, tE - .2); t2.show(tl, tE - .1); [au, t1, t2].forEach(p => p.breathe(tl, tE, tNw + 6));
     au.talk(tl, t0 + .4, 1.6); au.pose(tl, t0 + .4, 'open', .4);
     // 诗人说，埃涅阿斯曾经到过迦太基：小框里一条船从特洛伊开到迦太基
@@ -642,7 +632,7 @@
     popIn(tl, qm, tTr + .1, .4); au.pose(tl, tTr, 'shrug', .4); au.face(tl, tTr, 'look');
     // 学问差一些的会说：不知道——耸耸肩
     t1.pose(tl, tDu + .3, 'shrug', .5); t1.face(tl, tDu + .3, 'blank'); POP(tl, b1, tDw - .1, .4);
-    // 明白一点的会说：没有这回事儿——摆摆手
+    // 明白一点的会说：没有这回事——摆摆手
     t2.pose(tl, tNo + .3, { a1: 100, e1: 40 }, .4); t2.waveHand(tl, tNw, 1.2, 1); t2.face(tl, tNo + .3, 'smile'); POP(tl, b2, tNw - .1, .4);
   };
 
@@ -743,6 +733,7 @@
     on(tl, scg, tB, .4); SHOW(tl, lB, tB + .2); tl.to(scg, { opacity: .5, duration: .8 }, tB + .9);
     man.face(tl, tWh, 'look'); man.pose(tl, tWh, 'think', .5);
     tl.to(sc.beam, { rotation: -14, svgOrigin: sc.o, duration: 1.2, ease: 'back.out(1.4)' }, tWh + .8); SHOW(tl, lW, tWh + 1.4);
+    tl.to(lA, { y: 43, duration: 1.2, ease: 'back.out(1.4)' }, tWh + .8); tl.to(lB, { y: -43, duration: 1.2, ease: 'back.out(1.4)' }, tWh + .8);   // 两个标签跟着盘子上下，免得压在书卷上
     man.pose(tl, tSa, 'relax', .4); man.face(tl, tSa + .2, 'content'); man.nod(tl, tSa + .6, 2, 8);
     popIn(tl, ok, tKn + .2, .4);
   };
@@ -798,7 +789,7 @@
     const t0 = AT(s.at), tHe = OPT(AT, s, 'heart', t0 + 1.6), tRe = OPT(AT, s, 'read', tHe + 2), tLo = OPT(AT, s, 'love', tRe + 1.2), tAb = OPT(AT, s, 'above', tLo + 1.6), tGo = OPT(AT, s, 'god', tAb + 2.2), tMe = OPT(AT, s, 'mess', tGo + 1.2);
     ground(svg, 60, 940, GY, { a: .3 });
     const st = mk('g', { opacity: 0 }, svg); P(st, `M520,${GY} L520,300 L660,300 L660,220 L800,220 L800,140 L940,140 L940,${GY}`, { c: SAND, w: 3, fill: 'rgba(217,201,168,.06)' });
-    const lt = LT(svg, 870, 90, 34, 10), bk = bookG(svg, 730, 190, 44, 54, '#cfdbe6'), scg = mk('g', {}, svg), sc = scrollG(scg, 590, 274, 80, 48), sm = mover(scg, 0, 0);
+    const lt = LT(svg, 870, 90, 34, 10), bk = bookG(svg, 730, 190, 44, 54, '#cfdbe6'), scw = mk('g', {}, svg), scg = mk('g', {}, scw), sc = scrollG(scg, 590, 274, 80, 48), sm = mover(scg, 0, 0);   // 外面一层管歪，里面一层管爬
     const per = person(svg, { x: 240, y: GY, h: 190, op: 0, hair: true }); per.face(tl, 0, 'neutral', .01);
     const ht = heartG(svg, 120, 140, 40), lH = L(svg, 120, 210, '失了次序的心', BADL, 22);
     const ok = at_(OK(svg, 380, 200, 44), 380, 184), lM = L(svg, 730, 412, '次序就乱了', BADL, 26);
@@ -811,7 +802,7 @@
     sm.to(tl, tAb + .4, 1.2, { x: 140, y: -120 }, 'power2.inOut'); per.face(tl, tAb + .6, 'worry');
     sm.to(tl, tGo + .3, 1, { x: 196, y: -232 }, 'power2.inOut'); per.to(tl, tGo + .4, .6, { head: -14 });
     // 次序就乱了：台阶歪了
-    tl.to([st, bk, scg], { rotation: 4, svgOrigin: `730 ${GY}`, duration: .4, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tMe + .1); SHOW(tl, lM, tMe + .2); fadeOut(tl, ok, tMe, .4);
+    tl.to([st, bk, scw], { rotation: 4, svgOrigin: `730 ${GY}`, duration: .4, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tMe + .1); SHOW(tl, lM, tMe + .2); fadeOut(tl, ok, tMe, .4);
   };
 
   // ── 加尔文说过：加尔文坐在桌边写书；上面一团光（神的灵是一切真理的源头），光线照到四样东西上——一本书（文学）、一个算盘（算术）、一个药瓶（医学）、一卷书（历史），
@@ -824,7 +815,7 @@
     const ca = person(svg, { x: 150, y: GY, h: 180, op: 0, beard: true }); ca.pose(tl, 0, 'sit', .01, WRITE20); ca.face(tl, 0, 'look', .01);
     const ch = chair(svg, ca, 150, GY, 1); hide(ch); const top = GY - ca.SH - 22, dk = desk(svg, 180, 300, top, GY); hide(dk); const bk = bookG(svg, 250, top - 16, 40, 30, '#cfdbe6');
     const lC = L(svg, 180, 150, '加尔文', LIGHT, 24);
-    const lt = LT(svg, 620, 60, 40, 14), lS = L(svg, 620, 140, '一切真理的源头', GOLD, 24);
+    const lt = LT(svg, 620, 60, 40, 14), lS = L(svg, 462, 70, '一切真理的源头', GOLD, 24);   // 放在光的左边，不让光线穿过字
     const IT = [[430, 270], [560, 300], [690, 300], [820, 270]], items = [openBookG(svg, 430, 270, .8), abacusG(svg, 560, 300, 1), pillG(svg, 690, 300, .9), scrollG(svg, 820, 270, 70, 44)];
     const rays = IT.map(([x, y]) => P(svg, `M620,84 L${x},${y - 40}`, { c: 'rgba(255,236,190,.45)', w: 3, op: 0 }));
     const ht = heartG(svg, 860, 120, 34), hl = P(svg, 'M836,104 Q740,60 664,62', { c: GOLD, w: 6, op: 0 }), lO = L(svg, 860, 190, '爱的次序', GOLD, 24);

@@ -3,6 +3,7 @@
 # 按 STEP 秒分块渲染（默认 45 秒一块：中间的帧一块不到 1 GB；3 个浏览器一起截，再多机器忙不过来、浏览器会崩）（30fps；分块只是中间文件，用 crf 16 + fast；已渲好的块跳过，可以断点续跑；每块核对帧数），
 # 接起来，配上人声 + 配乐（out/self18_mix.wav），两遍编码把整片压在 395 MB 左右（发送上限 400 MiB，画质优先）。
 set -e
+export TMPDIR=/dev/shm   # 浏览器（headless Chromium）的共享内存临时文件和每块的帧都放内存盘：放在 /tmp、out/ 会临时占掉一两 GB 磁盘
 cd "$(dirname "$0")"
 CK=out/ck24; mkdir -p $CK ../本人录制
 NAME="18-第十六讲-听凭他由他做去他还没有受洗礼（本人录制）"
@@ -13,7 +14,7 @@ STEP=${STEP:-45}
 for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range(math.ceil($TOT / $STEP))))"); do
   f=$CK/self18_$s.mp4; to=$(python3 -c "print(round(min($s + $STEP, $TOT), 3))")
   if [ ! -f $f ]; then
-    FRAMES_DIR=out/frames_s18 PAGE=self18.html node render.mjs --fps 30 --workers ${WORKERS:-3} --crf ${CRF:-16} --preset ${PRESET:-fast} --from $s --to $to --audio none --out $f.tmp.mp4 2>&1 | grep --line-buffered -v "warning"
+    FRAMES_DIR=/dev/shm/frames_s18 PAGE=self18.html node render.mjs --fps 30 --workers ${WORKERS:-3} --crf ${CRF:-16} --preset ${PRESET:-fast} --from $s --to $to --audio none --out $f.tmp.mp4 2>&1 | grep --line-buffered -v "warning"
     n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 $f.tmp.mp4)
     want=$(python3 -c "print(round($to * 30) - round($s * 30))")
     echo "CHUNK self18 $s frames $n (want $want)"; [ "$n" = "$want" ]
@@ -21,7 +22,7 @@ for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range
   fi
   echo "file '$(basename $f)'" >> $CK/list.txt
 done
-rm -rf out/frames_s18
+rm -rf /dev/shm/frames_s18
 N=$(python3 -c "print(round($TOT * 30))")
 VB=$(python3 -c "print(int(395e6 * 8 / $TOT / 1000 - 134))"); echo "16: $TOT s, $N frames, video $VB kbps"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
