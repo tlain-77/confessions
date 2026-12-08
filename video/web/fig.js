@@ -99,7 +99,7 @@
     const c = o.c || PAPER, w = o.w || Math.max(3.2, H * .024);
     const st = Object.assign({ x: 0, y: 0, f: 1, sc: 1, rot: 0, jump: 0, hy: 0, lean: 0, head: 0, curv: 0,
       a1: 8, e1: 14, a2: -8, e2: 14, l1: 0, k1: 0, l2: 0, k2: 0, fk: 0, ft1: H * .035, ft2: -H * .035,
-      walk: 0, ph: Math.PI / 2, stride: LEG * .6, gest: 0, gph: 0, shake: 0, sph: 0, br: 0, wave: 0, wph: 0 }, o.st || {});
+      walk: 0, aw: 1, ph: Math.PI / 2, stride: LEG * .6, gest: 0, gph: 0, shake: 0, sph: 0, br: 0, wave: 0, wph: 0 }, o.st || {});
     st.x = o.x ?? st.x; st.y = o.y ?? st.y; st.f = o.f ?? st.f;
     const outer = mk('g', { opacity: o.op ?? 1 }, par), root = mk('g', {}, outer);   // outer 给 GSAP 淡入淡出、平移；root 的变换每帧按 st 重算
     const body = mk('g', { filter: `url(#${figGlow(svg)})` }, root);
@@ -150,9 +150,9 @@
       const neck = [hip[0] + TO * up[0], hip[1] + TO * up[1] - breath];
       const ctrl = [(hip[0] + neck[0]) / 2 + s.curv * back[0], (hip[1] + neck[1]) / 2 + s.curv * back[1]];
       const sh = [hip[0] + TO * .93 * up[0] + s.curv * .35 * back[0], hip[1] + TO * .93 * up[1] + s.curv * .35 * back[1] - breath];
-      const G = s.gest, gp = s.gph, wv = s.wave * Math.sin(s.wph);
-      const A = [[s.a1 - W * 24 * Math.cos(ph) + G * 30 * Math.sin(gp), s.e1 + W * 10 + G * 34 * Math.sin(1.3 * gp + 1) + wv * 28],
-                 [s.a2 + W * 24 * Math.cos(ph) + G * 26 * Math.sin(gp + 2.2), s.e2 + W * 10 + G * 30 * Math.sin(1.1 * gp + .4)]];
+      const G = s.gest, gp = s.gph, wv = s.wave * Math.sin(s.wph), WA = W * s.aw;   // aw：走路时手臂摆动的比例（牵手、捧物时设 0）
+      const A = [[s.a1 - WA * 24 * Math.cos(ph) + G * 30 * Math.sin(gp), s.e1 + WA * 10 + G * 34 * Math.sin(1.3 * gp + 1) + wv * 28],
+                 [s.a2 + WA * 24 * Math.cos(ph) + G * 26 * Math.sin(gp + 2.2), s.e2 + WA * 10 + G * 30 * Math.sin(1.1 * gp + .4)]];
       const arms = A.map(([a, e]) => { const el = [sh[0] + UA * Math.sin(a * R), sh[1] + UA * Math.cos(a * R)]; return { el, wr: [el[0] + FA * Math.sin((a + e) * R), el[1] + FA * Math.cos((a + e) * R)] }; });
       const hd = lean + s.head, head = [neck[0] + (NK + HR) * Math.sin(hd * R), neck[1] - (NK + HR) * Math.cos(hd * R)];
       return { hip, legs, neck, ctrl, sh, arms, head, hd };

@@ -7,7 +7,7 @@ export TMPDIR=/dev/shm   # 浏览器（headless Chromium）的共享内存临时
 cd "$(dirname "$0")"
 CK=out/ck25; mkdir -p $CK ../本人录制
 NAME="19-第十七讲-但我的天主你却使之有益于我（本人录制）"
-OUT="../本人录制/$NAME.mp4"
+OUT=${OUT:-"../本人录制/$NAME.mp4"}   # 磁盘配额紧时可以指到内存盘
 TOT=$(python3 -c "import json;print(json.load(open('out/self19_data.json'))['total'])")
 : > $CK/list.txt
 STEP=${STEP:-45}
@@ -23,6 +23,7 @@ for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range
   echo "file '$(basename $f)'" >> $CK/list.txt
 done
 rm -rf /dev/shm/frames_s19
+[ -n "$CHUNKS_ONLY" ] && { echo CHUNKSDONE; exit 0; }   # 只渲分块（后台任务有两小时的上限：分块和最后的编码分开跑）
 N=$(python3 -c "print(round($TOT * 30))")
 VB=$(python3 -c "print(int(395e6 * 8 / $TOT / 1000 - 134))"); echo "17: $TOT s, $N frames, video $VB kbps"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
