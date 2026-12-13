@@ -109,7 +109,7 @@
     on(tl, dist, tFa, .7); SHOW(tl, lFa, tFa + .2);
     me.pose(tl, tSh, { a1: 66, e1: 128, a2: 60, e2: 134, head: -16 }, .4); me.face(tl, tSh + .1, 'shout'); send(tl, sw, tSh + .3, 3); SHOW(tl, lSh, tSh + .3);
     tl.to([dist, lWh, lFa, lSh], { opacity: .25, duration: .6 }, tHo - .2); me.pose(tl, tHo, 'kneelPray', .6); me.face(tl, tHo + .2, 'content');
-    on(tl, warm, tHo + .1, 1); SHOW(tl, lHo, tHo + .3);
+    on(tl, warm, tHo + .1, 1); SHOW(tl, lHo, AT('更诚实') - .4);
   };
 
   // ── 住得很远的客人：远处一点光，一条长长的虚线路；平时各过各的（他背过身去）、有事了请祂来一趟（回头招手）；
@@ -265,7 +265,7 @@
     const lOk = L(svg, 200, 200, '神不嫌弃', GOLD, 28);
     on(tl, inn, tE - .4, .6); keep.show(tl, tE - .3); jo.show(tl, tE - .2); ma.show(tl, tE - .1); [keep, jo, ma].forEach(p => p.breathe(tl, tE, tWo + 6));
     jo.walk(tl, tBe, 380, 1.4); ma.walk(tl, tBe, 310, 1.4); ma.face(tl, tBe + 1.2, 'tired');
-    keep.face(tl, tNo, 'sad'); keep.shakeBody(tl, tNo + .1, .9, .5); keep.pose(tl, tNo + .1, 'shrug', .4); SHOW(tl, lNo, tNo + .2); jo.face(tl, tNo + .4, 'worry');
+    keep.face(tl, tNo, 'sad'); keep.shakeBody(tl, tNo + .1, .9, .5); keep.pose(tl, tNo + .1, 'shrug', .4); SHOW(tl, lNo, AT(['没有地方', 2]) - .4); jo.face(tl, tNo + .4, 'worry');
     on(tl, sta, tCa - .3, .6); on(tl, tr, tCa - .1, .5); jo.walk(tl, tCa, 890, 2.2); ma.walk(tl, tCa + .1, 700, 2); tl.to([inn, lNo], { opacity: .3, duration: .8 }, tCa + .4); keep.fade(tl, tCa + .4, .3, .8);
     on(tl, fall, tCa + .3, .5); tl.to(fall, { y: GY - 66, duration: 1.4, ease: 'power2.inOut' }, tCa + .5); on(tl, baby, tCa + 1.7, .8); tl.to(fall, { opacity: 0, duration: .5 }, tCa + 1.9);
     ma.pose(tl, tCa + 2.2, 'kneelPray', .7); ma.face(tl, tCa + 2.4, 'smile'); jo.turn(tl, tCa + 2.3, -1); jo.face(tl, tCa + 2.5, 'content');
@@ -285,7 +285,7 @@
     const th = bubble(svg, 250, 104, 210, 112, 392, 176, { kind: 'think', c: SOFT }), ab = abacusG(th.inner, 250, 104, 1.1); gsap.set(ab, { opacity: 1 });
     const lCa = L(svg, 250, 200, '心里打小算盘', SOFT, 24), b1 = bub(svg, 640, 150, 210, 500, 198, '主、我的天主');
     tl.to(lt, { opacity: .45, duration: .8 }, tE - .4); au.show(tl, tE - .3); au.breathe(tl, tE, tLo + 6);
-    POP(tl, th, tCa + .2); SHOW(tl, lCa, tCa + .3); au.face(tl, tCa + .3, 'frown'); tl.to(ab.querySelectorAll('circle'), { x: 10, duration: .25, yoyo: true, repeat: 5, stagger: .05 }, tCa + .8);
+    POP(tl, th, tCa + .2); SHOW(tl, lCa, AT('小算盘') - 1); au.face(tl, tCa + .3, 'frown'); tl.to(ab.querySelectorAll('circle'), { x: 10, duration: .25, yoyo: true, repeat: 5, stagger: .05 }, tCa + .8);
     UNPOP(tl, th, tTu - .2); fadeOut(tl, lCa, tTu - .2, .4); au.turn(tl, tTu, 1, .5); au.pose(tl, tTu + .4, 'kneelPray', .7); au.face(tl, tTu + .5, 'content'); tl.to(lt, { opacity: 1, duration: .8 }, tTu + .3);
     au.to(tl, tAs, .5, { head: -12 }); POP(tl, b1, tLo); au.talk(tl, tLo, 1.4, 'talk', 'content');
   };
@@ -717,10 +717,10 @@
     const lE = L(svg, CX + R + 40, CY - R + 30, '有边的', GOLD, 24), lN = L(svg, CX, CY - 70, '不是一块肉', LIGHT, 24), lR = L(svg, CX, CY + 132, '安息在你怀中', GOLD, 24);
     const lC = L(svg, 150, 60, '创造主', GOLD, 28), lK = L(svg, CX, CY + R + 36, '受造物', SOFT, 26);
     on(tl, sea, tE - .4, 1); on(tl, rim, tE - .3, .8);
-    tl.to(rim, { attr: { 'stroke-width': 6 }, duration: .4, yoyo: true, repeat: 1 }, tEd + .1); SHOW(tl, lE, tEd + .2);
+    tl.to(rim, { attr: { 'stroke-width': 6 }, duration: .4, yoyo: true, repeat: 1 }, tEd + .1); SHOW(tl, lE, AT(['有边的', 1]) - .4);
     fadeOut(tl, lE, tHo - .3, .4); on(tl, arms, tHo, 1); kid.show(tl, tHo + .2, .8); kid.breathe(tl, tHo, tLi + 8);
-    on(tl, ring, tNo + .1, .5); tl.to(ring, { opacity: .3, duration: .4, yoyo: true, repeat: 3 }, tNo + .7); SHOW(tl, lN, tNo + .2);
-    fadeOut(tl, lN, tRe - .2, .3); on(tl, hrt, tRe + .2, .6); tl.to(hrt, { scale: 1.2, svgOrigin: `${CX + 6} ${CY + 34}`, duration: .5, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tRe + .8); SHOW(tl, lR, tRe + .3); kid.face(tl, tRe + .3, 'sleep');
+    on(tl, ring, tNo + .1, .5); tl.to(ring, { opacity: .3, duration: .4, yoyo: true, repeat: 3 }, tNo + .7); SHOW(tl, lN, AT('一块肉') - .7);
+    fadeOut(tl, lN, tRe - .2, .3); on(tl, hrt, tRe + .2, .6); tl.to(hrt, { scale: 1.2, svgOrigin: `${CX + 6} ${CY + 34}`, duration: .5, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tRe + .8); SHOW(tl, lR, AT('安息在你怀中') - .4); kid.face(tl, tRe + .3, 'sleep');
     tl.to(rim, { attr: { 'stroke-width': 5 }, duration: .6 }, tLi); SHOW(tl, lC, tLi + .2); SHOW(tl, lK, tLi + 1.1);
   };
 
@@ -832,11 +832,11 @@
     const s1 = sayB(svg, 700, 150, 660, 214, LIGHT, 80), s2 = sayB(svg, 840, 160, 860, 220, GOLD, 80);
     const lT = L(svg, 750, 40, '恩典的同在', GOLD, 26), lP = L(svg, 750, 80, '和好了', SOFT, 22), lD = L(svg, 750, 80, '住在一起', SOFT, 22), lK = L(svg, 750, 120, '神的儿女才有的', GOLD, 22);
     on(tl, wide, tE - .4, 1); on(tl, hs, tE - .3, .6); be.show(tl, tE - .3); un.show(tl, tE - .2); [be, un].forEach(p => p.breathe(tl, tE, tKi + 6));
-    SHOW(tl, lO, tOn + .1); tl.to(wide, { scale: 1.15, svgOrigin: '250 250', duration: 1, ease: 'sine.out' }, tOn + .2); SHOW(tl, lA, tAl + .1); SHOW(tl, lBo, tBo + .1);
+    SHOW(tl, lO, tOn + .1); tl.to(wide, { scale: 1.15, svgOrigin: '250 250', duration: 1, ease: 'sine.out' }, tOn + .2); SHOW(tl, lA, AT('谁都有') - .4); SHOW(tl, lBo, tBo + .1);
     popIn(tl, at_(star, 110, 168), tSt + .1); popIn(tl, at_(stone, 404, GY - 14), tSt + .5); popIn(tl, at_(bug, 400, 170), tSt + .9);
     tl.to(wide, { opacity: .75, duration: .5, yoyo: true, repeat: 3 }, tNe + .2);
     SHOW(tl, lT, tTw + .1); on(tl, [tb, hc], tTw + .2, .4); ho.show(tl, tTw + .3); ho.breathe(tl, tTw, tKi + 6); on(tl, gl, tTw + .5, .8);
-    on(tl, gap, tPe - .2, .3); tl.to(gap, { attr: { 'stroke-dasharray': '1 0' }, duration: .8 }, tPe + .2); SHOW(tl, lP, tPe + .2);
+    on(tl, gap, tPe - .2, .3); tl.to(gap, { attr: { 'stroke-dasharray': '1 0' }, duration: .8 }, tPe + .2); SHOW(tl, lP, AT('和好了') - .4);
     fadeOut(tl, [lP, gap], tDw - .2, .3); SHOW(tl, lD, tDw + .1); on(tl, warm, tDw + .2, 1);
     POP(tl, s1, tTa + .1); ho.talk(tl, tTa + .1, 1, 'talk', 'content'); POP(tl, s2, tTa + .9); UNPOP(tl, s1, tTa + 1.5); UNPOP(tl, s2, tTa + 2.1); SHOW(tl, lK, tKi + .1); ho.face(tl, tKi + .3, 'happy');
   };
@@ -899,7 +899,7 @@
     const me = person(svg, { x: 300, y: GY, h: 170, op: 0 }); me.pose(tl, 0, 'sit', .01, SIT); me.face(tl, 0, 'neutral', .01); const ch = chair(svg, me, 300, GY, 1); hide(ch);
     const lK = L(svg, DX + 120, 150, '叩门', GOLD, 24);
     on(tl, [hs, door, ch], tE - .4, .6); me.show(tl, tE - .3); me.breathe(tl, tE, tIn + 6); on(tl, lt, tE - .2, .8);
-    for (let i = 0; i < 3; i++) { send(tl, sw, tKn + .2 + i * .8, 1, .6); tl.to(door, { x: -2, duration: .06, yoyo: true, repeat: 1 }, tKn + .25 + i * .8); } SHOW(tl, lK, tKn + .2);
+    for (let i = 0; i < 3; i++) { send(tl, sw, tKn + .2 + i * .8, 1, .6); tl.to(door, { x: -2, duration: .06, yoyo: true, repeat: 1 }, tKn + .25 + i * .8); } SHOW(tl, lK, AT('叩门') - .4);
     me.face(tl, tHe, 'look'); me.to(tl, tHe, .4, { head: -6 }); me.pose(tl, tHe + .5, 'stand', .5); fadeOut(tl, ch, tHe + .6, .4); me.walk(tl, tHe + .8, DX - 50, Math.max(.8, tOp - tHe - .6));
     me.pose(tl, tOp + .2, 'reach', .3); tl.to(door, { scaleX: .2, svgOrigin: `${DX} ${GY}`, x: -6, duration: .6, ease: 'power2.out' }, tOp + .3);
     tl.to(lt, { x: -330, duration: 1.4, ease: 'power2.inOut' }, tIn); on(tl, warm, tIn + .6, 1.2); me.turn(tl, tIn + .6, -1); me.pose(tl, tIn + .6, 'relax', .4); me.face(tl, tIn + .8, 'happy');
@@ -916,7 +916,7 @@
     on(tl, lt, tE - .4, .8); on(tl, shade, tE - .4, .6); me.show(tl, tE - .3); me.breathe(tl, tE, tBa + 6);
     tl.to(lt, { scale: 1.12, svgOrigin: '760 120', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, t0 + .2);
     me.turn(tl, tTu, 1, .6); fadeOut(tl, shade, tTu + .2, .8); me.pose(tl, tTu + .5, 'kneelPray', .8); me.face(tl, tTu + .7, 'content');
-    drawOn(tl, thread, tSo + .1, .9); SHOW(tl, lS, tSo + .3);
+    drawOn(tl, thread, tSo + .1, .9); SHOW(tl, lS, AT('生命的源头') - .4);
   };
 
   // ════════ 第十二句 ════════
