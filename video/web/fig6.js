@@ -509,12 +509,12 @@
     const lHu = L(svg, 800, 210, '一百件事', BADL, 28);
     const night = mk('rect', { x: -20, y: -20, width: 1040, height: 420, fill: 'rgba(6,8,18,.55)', opacity: 0 }, svg), moon = mk('path', { d: 'M880,50 a28,28 0 1 0 22,46 a22,22 0 1 1 -22,-46 Z', fill: 'rgba(240,230,190,.4)', stroke: '#efe3b8', 'stroke-width': 2, opacity: 0 }, svg);
     const sofa = sofaG(svg, 640, 820, 300, GY), b = bub(svg, 820, 190, 100, 760, 250, '……');
-    on(tl, [dk, ph, ck, ...ps], tE - .3, .6); me.show(tl, tE - .2); me.breathe(tl, tE, tNi + 6); send(tl, ring, t0 + .3, 3, .6);
+    on(tl, [dk, ph, ck.g, ...ps], tE - .3, .6); me.show(tl, tE - .2); me.breathe(tl, tE, tNi + 6); send(tl, ring, t0 + .3, 3, .6);
     me.pose(tl, tMe, 'shrug', .3); me.face(tl, tMe + .1, 'worry'); ps.forEach((g, i) => tl.to(g, { x: fly[i][0], y: fly[i][1], rotation: fly[i][2], svgOrigin: g._o, duration: 1.1, ease: 'power2.out' }, tMe + .1 + i * .08));
     me.turn(tl, tMe + .6, -1); me.turn(tl, tMe + 1, 1); send(tl, ring, tRu, 3, .5); me.shakeBody(tl, tRu + .1, 1.2, .8); me.sweat(tl, tRu + .3); me.face(tl, tRu + .2, 'frown');
-    tl.to(ck, { rotation: 360, svgOrigin: '760 104', duration: 1.2, ease: 'power1.inOut' }, tRu);
+    tl.to(ck.hand, { rotation: 720, svgOrigin: ck.o, duration: 1.6, ease: 'power1.inOut' }, tRu);
     SHOW(tl, lHu, AT('一百件事') - .3); fadeOut(tl, ps, tHu + .4, .6);
-    on(tl, night, tNi, 1.2); on(tl, moon, tNi + .4, .8); fadeOut(tl, [lHu, ck], tNi, .5); me.walk(tl, tNi + .1, 700, 1); me.pose(tl, tNi + 1.2, 'sit', .6); on(tl, sofa, tNi, .6);
+    on(tl, night, tNi, 1.2); on(tl, moon, tNi + .4, .8); fadeOut(tl, [lHu, ck.g], tNi, .5); me.walk(tl, tNi + .1, 700, 1); me.pose(tl, tNi + 1.2, 'sit', .6); on(tl, sofa, tNi, .6);
     me.face(tl, tNi + 1.3, 'tired'); me.to(tl, tNi + 1.4, .8, { head: 16, lean: -10 }); POP(tl, b, tNi + 1.8);
   };
 
@@ -579,14 +579,14 @@
     const t0 = AT(s.at), tBi = OPT(AT, s, 'birds', t0 + .8), tNs = OPT(AT, s, 'nosow', tBi + 1.6), tNr = OPT(AT, s, 'noreap', tNs + .8), tNb = OPT(AT, s, 'nobarn', tNr + .8),
       tFe = OPT(AT, s, 'feed', tNb + 1.8), tSp = OPT(AT, s, 'sparrow', tFe + 2.4), tHe = OPT(AT, s, 'heart', tSp + 1.6), END = tHe + 6;
     ground(svg, 60, 940, GY, { a: .34 });
-    const bs = [[120, 70, .9], [190, 48, .8], [60, 40, .7]].map(([x, y, k]) => birdV(svg, x, y, k));
+    const bs = [[150, 96, 2], [250, 62, 1.7], [70, 58, 1.5]].map(([x, y, k]) => birdV(svg, x, y, k));
     const sk = sackG(svg, 190, GY, .9), wh = [0, 1, 2, 3].map(i => wheatG(svg, 440 + i * 26, GY, 64)), bn = barnG(svg, 760, GY, 1);
     const xs = [xx(svg, 190, 250, 70), xx(svg, 480, 250, 70), xx(svg, 760, 236, 70)];
     const lt = glow(svg, 600, 30, 46, { a: .9, rays: 10 });
     const seeds = [0, 1, 2, 3, 4].map(i => mk('circle', { cx: 560 + i * 22, cy: 70, r: 3.4, fill: '#e8c27a', opacity: 0 }, svg));
     const sp = sparrowG(svg, 620, GY, 1.3, -1);
     const lHe = L(svg, 620, 180, '神都放在心上', GOLD, 26);
-    on(tl, bs, tE - .3, .6); bs.forEach((b, i) => { tl.to(b, { x: 700 - i * 40, y: 20 * (i - 1), duration: 9, ease: 'none' }, tE - .3); flap(tl, b, tE - .3 + i * .1, tE + 9); });
+    on(tl, bs, tE - .3, .6); bs.forEach((b, i) => { tl.to(b, { x: 560 - i * 40, y: 16 * (i - 1), duration: 9, ease: 'none' }, tE - .3); flap(tl, b, tE - .3 + i * .1, tE + 9); });
     on(tl, sk, tNs - .3, .4); popIn(tl, xs[0], tNs + .2); on(tl, wh, tNr - .3, .4); popIn(tl, xs[1], tNr + .2); on(tl, bn, tNb - .3, .4); popIn(tl, xs[2], tNb + .3);
     tl.to([sk, ...wh, bn, ...xs], { opacity: .25, duration: .6 }, tFe);
     on(tl, lt, tFe, .8); seeds.forEach((c, i) => { tl.to(c, { opacity: 1, duration: .2 }, tFe + .6 + i * .3); tl.to(c, { attr: { cy: GY - 3, cx: 590 + i * 14 }, duration: 1.4, ease: 'power1.in' }, tFe + .6 + i * .3); });
@@ -624,14 +624,14 @@
     const t0 = AT(s.at), tSa = OPT(AT, s, 'saw', t0 + 1.4), tMe = OPT(AT, s, 'mercy', tSa + 1.2), tRa = OPT(AT, s, 'ran', tMe + 1.2), tKi = OPT(AT, s, 'kiss', tRa + 2.4), END = tKi + 8;
     ground(svg, 40, 960, GY, { a: .34 });
     const hs = house(svg, 110, GY, 130, 110, { op: 0 }), road = P(svg, `M180,${GY - 2} Q560,${GY - 8} 960,${GY - 4}`, { c: 'rgba(205,191,163,.45)', w: 2, dash: '8 10', op: 0 });
-    const lt = glow(svg, 160, GY - 46, 54, { a: .92, rays: 10 });
+    const ltW = mk('g', {}, svg), lt = glow(ltW, 160, GY - 46, 54, { a: .92, rays: 10 });   // 外面套一层：外层管走，里层管放大（放大中心一直是光自己的中心）
     const son = person(svg, { x: 930, y: GY, h: 150, op: 0, f: -1 }); son.face(tl, 0, 'sad', .01); son.pose(tl, 0, 'bow', .01, { lean: 14, head: 16 });
     const look = P(svg, `M214,${GY - 60} L780,${GY - 90}`, { c: 'rgba(255,226,160,.6)', w: 2, dash: '4 8', op: 0 });
     on(tl, [hs.g, road], tE - .3, .6); on(tl, lt, tE - .3, .8); son.show(tl, tE - .2); son.breathe(tl, tE, END);
     son.walk(tl, tE, 790, Math.max(1.5, tRa + .6 - tE), { stride: .4 });
     tl.to(lt, { scale: 1.25, svgOrigin: `160 ${GY - 46}`, duration: .6 }, tSa); drawOn(tl, look, tSa + .2, .8);
     hearts(tl, svg, 160, GY - 100, tMe + .1, 3); tl.to(lt, { scale: 1.12, svgOrigin: `160 ${GY - 46}`, duration: .4, yoyo: true, repeat: 3 }, tMe + .3);
-    fadeOut(tl, look, tRa, .3); tl.to(lt, { x: 620, y: -12, duration: 1.2, ease: 'power2.inOut' }, tRa); tl.to(lt, { scale: 2.1, svgOrigin: `160 ${GY - 46}`, duration: .8, ease: 'sine.out' }, tRa + 1.1);
+    fadeOut(tl, look, tRa, .3); tl.to(ltW, { x: 626, y: -14, duration: 1.2, ease: 'power2.inOut' }, tRa); tl.to(lt, { scale: 2.1, svgOrigin: `160 ${GY - 46}`, duration: .8, ease: 'sine.out' }, tRa + 1.1);
     son.face(tl, tRa + .9, 'wow'); son.pose(tl, tRa + 1.2, 'kneel', .6); son.face(tl, tRa + 1.8, 'cry');
     [0, 1, 2].forEach(i => hearts(tl, svg, 760 + i * 30, GY - 150 + i * 10, tKi + .1 + i * .7, 2)); son.face(tl, tKi + 1.6, 'content');
   };
