@@ -4,6 +4,8 @@
     后面 60 ms 里马上起来连着 8 ms 以上的声音（元音、送气、摩擦）——b p d t g k z c zh ch j q 的字头，不动。
     declick.py 不分这一类，会把它们 3.5 kHz 以上的那一点也抹掉，字头就钝了；降噪以后停顿极安静，连读里的短成阻比底噪高得多，
     所以“成阻”要跟前面那个字比，不能只跟底噪比（第十七讲里这样的字头有一两百处）。
+    降噪以后（MODE=post）停顿里的还要更严一点：起来的声音得连着 24 ms 以上（元音、送气、摩擦），或者 150 ms 里接上元音——
+    开口前常有一下咂嘴，后面跟着的只是另一下嘴里的杂音或者吸气，不是字头（第十八讲 938.4 s 那一下有 −10 dBFS）。
   · 停顿里的咔哒、咂嘴（前面安静、后面也没马上起来）：MODE=post（降噪以后）把这一下连同它周围那一小团嘴里的声音
     （安静中冒出来、不超过 40 ms 的一团）换成旁边一截一样响的底噪（两头 1.5 ms 等功率交叉淡化），不留静音的小洞；
     MODE=pre（降噪之前）只修高频。
@@ -69,6 +71,20 @@ _fl = np.array([np.percentile(lvs[max(0, i - FB):i + FB][lvs[max(0, i - FB):i + 
                 for i in range(0, len(lvs), 250)])
 floor = np.minimum(np.repeat(_fl, 250)[:len(lvs)], G + 6)
 
+lo_v = sosfiltfilt(butter(4, [70, 1000], 'bandpass', fs=sr, output='sos'), x)   # 看有没有元音（声带振动）用
+def voiced_soon(b, fl0, within=150, need=3):                    # b 之后 within ms 里有没有连着 need×10 ms 的浊音（30 ms 一帧、10 ms 一跳，基频 80–400 Hz 的周期性 > 0.6）
+    L, l0, l1, r = ms(30), ms(2.5), ms(12.5), 0
+    for k in range(within // 10 + 1):
+        a0 = b + ms(10 * k); f = lo_v[a0:a0 + L + l1]
+        if len(f) < L + l1: return False
+        ok = lvs[min(len(lvs) - 1, (a0 + L // 2) // H2)] > fl0 + 6
+        if ok:
+            u = f[:L] - f[:L].mean(); e0 = np.dot(u, u) + 1e-20
+            ok = max(np.dot(u, v) / np.sqrt(e0 * (np.dot(v, v) + 1e-20)) for v in (f[t:t + L] - f[t:t + L].mean() for t in range(l0, l1, 4))) > 0.6
+        r = r + 1 if ok else 0
+        if r >= need: return True
+    return False
+
 lp = sosfiltfilt(butter(8, 3500, 'lowpass', fs=sr, output='sos'), x)
 hf = x - lp
 vhf = sosfiltfilt(butter(6, [6000, min(16000, 0.45 * sr)], 'bandpass', fs=sr, output='sos'), x)
@@ -133,6 +149,13 @@ for a, b in regions:
     closure = pre10 <= prev - 6                                 # 前面比上一个字低 6 dB 以上：成阻的“凹”（后面还得马上起来才算字头）
     nx = lvs[(b + ms(6)) // H2:(b + ms(60)) // H2]              # 后面 60 ms 里有没有连着 8 ms 以上起来的声音（元音、送气、摩擦）
     up = np.convolve((nx > max(pre10 + 10, fl0 + 12)).astype(float), np.ones(4), 'valid').max(initial=0) >= 4
+    if up and quiet and MODE == 'post':                         # 停顿里的（降噪以后）还要再看一眼：真正的字头后面是元音、送气或摩擦，起来的声音
+        ab = lvs[(b + ms(6)) // H2:(b + ms(90)) // H2] > max(pre10 + 10, fl0 + 12)   # 60 ms 里开始、连着 24 ms 以上，或者 150 ms 里接上元音；
+        r, run = 0, 0                                           # 后面只跟着另一下嘴里的杂音（十来毫秒）、吸气的，是咂嘴
+        for i, v in enumerate(ab):
+            r = r + 1 if v else 0
+            if v and i - r + 1 < ms(54) // H2: run = max(run, r)
+        up = run >= ms(24) // H2 or voiced_soon(b, fl0)
     if (quiet or closure) and up:                               # 除阻（前面是停顿或成阻，后面马上起来）：字头，不动
         plos.append((a / sr, m / sr * 1000, pre10 - fl0, prev - pre10)); continue
     if quiet and MODE == 'post':                                # 停顿里的：连同周围那一小团一起换成底噪
