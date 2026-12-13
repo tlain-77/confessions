@@ -378,7 +378,7 @@
     // 爱既完全：光照下来
     on(tl, bm, tPe - .1, .8); tl.to(lt, { scale: 1.2, svgOrigin: '500 64', duration: .8, yoyo: true, repeat: 1 }, tPe);
     // 就把惧怕除去：乌云散了，孩子抬起头笑了
-    tl.to(cl, { opacity: 0, y: -30, scale: 1.3, svgOrigin: '500 190', duration: 1.2, ease: 'power2.out' }, tCa); kid.pose(tl, tCa + .3, 'up', .6); kid.face(tl, tCa + .4, 'happy'); kid.to(tl, tCa + .3, .5, { head: -16 });
+    tl.to(cl, { opacity: 0, y: -30, scale: 1.3, svgOrigin: '500 190', duration: 1.2, ease: 'power2.out' }, tCa); kid.pose(tl, tCa + .3, 'up', .6, { head: -16 }); kid.face(tl, tCa + .4, 'happy');   // 抬头 -16° 并进举手的那一段（原来另起一段 0.5 秒的抬头，跟举手姿势里的 -22° 叠在一起，抬头那段先完，头再一帧跳到 -21°）
     // 神要的：孩子走到右边，跟别的孩子站在一起
     kid.pose(tl, tWa - .2, 'relax', .3); kid.walk(tl, tWa, 610, 1); kid.to(tl, tWa, .3, { head: 0 }); fadeOut(tl, bm, tWa, .6);
     // 不是一群因为害怕才服从的奴仆
