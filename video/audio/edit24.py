@@ -95,10 +95,25 @@ def M(t):
     return tmap[-1][2] + (t - tmap[-1][0])
 
 REC = json.load(open('out/rec_part24.json', encoding='utf-8')); SEG = REC['segments']
+def seg_at(t):                                                    # 含 t 的那一段（没有就取最近的）
+    return min(range(len(SEG)), key=lambda k: 0 if SEG[k]['start'] - .3 <= t <= SEG[k]['end'] + .3 else min(abs(SEG[k]['start'] - t), abs(SEG[k]['end'] - t)))
+EDITED = []
 def edit_tokens(i, fn):
-    s = SEG[i]; toks, tms = fn(list(s['tokens']), list(s['times'])); s['tokens'], s['times'] = toks, tms; s['text'] = ''.join(toks)
-near = lambda toks, tms, old, t: min((j for j in range(len(toks)) if toks[j] == old), key=lambda j: abs(tms[j] - t))
+    """i 是当初那一版识别结果里的段号，只作说明；重新识别以后分段会变，所以按要改的时刻（fn.t）找段。
+    识别结果里那个时刻附近没有要改的字（这一版识别本来就对了，或者认成了别的字）就跳过：识别结果只用来对齐，差一两个字没关系。"""
+    i = seg_at(fn.t); s = SEG[i]
+    try: toks, tms = fn(list(s['tokens']), list(s['times']))
+    except ValueError: print(f'  识别结果里 {fn.t} s 附近没有要改的字，跳过'); return
+    s['tokens'], s['times'] = toks, tms; s['text'] = ''.join(toks); EDITED.append(i)
+def at(t):
+    def deco(f): f.t = t; return f
+    return deco
+def near(toks, tms, old, t):                                     # 离 t 最近的那个 old（0.6 秒以内；没有就抛 ValueError，edit_tokens 跳过）
+    j = min((j for j in range(len(toks)) if toks[j] == old), key=lambda j: abs(tms[j] - t))
+    if abs(tms[j] - t) > 0.6: raise ValueError(old)
+    return j
 def sub(old, new, t):
+    @at(t)
     def f(toks, tms): toks[near(toks, tms, old, t)] = new; return toks, tms
     return f
 edit_tokens(35, sub('识', '志', 103.52))
@@ -112,10 +127,13 @@ for s in SEG:
     s['times'] = [round(M(t), 3) for t in s['times']]; s['start'] = round(M(s['start']), 3); s['end'] = round(M(s['end']), 3)
 # 插进来的“神话”：录音里原来没有这两个字，时刻直接按插进来的位置给（“神”“话”在源里离开头 0.05、0.23 秒）
 t_ins = next(n0 for a, n0, n1 in TNEW if a == 69.965)
-s = SEG[23]; k = s['tokens'].index('腊') + 1
+hit = [j for j in range(len(SEG)) if '腊' in SEG[j]['tokens']]          # “希腊”的“腊”（找不到就按时刻插）
+if hit: i = min(hit, key=lambda j: abs(SEG[j]['start'] - t_ins)); s = SEG[i]; k = s['tokens'].index('腊') + 1
+else: i = seg_at(t_ins); s = SEG[i]; k = next((j for j, t in enumerate(s['times']) if t > t_ins), len(s['times']))
+EDITED.append(i)
 s['tokens'][k:k] = ['神', '话']; s['times'][k:k] = [round(t_ins + .05, 3), round(t_ins + .23, 3)]; s['text'] = ''.join(s['tokens'])
 REC['duration'] = round(len(y) / sr, 3)
 json.dump(REC, open('out/rec_part24m.json', 'w', encoding='utf-8'), ensure_ascii=False)
 log.append(f'总长 {len(x) / sr:.3f} → {len(y) / sr:.3f} s')
 print('\n'.join(log))
-for i in [23, 35, 68, 104, 177, 208, 219, 237]: print(i, SEG[i]['start'], SEG[i]['end'], SEG[i]['text'])
+for i in sorted(set(EDITED)): print(i, SEG[i]['start'], SEG[i]['end'], SEG[i]['text'])

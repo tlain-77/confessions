@@ -81,19 +81,37 @@ def M(t):
     return tmap[-1][2] + (t - tmap[-1][0])
 
 REC = json.load(open('out/rec_part21.json', encoding='utf-8')); SEG = REC['segments']
+def seg_at(t):                                                    # 含 t 的那一段（没有就取最近的）
+    return min(range(len(SEG)), key=lambda k: 0 if SEG[k]['start'] - .3 <= t <= SEG[k]['end'] + .3 else min(abs(SEG[k]['start'] - t), abs(SEG[k]['end'] - t)))
+EDITED = []
 def edit_tokens(i, fn):
-    s = SEG[i]; toks, tms = fn(list(s['tokens']), list(s['times'])); s['tokens'], s['times'] = toks, tms; s['text'] = ''.join(toks)
-near = lambda toks, tms, old, t: min((j for j in range(len(toks)) if toks[j] == old), key=lambda j: abs(tms[j] - t))
+    """i 是当初那一版识别结果里的段号，只作说明；重新识别以后分段会变，所以按要改的时刻（fn.t）找段。
+    识别结果里那个时刻附近没有要改的字（这一版识别本来就对了，或者认成了别的字）就跳过：识别结果只用来对齐，差一两个字没关系。"""
+    i = seg_at(fn.t); s = SEG[i]
+    try: toks, tms = fn(list(s['tokens']), list(s['times']))
+    except ValueError: print(f'  识别结果里 {fn.t} s 附近没有要改的字，跳过'); return
+    s['tokens'], s['times'] = toks, tms; s['text'] = ''.join(toks); EDITED.append(i)
+def at(t):
+    def deco(f): f.t = t; return f
+    return deco
+def near(toks, tms, old, t):                                     # 离 t 最近的那个 old（0.6 秒以内；没有就抛 ValueError，edit_tokens 跳过）
+    j = min((j for j in range(len(toks)) if toks[j] == old), key=lambda j: abs(tms[j] - t))
+    if abs(tms[j] - t) > 0.6: raise ValueError(old)
+    return j
 def sub(old, new, t):
+    @at(t)
     def f(toks, tms): toks[near(toks, tms, old, t)] = new; return toks, tms
     return f
 def ins(after, new, t, tn):
+    @at(t)
     def f(toks, tms): k = near(toks, tms, after, t); toks.insert(k + 1, new); tms.insert(k + 1, tn); return toks, tms
     return f
 def dele(old, t):
+    @at(t)
     def f(toks, tms): k = near(toks, tms, old, t); del toks[k], tms[k]; return toks, tms
     return f
 def pre(before, new, t, tn):
+    @at(t)
     def f(toks, tms): k = near(toks, tms, before, t); toks.insert(k, new); tms.insert(k, tn); return toks, tms
     return f
 edit_tokens(31, sub('荣', '光', 88.96)); edit_tokens(31, sub('光', '荣', 89.08))
@@ -107,4 +125,4 @@ REC['duration'] = round(len(y) / sr, 3)
 json.dump(REC, open('out/rec_part21m.json', 'w', encoding='utf-8'), ensure_ascii=False)
 log.append(f'总长 {len(x) / sr:.3f} → {len(y) / sr:.3f} s')
 print('\n'.join(log))
-for i in [31, 85, 98, 109, 119]: print(i, SEG[i]['start'], SEG[i]['text'])
+for i in sorted(set(EDITED)): print(i, SEG[i]['start'], SEG[i]['text'])
