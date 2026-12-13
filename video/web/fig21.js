@@ -668,7 +668,9 @@
     popIn(tl, sc, tMa, .5); SHOW(tl, lM, tMa + .2); tl.to(sc, { opacity: .55, duration: .6 }, tMa + 1);
     // 大家都知道是编的，可是大家都在背，都在为它哭
     rd.forEach((p, i) => { p.show(tl, tKn - .2 + i * .1); p.breathe(tl, tKn, tCr + 6); p.nod(tl, tKn + .3 + i * .1, 1, 8); });
-    rd.forEach((p, i) => p.talk(tl, tRe + .1 + i * .1, 1.4));
+    // 在背：嘴一张一合。离“都在为它哭”不到 1.65 秒、来不及先换回原来的脸时，说完直接换成哭脸
+    // （原来是说 1.4 秒再换回原来的脸，跟换哭脸的动画叠在同一张脸上：原来的脸亮出来又一帧跳没，四个人各闪一下）
+    rd.forEach((p, i) => { const t1 = tRe + .1 + i * .1, t2 = tCr + .1 + i * .1; if (t2 - t1 >= 1.65) p.talk(tl, t1, 1.4); else p.talk(tl, t1, t2 - t1, 'talk', 'cry'); });
     rd.forEach((p, i) => { p.face(tl, tCr + .1 + i * .1, 'cry'); p.tears(tl, tCr + .2 + i * .1, 2); });
   };
 
