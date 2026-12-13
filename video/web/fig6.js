@@ -283,6 +283,7 @@
     const ll = glow(svg, 860, 160, 74, { a: .95, rays: 14 });
     const lb = [['磐石', SOFT], ['牧者', GOLD], ['父亲', GOLD], ['光', GOLD]].map(([t, c], i) => L(svg, X0[i], 330, t, c, 28));
     frames.forEach((f, i) => on(tl, f, tE - .3 + i * .15, .6));
+    tl.to([rk.g, sea.g, sl, ...sh, fl, ll], { opacity: .13, duration: 1, stagger: .15 }, tE + .3);   // 框里先有淡淡的影子，说到哪一个，哪一个亮起来
     on(tl, [rk.g, sea.g], tRo - .2, .5); man.show(tl, tRo); bob(tl, sea.ws, tRo, tLi + 6); SHOW(tl, lb[0], tRo + .1);
     on(tl, [sl, ...sh], tSh - .2, .5); tl.to(sl, { x: 22, duration: 2.4, ease: 'sine.inOut' }, tSh + .2); sh.forEach((g, i) => tl.to(g, { x: 18, duration: 2.4, ease: 'sine.inOut' }, tSh + .4 + i * .1)); SHOW(tl, lb[1], tSh + .1);
     on(tl, fl, tFa - .2, .7); kid.show(tl, tFa); kid.breathe(tl, tFa, tLi + 6); SHOW(tl, lb[2], tFa + .1);
@@ -333,8 +334,7 @@
   A.maker6 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 340), GY = 318, HZ = 120, tE = tEnter(AT, s);
     const t0 = AT(s.at), tNo = OPT(AT, s, 'notsun', t0 + 1.4), tMa = OPT(AT, s, 'maker', tNo + 1.8);
-    const cid = 'mk' + Math.random().toString(36).slice(2, 8), defs = svg.querySelector('defs') || mk('defs', {}, svg), cp = mk('clipPath', { id: cid }, defs); mk('rect', { x: 0, y: 0, width: 1000, height: 340 }, cp);
-    const sky = mk('g', { 'clip-path': `url(#${cid})` }, svg), big = glow(sky, 540, 20, 330, { a: .55, rays: 18 });
+    const sky = mk('g', { transform: 'translate(0,60) scale(1,.5)' }, svg), big = glow(sky, 500, 120, 300, { a: .5, rays: 18, ray: .2 });   // 压扁的一大片光：整片天都亮了，边上是软的，不出画
     const sun = glow(svg, 740, 70, 40, { a: .9, rays: 12, c0: '#fff2c4', c1: '#ffc074' });
     P(svg, `M40,${HZ} L960,${HZ}`, { c: 'rgba(156,195,221,.6)', w: 2 }); const sea = seaG(svg, 60, 940, HZ + 20, 3, SEA); gsap.set(sea.g, { opacity: 1 });
     ground(svg, 60, 940, GY, { a: .34, c: '#e0cca4' });
@@ -342,7 +342,7 @@
     on(tl, sun, tE - .3, .8); au.show(tl, tE - .2); au.breathe(tl, tE, tMa + 6); bob(tl, sea.ws, tE, tMa + 6); au.to(tl, tE, .01, { head: -6 });
     tl.to(sun, { opacity: .45, scale: .8, svgOrigin: '740 70', duration: 1 }, tNo + .2); au.to(tl, tNo + .3, .8, { head: -22 }); au.face(tl, tNo + .4, 'look');
     tl.to(big, { opacity: 1, duration: 2, ease: 'sine.inOut' }, tMa); au.pose(tl, tMa + .4, 'open', 1); au.face(tl, tMa + .6, 'content');
-    tl.to(big._rays, { rotation: 8, svgOrigin: '540 20', duration: 8, ease: 'none' }, tMa);
+    tl.to(big._rays, { rotation: 8, svgOrigin: '500 120', duration: 8, ease: 'none' }, tMa);
   };
 
   // ════════ 光的比方 ════════
@@ -460,13 +460,13 @@
     const tr = treeG(svg, 500, GY, 190); gsap.set(tr.leaves, { opacity: .12 });
     const bl = mk('g', { opacity: 0 }, svg); [[440, 170], [470, 140], [515, 132], [556, 160], [452, 206], [548, 196], [500, 158], [580, 210], [420, 212]].forEach(([x, y], i) => mk('circle', { cx: x, cy: y, r: 6 + (i % 3) * 2, fill: 'rgba(250,190,210,.5)', stroke: '#f4b6c8', 'stroke-width': 1.6 }, bl));
     const fls = mk('g', { opacity: 0 }, svg); [300, 344, 380, 620, 660, 704].forEach((x, i) => { P(fls, `M${x},${GY} q${i % 2 ? 4 : -4},-12 0,-22`, { c: '#9fd39a', w: 2 }); mk('circle', { cx: x, cy: GY - 25, r: 4.5, fill: i % 2 ? 'rgba(250,214,120,.6)' : 'rgba(250,190,210,.6)', stroke: i % 2 ? '#f3d38c' : '#f4b6c8', 'stroke-width': 1.4 }, fls); });
-    const lt = glow(svg, 500, 40, 36, { a: .92, rays: 10 }), thr = P(svg, 'M500,72 L500,118', { c: 'rgba(255,226,160,.85)', w: 2.4, op: 0 });
+    const lt = glow(svg, 790, 74, 40, { a: .92, rays: 10 }), thr = P(svg, 'M752,92 Q672,96 596,146', { c: 'rgba(255,226,160,.85)', w: 2.4, op: 0 });   // 光在树的右上方，一道金线连到树上：春天是祂造的，祂不是春天
     on(tl, tr.g, tE - .3, .7);
     tl.to(tr.leaves, { opacity: 1, duration: .8 }, t0 + .2); tl.to(bl, { opacity: 1, duration: .8 }, t0 + .5); on(tl, fls, t0 + .6, .8);
     tl.to([tr.leaves, bl, fls], { opacity: .12, duration: .35 }, tNe - .2); tl.to([tr.leaves, bl, fls], { opacity: 1, duration: .6 }, tNe + .35);
     sparkle(tl, svg, 450, 150, tNe + .5, { r: 24 }); sparkle(tl, svg, 566, 176, tNe + .8, { r: 24 });
     on(tl, lt, tMa, .8); drawOn(tl, thr, tMa + .4, .6);
-    tl.to(thr, { opacity: .25, duration: .6 }, tNo); tl.to(lt, { scale: 1.1, svgOrigin: '500 40', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tNo + .2);
+    tl.to(thr, { opacity: .25, duration: .6 }, tNo); tl.to(lt, { scale: 1.1, svgOrigin: '790 74', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tNo + .2);
   };
 
   // ── 被蛀空的树：外面好好的（打个勾）；里面早被虫蛀空了（树干透出来一个黑洞、几条小虫）；一阵风吹过来，树倒了；路过的人一看：里面早就空了
@@ -507,14 +507,14 @@
     const ps = [[400, 236], [440, 230], [510, 234], [380, 250], [530, 250]].map(([x, y]) => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: x - 14, y: y - 18, width: 28, height: 36, rx: 2, fill: 'rgba(242,227,194,.16)', stroke: LIGHT, 'stroke-width': 1.6 }, g); g._o = `${x} ${y}`; return g; });
     const fly = [[-160, -130, -40], [-40, -190, 30], [150, -170, 60], [-230, -40, -80], [260, -60, 90]];
     const lHu = L(svg, 800, 210, '一百件事', BADL, 28);
-    const night = mk('rect', { x: -20, y: -20, width: 1040, height: 420, fill: 'rgba(6,8,18,.55)', opacity: 0 }, svg), moon = mk('path', { d: 'M880,50 a28,28 0 1 0 22,46 a22,22 0 1 1 -22,-46 Z', fill: 'rgba(240,230,190,.4)', stroke: '#efe3b8', 'stroke-width': 2, opacity: 0 }, svg);
+    const night = starsG(svg, 16, 560, 980, 24, 170, 5), moon = mk('path', { d: 'M880,50 a28,28 0 1 0 22,46 a22,22 0 1 1 -22,-46 Z', fill: 'rgba(240,230,190,.4)', stroke: '#efe3b8', 'stroke-width': 2, opacity: 0 }, svg);
     const sofa = sofaG(svg, 640, 820, 300, GY), b = bub(svg, 820, 190, 100, 760, 250, '……');
     on(tl, [dk, ph, ck.g, ...ps], tE - .3, .6); me.show(tl, tE - .2); me.breathe(tl, tE, tNi + 6); send(tl, ring, t0 + .3, 3, .6);
     me.pose(tl, tMe, 'shrug', .3); me.face(tl, tMe + .1, 'worry'); ps.forEach((g, i) => tl.to(g, { x: fly[i][0], y: fly[i][1], rotation: fly[i][2], svgOrigin: g._o, duration: 1.1, ease: 'power2.out' }, tMe + .1 + i * .08));
     me.turn(tl, tMe + .6, -1); me.turn(tl, tMe + 1, 1); send(tl, ring, tRu, 3, .5); me.shakeBody(tl, tRu + .1, 1.2, .8); me.sweat(tl, tRu + .3); me.face(tl, tRu + .2, 'frown');
     tl.to(ck.hand, { rotation: 720, svgOrigin: ck.o, duration: 1.6, ease: 'power1.inOut' }, tRu);
     SHOW(tl, lHu, AT('一百件事') - .3); fadeOut(tl, ps, tHu + .4, .6);
-    on(tl, night, tNi, 1.2); on(tl, moon, tNi + .4, .8); fadeOut(tl, [lHu, ck.g], tNi, .5); me.walk(tl, tNi + .1, 700, 1); me.pose(tl, tNi + 1.2, 'sit', .6); on(tl, sofa, tNi, .6);
+    on(tl, night, tNi, 1.2); twinkle(tl, night, tNi + 1.2, tNi + 8); on(tl, moon, tNi + .4, .8); fadeOut(tl, [lHu, ck.g], tNi, .5); tl.to([dk, ph], { opacity: .4, duration: 1 }, tNi); me.walk(tl, tNi + .1, 700, 1); me.pose(tl, tNi + 1.2, 'sit', .6); on(tl, sofa, tNi, .6);
     me.face(tl, tNi + 1.3, 'tired'); me.to(tl, tNi + 1.4, .8, { head: 16, lean: -10 }); POP(tl, b, tNi + 1.8);
   };
 
