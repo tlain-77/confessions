@@ -232,11 +232,11 @@
     const bush = bushG(svg, 690, GY, 1.1), F = fireG(svg, 690, GY - 14, 7, 130, 104), lt = glow(svg, 690, GY - 66, 120, { a: .75, rays: 12 });
     const sw = arcs(svg, 618, 244, -1, 3, 18, GOLD);
     const mo = person(svg, { x: 300, y: GY, h: 196, op: 0, beard: true }); mo.face(tl, 0, 'neutral', .01);
-    const stf = staffG(mo.root, 170); mo.hold(stf, 1, 0, 0, -4, 1);
+    const stf = staffG(mo.root, 170); mo.hold(stf, 1, 0, 0, 0);
     const pyr = pyramidG(svg, 70, GY, 110, 74), path = arrowP(svg, 250, 322, 140, 322, { c: SAND });
     const lUn = L(svg, 690, 112, '却没有烧毁', GOLD, 24), lEg = L(svg, 120, 252, '回埃及去', SAND, 24);
     const q = bub(svg, 420, 92, 270, 330, 166, '那一位叫什么名字？', { s: 24 });
-    const q2 = qm(svg, 300, 140, 50);
+    const q2 = qm(svg, 262, 186, 50);
     on(tl, [dunes, bush, ...sh], tE - .3, .8); mo.show(tl, tE - .2); mo.breathe(tl, tE, tHo + 6);
     mo.walk(tl, tWi - .4, 340, 1.4); sh.forEach((g, i) => tl.to(g, { x: 30, duration: 1.4, ease: 'sine.inOut' }, tWi - .3 + i * .1));
     on(tl, F.g, tFi, .5); flicker(tl, F, tFi, tHo + 6); tl.to(lt, { opacity: .55, duration: .8 }, tFi + .1); mo.face(tl, tFi + .2, 'wow'); mo.to(tl, tFi + .2, .4, { head: -4 });
@@ -259,7 +259,7 @@
     const pics = [canvasG(svg, 110, 118, 110, 80, 'sea'), canvasG(svg, 230, 104, 96, 96, 'tree')], big = canvasG(svg, 560, 236, 180, 130, 'mt');
     const legs = at_(P(svg, 'M500,300 L486,362 M620,300 L634,362', { c: WOOD, w: 3, op: 0 }), 560, 330);
     const gold = P(svg, big.dd, { c: '#f3d38c', w: 3.4, op: 0 }), thr = P(svg, 'M770,176 Q690,150 640,200', { c: 'rgba(255,226,160,.85)', w: 2.4, op: 0 });
-    const q = bub(svg, 350, 64, 300, 330, 166, '您有点像这幅画里的山', { s: 24 }), q2 = qm(svg, 250, 150, 50);
+    const q = bub(svg, 480, 52, 300, 344, 168, '您有点像这幅画里的山', { s: 24 }), q2 = qm(svg, 392, 150, 50);
     const lAb = L(svg, 160, 236, '太荒唐了', BADL, 26);
     on(tl, lt, tE - .3, 1); me.show(tl, tE - .2); me.breathe(tl, tE, tMa + 6);
     me.talk(tl, t0 + .4, 1.6); me.pose(tl, t0 + .3, 'open', .5);
@@ -278,13 +278,13 @@
     const t0 = AT(s.at), tRo = OPT(AT, s, 'rock', t0 + 7.6), tSh = OPT(AT, s, 'shep', tRo + 1), tFa = OPT(AT, s, 'father', tSh + .9), tLi = OPT(AT, s, 'light', tFa + .9);
     const X0 = [140, 380, 620, 860], frames = X0.map(x => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: x - 108, y: 26, width: 216, height: 270, rx: 14, fill: 'rgba(242,227,194,.04)', stroke: 'rgba(242,227,194,.32)', 'stroke-width': 2 }, g); return g; });
     const rk = rockG(svg, 140, 262, 150, 84), sea = seaG(svg, 46, 234, 270, 2, SEA), man = person(svg, { x: 140, y: 180, h: 70, op: 0 }); man.face(tl, 0, 'smile', .01);
-    const sl = glow(svg, 450, 140, 34, { a: .9, rays: 8 }), sh = [[330, .62], [380, .7], [292, .55]].map(([x, k]) => sheepG(svg, x, 262, k, 1));
-    const fl = glow(svg, 620, 200, 86, { a: .75 }), kid = person(svg, { x: 620, y: 262, h: 76, op: 0, kind: 'child', hair: true }); kid.pose(tl, 0, 'hugKnees', .01); kid.face(tl, 0, 'sleep', .01);
+    const sl = glow(svg, 450, 140, 34, { a: .9, rays: 8 }), sh = [[296, .72], [350, .84], [404, .94]].map(([x, k]) => sheepG(svg, x, 268, k, 1));
+    const fl = glow(svg, 620, 200, 86, { a: .75 }), kid = person(svg, { x: 620, y: 268, h: 100, op: 0, kind: 'child', hair: true }); kid.pose(tl, 0, 'hugKnees', .01); kid.face(tl, 0, 'sleep', .01);
     const ll = glow(svg, 860, 160, 74, { a: .95, rays: 14 });
     const lb = [['磐石', SOFT], ['牧者', GOLD], ['父亲', GOLD], ['光', GOLD]].map(([t, c], i) => L(svg, X0[i], 330, t, c, 28));
     frames.forEach((f, i) => on(tl, f, tE - .3 + i * .15, .6));
     on(tl, [rk.g, sea.g], tRo - .2, .5); man.show(tl, tRo); bob(tl, sea.ws, tRo, tLi + 6); SHOW(tl, lb[0], tRo + .1);
-    on(tl, [sl, ...sh], tSh - .2, .5); tl.to(sl, { x: 30, duration: 2.4, ease: 'sine.inOut' }, tSh + .2); sh.forEach((g, i) => tl.to(g, { x: 26, duration: 2.4, ease: 'sine.inOut' }, tSh + .4 + i * .1)); SHOW(tl, lb[1], tSh + .1);
+    on(tl, [sl, ...sh], tSh - .2, .5); tl.to(sl, { x: 22, duration: 2.4, ease: 'sine.inOut' }, tSh + .2); sh.forEach((g, i) => tl.to(g, { x: 18, duration: 2.4, ease: 'sine.inOut' }, tSh + .4 + i * .1)); SHOW(tl, lb[1], tSh + .1);
     on(tl, fl, tFa - .2, .7); kid.show(tl, tFa); kid.breathe(tl, tFa, tLi + 6); SHOW(tl, lb[2], tFa + .1);
     on(tl, ll, tLi - .2, .8); tl.to(ll, { scale: 1.12, svgOrigin: '860 160', duration: 1.2, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tLi + .4); SHOW(tl, lb[3], tLi + .1);
   };
@@ -309,18 +309,20 @@
   // ════════ 一个词接一个词地往外冒 ════════
   // ── 海边看日出：天刚亮，人站在沙滩上；嘴里一个劲地冒出小星星；太阳从海里升起来——“太大了”“太亮了”……后面接不上了
   A.sunrise6 = function ({ tl, el, AT, s }) {
-    const { svg } = base(el, 400), GY = 372, HZ = 236, tE = tEnter(AT, s);
+    const { svg } = base(el, 400), GY = 372, HZ = 150, tE = tEnter(AT, s);
     const t0 = AT(s.at), tSe = OPT(AT, s, 'see', t0 + 1.4), tBe = OPT(AT, s, 'beauty', tSe + 1.3), tWo = OPT(AT, s, 'words', tBe + 2.4), tFi = OPT(AT, s, 'first', tWo + 2.8),
       tBi = OPT(AT, s, 'big', tFi + 3.4), tBr = OPT(AT, s, 'bright', tBi + .9), tSt = OPT(AT, s, 'stuck', tBr + .9);
     const cid = 'sr' + Math.random().toString(36).slice(2, 8), defs = svg.querySelector('defs') || mk('defs', {}, svg), cp = mk('clipPath', { id: cid }, defs); mk('rect', { x: 0, y: -400, width: 1000, height: 400 + HZ }, cp);
-    const sk = mk('g', { 'clip-path': `url(#${cid})` }, svg), haze = glow(sk, 720, HZ, 260, { a: .35, c0: '#ffd9a0', c1: '#f0a070' }), sun = glow(sk, 720, HZ + 76, 66, { a: .95, rays: 14, c0: '#fff2c4', c1: '#ffc074' });
-    P(svg, `M40,${HZ} L960,${HZ}`, { c: 'rgba(156,195,221,.6)', w: 2 }); const sea = seaG(svg, 60, 940, HZ + 26, 4, SEA); const glit = P(svg, `M690,${HZ + 18} L750,${HZ + 18} M670,${HZ + 40} L770,${HZ + 40} M700,${HZ + 62} L740,${HZ + 62}`, { c: 'rgba(255,214,150,.7)', w: 3, op: 0 });
+    const sk = mk('g', { 'clip-path': `url(#${cid})` }, svg), haze = glow(sk, 720, HZ, 240, { a: .35, c0: '#ffd9a0', c1: '#f0a070' }), sun = glow(sk, 720, HZ + 76, 62, { a: .95, rays: 14, c0: '#fff2c4', c1: '#ffc074' });
+    P(svg, `M40,${HZ} L960,${HZ}`, { c: 'rgba(156,195,221,.6)', w: 2 }); const sea = seaG(svg, 60, 940, HZ + 22, 3, SEA);
+    const glit = P(svg, `M690,${HZ + 14} L750,${HZ + 14} M670,${HZ + 34} L770,${HZ + 34} M700,${HZ + 54} L740,${HZ + 54}`, { c: 'rgba(255,214,150,.7)', w: 3, op: 0 });
+    const shore = P(svg, `M40,${HZ + 92} Q300,${HZ + 78} 520,${HZ + 90} T960,${HZ + 86}`, { c: 'rgba(224,204,164,.45)', w: 2, op: 0 });
     ground(svg, 60, 940, GY, { a: .34, c: '#e0cca4' });
-    const me = person(svg, { x: 300, y: GY, h: 176, op: 0 }); me.face(tl, 0, 'neutral', .01);
-    const b1 = bub(svg, 410, 104, 130, 330, 206, '太大了'), b2 = bub(svg, 470, 40, 130, 336, 204, '太亮了'), b3 = bub(svg, 200, 94, 110, 290, 204, '……');
-    on(tl, [sea.g, haze], tE - .3, 1.2); me.show(tl, tE - .2); me.breathe(tl, tE, tSt + 6); bob(tl, sea.ws, tE, tSt + 6);
+    const me = person(svg, { x: 300, y: GY, h: 150, op: 0 }); me.face(tl, 0, 'neutral', .01);
+    const b1 = bub(svg, 430, 96, 130, 316, 230, '太大了'), b2 = bub(svg, 560, 50, 130, 322, 228, '太亮了'), b3 = bub(svg, 176, 120, 110, 292, 232, '……');
+    on(tl, [sea.g, haze, shore], tE - .3, 1.2); me.show(tl, tE - .2); me.breathe(tl, tE, tSt + 6); bob(tl, sea.ws, tE, tSt + 6);
     me.to(tl, tSe + .2, .5, { head: -6 }); me.face(tl, tSe + .3, 'look'); me.face(tl, tBe + .3, 'wow');
-    [0, 1, 2, 3].forEach(i => sparkle(tl, svg, 346 + (i % 2) * 18, 196 - i * 10, tWo + .2 + i * .55, { n: 3, r: 18 }));
+    [0, 1, 2, 3].forEach(i => sparkle(tl, svg, 334 + (i % 2) * 18, 224 - i * 12, tWo + .2 + i * .55, { r: 16 }));
     on(tl, sun, tFi, .8); tl.fromTo(sun, { y: 0 }, { y: -150, duration: 6, ease: 'sine.out', immediateRender: false }, tFi); tl.to(haze, { opacity: .9, duration: 3 }, tFi); on(tl, glit, tFi + 1.5, 1.5);
     me.pose(tl, tFi + .5, 'open', .9); me.face(tl, tFi + 1, 'wow');
     POP(tl, b1, tBi + .05); me.talk(tl, tBi + .05, .6); POP(tl, b2, tBr + .05); me.talk(tl, tBr + .05, .6); tl.to(sun, { scale: 1.15, svgOrigin: `720 ${HZ + 76}`, duration: 1 }, tBr);
@@ -329,17 +331,18 @@
 
   // ── 奥古斯丁看的不是日出：海边站着奥古斯丁，太阳在天上；可他抬头看的是比太阳大得多的一片光（造日出的那一位，只画成光）
   A.maker6 = function ({ tl, el, AT, s }) {
-    const { svg } = base(el, 340), GY = 318, HZ = 214, tE = tEnter(AT, s);
+    const { svg } = base(el, 340), GY = 318, HZ = 120, tE = tEnter(AT, s);
     const t0 = AT(s.at), tNo = OPT(AT, s, 'notsun', t0 + 1.4), tMa = OPT(AT, s, 'maker', tNo + 1.8);
-    const big = glow(svg, 560, 10, 520, { a: .5, rays: 18 });
-    const sun = glow(svg, 730, 150, 50, { a: .9, rays: 12, c0: '#fff2c4', c1: '#ffc074' });
-    P(svg, `M40,${HZ} L960,${HZ}`, { c: 'rgba(156,195,221,.6)', w: 2 }); const sea = seaG(svg, 60, 940, HZ + 24, 3, SEA); gsap.set(sea.g, { opacity: 1 });
+    const cid = 'mk' + Math.random().toString(36).slice(2, 8), defs = svg.querySelector('defs') || mk('defs', {}, svg), cp = mk('clipPath', { id: cid }, defs); mk('rect', { x: 0, y: 0, width: 1000, height: 340 }, cp);
+    const sky = mk('g', { 'clip-path': `url(#${cid})` }, svg), big = glow(sky, 540, 20, 330, { a: .55, rays: 18 });
+    const sun = glow(svg, 740, 70, 40, { a: .9, rays: 12, c0: '#fff2c4', c1: '#ffc074' });
+    P(svg, `M40,${HZ} L960,${HZ}`, { c: 'rgba(156,195,221,.6)', w: 2 }); const sea = seaG(svg, 60, 940, HZ + 20, 3, SEA); gsap.set(sea.g, { opacity: 1 });
     ground(svg, 60, 940, GY, { a: .34, c: '#e0cca4' });
-    const au = person(svg, { x: 300, y: GY, h: 176, op: 0, beard: true }); au.face(tl, 0, 'wow', .01);
+    const au = person(svg, { x: 300, y: GY, h: 124, op: 0, beard: true }); au.face(tl, 0, 'wow', .01);
     on(tl, sun, tE - .3, .8); au.show(tl, tE - .2); au.breathe(tl, tE, tMa + 6); bob(tl, sea.ws, tE, tMa + 6); au.to(tl, tE, .01, { head: -6 });
-    tl.to(sun, { opacity: .45, scale: .8, svgOrigin: '730 150', duration: 1 }, tNo + .2); au.to(tl, tNo + .3, .8, { head: -22 }); au.face(tl, tNo + .4, 'look');
+    tl.to(sun, { opacity: .45, scale: .8, svgOrigin: '740 70', duration: 1 }, tNo + .2); au.to(tl, tNo + .3, .8, { head: -22 }); au.face(tl, tNo + .4, 'look');
     tl.to(big, { opacity: 1, duration: 2, ease: 'sine.inOut' }, tMa); au.pose(tl, tMa + .4, 'open', 1); au.face(tl, tMa + .6, 'content');
-    tl.to(big._rays, { rotation: 8, svgOrigin: '560 10', duration: 8, ease: 'none' }, tMa);
+    tl.to(big._rays, { rotation: 8, svgOrigin: '540 20', duration: 8, ease: 'none' }, tMa);
   };
 
   // ════════ 光的比方 ════════
@@ -381,16 +384,16 @@
       tId = OPT(AT, s, 'idea', tHe + .9), tSa = OPT(AT, s, 'safe', tId + 1.4);
     ground(svg, 80, 920, GY, { a: .3 });
     const me = person(svg, { x: 500, y: GY, h: 184, op: 0 }); me.face(tl, 0, 'neutral', .01);
-    const cg = mk('g', { opacity: 0 }, svg); [[230, 150], [256, 136], [246, 164]].forEach(([x, y]) => gsap.set(coinG(cg, x, y, 13), { opacity: 1 }));
-    const fr = person(svg, { x: 240, y: GY, h: 160, op: 0, dress: true }); fr.face(tl, 0, 'neutral', .01);
+    const cg = mk('g', { opacity: 0 }, svg); [[120, 334], [148, 334], [134, 318]].forEach(([x, y]) => gsap.set(coinG(cg, x, y, 13), { opacity: 1 }));
+    const fr = person(svg, { x: 276, y: GY, h: 160, op: 0, dress: true }); fr.face(tl, 0, 'neutral', .01);
     const hg = heartG(svg, 770, 150, 26, { fill: 'rgba(224,120,120,.3)', c: '#e89a9a' }); hg._o = '770 150';
     const pp = mk('g', { opacity: 0 }, svg); mk('rect', { x: 760, y: 226, width: 60, height: 76, rx: 4, fill: 'rgba(242,227,194,.14)', stroke: LIGHT, 'stroke-width': 2 }, pp);
     P(pp, 'M770,244 L810,244 M770,258 L806,258 M770,272 L810,272 M770,286 L798,286', { c: 'rgba(242,227,194,.7)', w: 1.6 });
-    const lb = [L(svg, 244, 102, '钱', GOLD, 26), L(svg, 160, 180, '人', SOFT, 26), L(svg, 770, 98, '健康', SOFT, 26), L(svg, 870, 270, '一个说法', SOFT, 24)];
+    const lb = [L(svg, 134, 284, '钱', GOLD, 26), L(svg, 276, 168, '人', SOFT, 26), L(svg, 770, 98, '健康', SOFT, 26), L(svg, 870, 270, '一个说法', SOFT, 24)];
     const safe = mk('ellipse', { cx: 520, cy: 260, rx: 170, ry: 120, fill: 'none', stroke: 'rgba(242,227,194,.5)', 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: 0 }, svg), lSa = L(svg, 520, 120, '就安全了', SOFT, 26);
     me.show(tl, tE - .2); me.breathe(tl, tE, tSa + 6); on(tl, [cg, pp], tE - .1, .6); on(tl, hg, tE - .1, .6); fr.show(tl, tE);
     me.pose(tl, tGr + .1, 'open', .5); me.face(tl, tGr + .2, 'look'); me.turn(tl, tGr + .8, -1); me.turn(tl, tGr + 1.3, 1);
-    me.turn(tl, tMo - .2, -1); me.pose(tl, tMo, 'reach', .35); SHOW(tl, lb[0], tMo + .05); tl.to(cg, { x: 246, y: 108, scale: .8, svgOrigin: '244 150', duration: .6, ease: 'power2.in' }, tMo + .35); me.pose(tl, tMo + .7, 'carry', .3);
+    me.turn(tl, tMo - .2, -1); me.pose(tl, tMo, 'reach', .35); SHOW(tl, lb[0], tMo + .05); tl.to(cg, { x: 352, y: -66, scale: .8, svgOrigin: '134 328', duration: .6, ease: 'power2.in' }, tMo + .35); me.pose(tl, tMo + .7, 'carry', .3);
     me.pose(tl, tPp, 'reach', .35); SHOW(tl, lb[1], tPp + .05); fr.walk(tl, tPp + .3, 404, .7); fr.face(tl, tPp + .4, 'worry'); me.pose(tl, tPp + .9, { a1: 64, e1: 40, a2: 40, e2: 70 }, .3);
     me.turn(tl, tHe - .2, 1); me.pose(tl, tHe, 'reach', .35); SHOW(tl, lb[2], tHe + .05); tl.to(hg, { x: -224, y: 96, scale: .8, svgOrigin: '770 150', duration: .6, ease: 'power2.in' }, tHe + .35);
     me.pose(tl, tId, 'reach', .35); SHOW(tl, lb[3], tId + .05); tl.to(pp, { x: -230, y: 4, scale: .7, svgOrigin: '790 264', duration: .6, ease: 'power2.in' }, tId + .35);
@@ -404,7 +407,7 @@
     ground(svg, 80, 920, GY, { a: .3 });
     const lt = glow(svg, 800, 130, 70, { a: .92, rays: 12 });
     const me = person(svg, { x: 330, y: GY, h: 180, op: 0 }); me.face(tl, 0, 'neutral', .01); me.pose(tl, 0, 'kneel', .01);
-    const rope = P(svg, 'M380,214 Q560,60 700,200', { c: '#d9b87c', w: 2.6, dash: '7 7', op: 0 });
+    const rope = P(svg, 'M380,214 Q520,50 646,262', { c: '#d9b87c', w: 2.6, dash: '7 7', op: 0 });
     const th = bubble(svg, 180, 84, 170, 110, 300, 190, { kind: 'think', c: SOFT });
     [0, 1, 2].forEach(i => { mk('rect', { x: 128, y: 56 + i * 22, width: 12, height: 12, rx: 2, fill: 'none', stroke: SOFT, 'stroke-width': 1.6 }, th.inner); P(th.inner, `M150,${62 + i * 22} L${224 - i * 14},${62 + i * 22}`, { c: SOFT, w: 1.8 }); });
     const rc = remoteH(me.root); me.hold(rc, 1, 0, 0, 0);
@@ -426,17 +429,18 @@
       tFi = OPT(AT, s, 'fifty', tPa + 2), tNo = OPT(AT, s, 'notold', tFi + 2.6);
     const lt = glow(svg, 500, 64, 52, { a: .92, rays: 10 });
     const BX = 500, BY = 140, BW = 480, BH = 200;
-    const book = mk('g', { opacity: 0 }, svg), S = { fill: 'rgba(242,227,194,.1)', stroke: LIGHT, 'stroke-width': 2.4, 'stroke-linejoin': 'round' };
+    const book = mk('g', { opacity: 0 }, svg), S = { fill: 'rgba(242,227,194,.16)', stroke: LIGHT, 'stroke-width': 2.4, 'stroke-linejoin': 'round' };
     mk('path', { d: `M${BX},${BY + 10} Q${BX - BW * .25},${BY - 8} ${BX - BW / 2},${BY} L${BX - BW / 2},${BY + BH} Q${BX - BW * .25},${BY + BH - 8} ${BX},${BY + BH + 10} Z`, ...S }, book);
     mk('path', { d: `M${BX},${BY + 10} Q${BX + BW * .25},${BY - 8} ${BX + BW / 2},${BY} L${BX + BW / 2},${BY + BH} Q${BX + BW * .25},${BY + BH - 8} ${BX},${BY + BH + 10} Z`, ...S }, book);
     P(book, [0, 1, 2, 3, 4, 5, 6].map(i => `M${BX - BW / 2 + 24},${BY + 34 + i * 22} L${BX - 22},${BY + 38 + i * 22}`).join(' '), { c: 'rgba(242,227,194,.45)', w: 1.6 });
     const flip = mk('path', { d: `M${BX},${BY + 10} Q${BX + BW * .25},${BY - 8} ${BX + BW / 2},${BY} L${BX + BW / 2},${BY + BH} Q${BX + BW * .25},${BY + BH - 8} ${BX},${BY + BH + 10} Z`, fill: 'rgba(60,56,52,.9)', stroke: LIGHT, 'stroke-width': 2.2, opacity: 0 }, svg);
     const pen = P(svg, `M500,112 Q560,130 610,250`, { c: 'rgba(255,226,160,.85)', w: 2.2, op: 0 });
     const PG = BY + BH - 18, PX = 640;
-    const kid = person(svg, { x: PX, y: PG, h: 64, op: 0, kind: 'child', hair: true }), man = person(svg, { x: PX, y: PG, h: 104, op: 0 }), old = person(svg, { x: PX, y: PG, h: 96, op: 0, beard: true });
+    const kid = person(svg, { x: PX, y: PG, h: 86, op: 0, kind: 'child', hair: true }), man = person(svg, { x: PX, y: PG, h: 134, op: 0 }), old = person(svg, { x: PX, y: PG, h: 126, op: 0, beard: true });
     kid.face(tl, 0, 'happy', .01); man.face(tl, 0, 'smile', .01); old.face(tl, 0, 'tired', .01); old.pose(tl, 0, 'bow', .01, { lean: 16, head: 10 });
-    const cane = staffG(old.root, 80); old.hold(cane, 1, 2, 4, 0); gsap.set(cane, { opacity: 0 });
+    const cane = staffG(old.root, 104); old.hold(cane, 1, 2, 4, 0); gsap.set(cane, { opacity: 0 });
     const grave = mk('g', { opacity: 0 }, svg); mk('path', { d: `M${PX - 22},${PG} L${PX - 22},${PG - 40} Q${PX},${PG - 62} ${PX + 22},${PG - 40} L${PX + 22},${PG} Z`, fill: 'rgba(160,160,170,.2)', stroke: '#b8b8c0', 'stroke-width': 2.4 }, grave);
+    const rl = P(svg, [0, 1, 2, 3, 4, 5, 6].map(i => `M${BX + 24},${BY + 38 + i * 22} L${BX + BW / 2 - 22},${BY + 34 + i * 22}`).join(' '), { c: 'rgba(242,227,194,.45)', w: 1.6, op: 0 });
     const lFi = L(svg, 500, 386, '书里过了五十年', SOFT, 24), lNo = L(svg, 640, 60, '没有变老', GOLD, 26);
     on(tl, book, tE - .3, .7); on(tl, lt, tE - .2, 1); drawOn(tl, pen, t0 + 1, .9); kid.show(tl, t0 + 1.4, .6); kid.breathe(tl, t0 + 1.4, tGr + 1);
     kid.fade(tl, tGr + .1, 0, .5); man.show(tl, tGr + .3, .6); man.breathe(tl, tGr + .3, tOl + 1);
@@ -444,7 +448,7 @@
     old.fade(tl, tDi + .1, 0, .5); fadeOut(tl, cane, tDi + .1, .5); on(tl, grave, tDi + .3, .6);
     fadeOut(tl, grave, tPa + .1, .3);
     [0, 1, 2].forEach(i => { const t = tPa + .3 + i * .7; tl.set(flip, { opacity: 1, scaleX: 1, svgOrigin: `${BX} ${BY + BH / 2}` }, t); tl.to(flip, { scaleX: -1, svgOrigin: `${BX} ${BY + BH / 2}`, duration: .55, ease: 'power1.inOut' }, t); tl.set(flip, { opacity: 0 }, t + .56); });
-    SHOW(tl, lFi, AT('书里过了五十年') - .3); tl.to(lt, { scale: 1.08, svgOrigin: '500 64', duration: 1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tNo);
+    on(tl, rl, tPa + 2.4, .6); SHOW(tl, lFi, AT('书里过了五十年') - .3); tl.to(lt, { scale: 1.08, svgOrigin: '500 64', duration: 1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tNo);
     SHOW(tl, lNo, tNo + 1);
   };
 
@@ -453,14 +457,16 @@
     const { svg } = base(el, 340), GY = 318, tE = tEnter(AT, s);
     const t0 = AT(s.at), tNe = OPT(AT, s, 'new', t0 + 1.6), tMa = OPT(AT, s, 'made', tNe + 1.2), tNo = OPT(AT, s, 'not', tMa + 1.6);
     ground(svg, 200, 800, GY, { a: .34 });
-    const tr = treeG(svg, 500, GY, 220); gsap.set(tr.leaves, { opacity: 0 });
-    const bl = mk('g', { opacity: 0 }, svg); [[430, 150], [470, 118], [520, 112], [566, 140], [450, 186], [548, 176], [500, 140], [590, 190], [410, 196]].forEach(([x, y], i) => mk('circle', { cx: x, cy: y, r: 6 + (i % 3) * 2, fill: 'rgba(250,190,210,.5)', stroke: '#f4b6c8', 'stroke-width': 1.6 }, bl));
-    const lt = glow(svg, 500, 28, 44, { a: .92, rays: 10 }), thr = P(svg, 'M500,66 L500,104', { c: 'rgba(255,226,160,.85)', w: 2.4, op: 0 });
+    const tr = treeG(svg, 500, GY, 190); gsap.set(tr.leaves, { opacity: .12 });
+    const bl = mk('g', { opacity: 0 }, svg); [[440, 170], [470, 140], [515, 132], [556, 160], [452, 206], [548, 196], [500, 158], [580, 210], [420, 212]].forEach(([x, y], i) => mk('circle', { cx: x, cy: y, r: 6 + (i % 3) * 2, fill: 'rgba(250,190,210,.5)', stroke: '#f4b6c8', 'stroke-width': 1.6 }, bl));
+    const fls = mk('g', { opacity: 0 }, svg); [300, 344, 380, 620, 660, 704].forEach((x, i) => { P(fls, `M${x},${GY} q${i % 2 ? 4 : -4},-12 0,-22`, { c: '#9fd39a', w: 2 }); mk('circle', { cx: x, cy: GY - 25, r: 4.5, fill: i % 2 ? 'rgba(250,214,120,.6)' : 'rgba(250,190,210,.6)', stroke: i % 2 ? '#f3d38c' : '#f4b6c8', 'stroke-width': 1.4 }, fls); });
+    const lt = glow(svg, 500, 40, 36, { a: .92, rays: 10 }), thr = P(svg, 'M500,72 L500,118', { c: 'rgba(255,226,160,.85)', w: 2.4, op: 0 });
     on(tl, tr.g, tE - .3, .7);
-    [0, 1, 2].forEach(i => { const t = tE + .2 + i * 1.3; tl.to([tr.leaves, bl], { opacity: 1, duration: .45 }, t); tl.to(bl, { opacity: 0, duration: .45 }, t + .8); if (i < 2) tl.to(tr.leaves, { opacity: .15, duration: .4 }, t + .9); });
-    sparkle(tl, svg, 450, 140, tNe + .1, { n: 4, r: 26 }); sparkle(tl, svg, 560, 160, tNe + .4, { n: 4, r: 26 }); tl.to(bl, { opacity: 1, duration: .5 }, tNe + .2);
+    tl.to(tr.leaves, { opacity: 1, duration: .8 }, t0 + .2); tl.to(bl, { opacity: 1, duration: .8 }, t0 + .5); on(tl, fls, t0 + .6, .8);
+    tl.to([tr.leaves, bl, fls], { opacity: .12, duration: .35 }, tNe - .2); tl.to([tr.leaves, bl, fls], { opacity: 1, duration: .6 }, tNe + .35);
+    sparkle(tl, svg, 450, 150, tNe + .5, { r: 24 }); sparkle(tl, svg, 566, 176, tNe + .8, { r: 24 });
     on(tl, lt, tMa, .8); drawOn(tl, thr, tMa + .4, .6);
-    tl.to(thr, { opacity: .25, duration: .6 }, tNo); tl.to(lt, { scale: 1.1, svgOrigin: '500 28', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tNo + .2);
+    tl.to(thr, { opacity: .25, duration: .6 }, tNo); tl.to(lt, { scale: 1.1, svgOrigin: '500 40', duration: .8, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tNo + .2);
   };
 
   // ── 被蛀空的树：外面好好的（打个勾）；里面早被虫蛀空了（树干透出来一个黑洞、几条小虫）；一阵风吹过来，树倒了；路过的人一看：里面早就空了
@@ -472,20 +478,20 @@
     mk('path', { d: `M452,${GY} Q446,250 458,140 L486,140 Q498,250 494,${GY} Z`, fill: 'rgba(160,120,80,.35)', stroke: WOOD, 'stroke-width': 3 }, tree);
     P(tree, 'M462,170 Q430,140 404,128 M484,178 Q520,146 548,136 M470,146 Q466,110 476,86', { c: WOOD, w: 4 });
     const crown = mk('g', {}, tree); [[470, 90, 78, 50], [400, 124, 52, 36], [548, 128, 54, 38], [430, 80, 44, 32], [520, 76, 46, 34]].forEach(([x, y, rx, ry]) => mk('ellipse', { cx: x, cy: y, rx, ry, fill: rgba(GREEN, .26), stroke: GREEN, 'stroke-width': 2 }, crown));
-    const hole = mk('g', { opacity: 0 }, tree); mk('path', { d: `M462,${GY - 10} Q456,260 468,164 L478,164 Q488,260 484,${GY - 10} Z`, fill: 'rgba(12,10,8,.9)', stroke: 'rgba(242,227,194,.4)', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, hole);
+    const hole = mk('g', { opacity: 0 }, tree); mk('path', { d: `M462,${GY - 10} Q456,260 468,164 L478,164 Q488,260 484,${GY - 10} Z`, fill: 'rgba(12,10,8,.9)', stroke: 'rgba(242,227,194,.45)', 'stroke-width': 1.4, 'stroke-dasharray': '4 4' }, hole);
     P(hole, `M470,200 q3,-4 6,0 t6,0 M466,260 q3,-4 6,0 t6,0 M472,310 q3,-4 6,0 t6,0`, { c: '#e8d8a0', w: 1.8 });
-    const wind = mk('g', { opacity: 0 }, svg); [0, 1, 2].forEach(i => windP(wind, 80, 120 + i * 60, 280, 14));
-    const o1 = ok(svg, 600, 160, 40), stump = mk('g', { opacity: 0 }, svg);
+    const wind = mk('g', { opacity: 0 }, svg); [0, 1, 2].forEach(i => gsap.set(windP(wind, 640, 100 + i * 56, 260, 14), { opacity: 1 }));
+    const o1 = ok(svg, 600, 160, 44), stump = mk('g', { opacity: 0 }, svg);
     mk('path', { d: `M452,${GY} L456,${GY - 34} L494,${GY - 34} L494,${GY} Z`, fill: 'rgba(160,120,80,.35)', stroke: WOOD, 'stroke-width': 3 }, stump); mk('ellipse', { cx: 475, cy: GY - 34, rx: 19, ry: 6, fill: 'rgba(12,10,8,.95)', stroke: WOOD, 'stroke-width': 2 }, stump);
     const p1 = person(svg, { x: 940, y: GY, h: 176, op: 0, f: -1 }), p2 = person(svg, { x: 1000, y: GY, h: 166, op: 0, f: -1, dress: true });
     [p1, p2].forEach(p => p.face(tl, 0, 'neutral', .01));
-    const lWo = L(svg, 640, 260, '蛀空了', BADL, 26), lFo = L(svg, 700, 110, '里面早就空了', BADL, 26);
+    const lWo = L(svg, 640, 260, '蛀空了', BADL, 26), lFo = L(svg, 640, 110, '里面早就空了', BADL, 26);
     on(tl, tree, tE - .3, .8); popIn(tl, o1, tFi + .1); tl.to(o1, { opacity: 0, duration: .4 }, tWo - .1);
     on(tl, hole, tWo + .1, .8); SHOW(tl, lWo, AT('蛀空了') - .3);
-    on(tl, wind, tWi, .4); tl.fromTo(wind, { x: -60 }, { x: 260, duration: 2.2, ease: 'none', immediateRender: false }, tWi); tl.to(tree, { rotation: 4, svgOrigin: `475 ${GY}`, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tWi + .2);
-    fadeOut(tl, [wind, lWo], tFa + .4, .5); on(tl, stump, tFa, .1); tl.to(tree, { rotation: 82, svgOrigin: `475 ${GY - 34}`, duration: .9, ease: 'power2.in' }, tFa); tl.to(tree, { opacity: .35, duration: .6 }, tFa + 1);
-    sparkle(tl, svg, 640, GY - 20, tFa + .9, { n: 5, r: 30, c: SAND });
-    [p1, p2].forEach((p, i) => { p.show(tl, tFo - .6 + i * .2, .4); p.walk(tl, tFo - .6 + i * .2, 600 + i * 90, 1.4); p.face(tl, tFo + 1, 'wow'); p.to(tl, tFo + 1, .5, { head: 12, lean: 8 }); });
+    on(tl, wind, tWi, .4); tl.fromTo(wind, { x: 200 }, { x: -420, duration: 2.4, ease: 'none', immediateRender: false }, tWi); tl.to(tree, { rotation: -4, svgOrigin: `475 ${GY}`, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tWi + .2);
+    fadeOut(tl, [wind, lWo], tFa + .4, .5); on(tl, stump, tFa, .1); tl.to(tree, { rotation: -82, svgOrigin: `475 ${GY - 34}`, duration: .9, ease: 'power2.in' }, tFa); tl.to(tree, { opacity: .7, duration: .6 }, tFa + 1);
+    sparkle(tl, svg, 330, GY - 20, tFa + .9, { r: 30, c: SAND });
+    [p1, p2].forEach((p, i) => { p.show(tl, tFo - .6 + i * .2, .4); p.walk(tl, tFo - .6 + i * .2, 560 + i * 90, 1.4); p.face(tl, tFo + 1, 'wow'); p.to(tl, tFo + 1, .5, { head: 12, lean: 8 }); });
     SHOW(tl, lFo, AT('里面早就空了') - .3);
   };
 

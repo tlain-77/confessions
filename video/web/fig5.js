@@ -151,7 +151,7 @@
     const b = bub(svg, 160, 120, 150, 150, 186, '你错了'), xb = xx(svg, 160, 120, 60);
     const lW = L(svg, 640, 60, '撞上墙', BADL, 28), ex = at_(L(svg, 700, 116, '！', LIGHT, 50), 700, 100);
     au.show(tl, tE - .3); you.show(tl, tE - .2); au.breathe(tl, tE, tWa); you.breathe(tl, tE, tWa);
-    POP(tl, b, tNo); popIn(tl, xb, tNo + .7); UNPOP(tl, b, tWa - .5); tl.to(xb, { opacity: 0, duration: .4 }, tWa - .5);
+    POP(tl, b, AT('你错了') - .4); popIn(tl, xb, AT('你错了') + .4); UNPOP(tl, b, tWa - .5); tl.to(xb, { opacity: 0, duration: .4 }, tWa - .5);
     draw(tl, road, tWa - .3, 1); on(tl, wall, tWa + .4, .8);
     au.walk(tl, tWa, 600, tHi - tWa); you.walk(tl, tWa, 752, tHi - tWa); au.face(tl, tWa, 'smile');
     you.shakeBody(tl, tHi, .5, 1.6, 7); you.to(tl, tHi, .25, { lean: -14, head: -10 }, 'power2.out'); you.to(tl, tHi + .3, .5, { lean: 0, head: 0 }); you.face(tl, tHi, 'wow');
@@ -248,7 +248,7 @@
     // “碎成一地”：人蜷下去（不让人消失），碎片撒了一地；光从底下来，把人和碎片一起托起来
     me.pose(tl, tFl, 'hugKnees', .6); me.face(tl, tFl + .2, 'sad'); tl.to(pc, { opacity: 0, duration: .3 }, tFl);
     shards.forEach((e, i) => tl.fromTo(e, { opacity: 1, x: 0, y: 0 }, { opacity: 1, x: e._tx - e._x, y: GY - 8 - e._y - (i % 3) * 4, rotation: (i % 2 ? 1 : -1) * (60 + i * 20), svgOrigin: `${e._x} ${e._y}`, duration: .7 + (i % 4) * .08, ease: 'bounce.out', immediateRender: false }, tFl + .05));
-    on(tl, lt, tHo, 1.2); tl.to(gr, { opacity: .1, duration: 1 }, tHo + .2); tl.to(pile, { y: -26, duration: 1.6, ease: 'sine.inOut' }, tHo + .5); me.to(tl, tHo + .5, 1.6, { y: GY - 26 }, 'sine.inOut'); me.face(tl, tHo + .8, 'content'); SHOW(tl, lH, tHo + .4);
+    on(tl, lt, tHo, 1.2); tl.to(gr, { opacity: .1, duration: 1 }, tHo + .2); tl.to(pile, { y: -26, duration: 1.6, ease: 'sine.inOut' }, tHo + .5); me.to(tl, tHo + .5, 1.6, { y: GY - 26 }, 'sine.inOut'); me.face(tl, tHo + .8, 'content'); SHOW(tl, lH, AT('绝不会松手') - .4);
     tl.fromTo(lt._disc, { scale: 1 }, { scale: 1.08, svgOrigin: `500 ${GY + 6}`, duration: 1.8, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, tHo + 1.4);
   };
 
@@ -381,11 +381,11 @@
     on(tl, inLt, tE - .3, .8); tl.to(hs, { opacity: 1, duration: .7 }, tE - .3); me.show(tl, tE - .2); me.breathe(tl, tE, tWh + 6); you.show(tl, tE - .1); you.breathe(tl, tE, tWh + 6);
     tl.to(inLt._rays, { rotation: 22, svgOrigin: `230 ${GY - 80}`, duration: 26, ease: 'none' }, tE);
     // 关门、上锁
-    me.pose(tl, tLo - .2, 'reach', .5); SHOW(tl, lL, tLo); tl.to(lk, { opacity: 1, duration: .4 }, tLo + .5); me.pose(tl, tLo + 1, 'stand', .5); me.face(tl, tLo + 1.1, 'smile');
+    me.pose(tl, tLo - .2, 'reach', .5); SHOW(tl, lL, AT('自己家里') - .4); tl.to(lk, { opacity: 1, duration: .4 }, tLo + .5); me.pose(tl, tLo + 1, 'stand', .5); me.face(tl, tLo + 1.1, 'smile');
     tl.to(inLt, { scale: 1.35, svgOrigin: `230 ${GY - 80}`, duration: 1.6, ease: 'sine.inOut' }, tLo + 1.4); me.face(tl, tLo + 2.2, 'wow');
     SHOW(tl, lP, tPr); popIn(tl, xP, tPr + .8);
     on(tl, sm, tDi, .5); SHOW(tl, lD, tDi); popIn(tl, xS, tDi + .9); SHOW(tl, lS, tSm);
-    fadeOut(tl, [sm, xS, lD, lS], tWh - .4, .4); on(tl, full, tWh, 1.4); tl.to(full._rays, { rotation: 20, svgOrigin: `720 ${GY - 120}`, duration: 12, ease: 'none' }, tWh); SHOW(tl, lW, tWh + .2);
+    fadeOut(tl, [sm, xS, lD, lS], tWh - .4, .4); on(tl, full, tWh, 1.4); tl.to(full._rays, { rotation: 20, svgOrigin: `720 ${GY - 120}`, duration: 12, ease: 'none' }, tWh); SHOW(tl, lW, AT(['完全的神', 1]) - .4);
     you.face(tl, tWh + .5, 'content'); you.to(tl, tWh + .5, .8, { head: -6 });
   };
 
