@@ -61,7 +61,7 @@
     const me = person(svg, { x: 500, y: GY, h: 210, op: 0 }); me.face(tl, 0, 'neutral', .01);
     const [cx, cy] = me.chestAt();
     const hb = at_(mk('path', { d: HEART(cx + 6, cy - 4, 9), fill: rgba(ROSE, .55), stroke: ROSE, 'stroke-width': 1.6, opacity: 0 }, svg), cx + 6, cy - 4);
-    const lA = L(svg, 500, 52, '这一秒，还活着', LIGHT, 26), lB = L(svg, 500, 372, '这一秒，祂还托着我', GOLD, 26);
+    const lA = L(svg, 225, 200, '这一秒，还活着', LIGHT, 26), lB = L(svg, 785, 200, '这一秒，祂还托着我', GOLD, 26);   // 两句分在左右，不压在光上
     me.show(tl, tE - .3); me.breathe(tl, tE, tHo + 6); on(tl, hb, tE, .4); beat(tl, hb, tE + .3, tHo + 5);
     SHOW(tl, lA, t0 + .2);
     on(tl, cush, tHo, 1.1); on(tl, top, tHo + .2, 1.2); tl.to(top._rays, { rotation: 16, svgOrigin: '500 40', duration: 12, ease: 'none' }, tHo);
@@ -119,7 +119,7 @@
     const t0 = AT(s.at), tOu = OPT(AT, s, 'out', t0 + 5), tIn = OPT(AT, s, 'in', tOu + 3.5);
     ground(svg, 60, 460, GY, { a: .32 }); ground(svg, 540, 940, GY, { a: .32 }); P(svg, 'M500,90 L500,370', { c: '#6f6658', w: 1.6, op: .6 });
     const cv = person(svg, { x: 170, y: GY, h: 190, op: 0 }); cv.face(tl, 0, 'neutral', .01);
-    const ham = held(mk('g', {}, svg)); P(ham, 'M0,0 L0,-34', { c: WOOD, w: 4 }); mk('rect', { x: -12, y: -46, width: 24, height: 14, rx: 2, fill: rgba(STONE, .4), stroke: STONE, 'stroke-width': 2 }, ham); cv.hold(ham, 1, 0, 0, 70);
+    const ham = held(mk('g', {}, cv.root)); P(ham, 'M0,0 L0,-34', { c: WOOD, w: 4 }); mk('rect', { x: -12, y: -46, width: 24, height: 14, rx: 2, fill: rgba(STONE, .4), stroke: STONE, 'stroke-width': 2 }, ham); cv.hold(ham, 1, 0, 0, 70);
     const block = mk('rect', { x: 268, y: GY - 120, width: 68, height: 120, rx: 4, fill: rgba(STONE, .25), stroke: STONE, 'stroke-width': 2.6, opacity: 0 }, svg);
     const st1 = statueG(svg, 302, GY, 1.05);
     const chips = [0, 1, 2, 3, 4].map(i => mk('path', { d: shardD(282, GY - 80, .8, i), fill: rgba(STONE, .5), stroke: STONE, 'stroke-width': 1, opacity: 0 }, svg));
@@ -168,8 +168,8 @@
     const jar = potG(svg, 230, GY, 0, 1.3);
     const cr = [[214, GY - 118, 1], [246, GY - 96, -1], [224, GY - 70, 1], [204, GY - 112, -1]].map(([x, y, k]) => DP(svg, crackD(x, y, k, 1.2), { c: '#3a2a22', w: 2.6 }));
     const me = person(svg, { x: 600, y: GY, h: 200, op: 0 }); me.face(tl, 0, 'neutral', .01);
-    const cane = staffG(svg, 150); gsap.set(cane, { opacity: 0 }); me.hold(cane, 1, 2, 4, 0);
-    const paper = held(mk('g', { opacity: 0 }, svg)); mk('rect', { x: -2, y: -30, width: 34, height: 40, rx: 2, fill: 'rgba(242,227,194,.2)', stroke: LIGHT, 'stroke-width': 2 }, paper); text(paper, 15, -2, '✗', { s: 26, c: BADL, font: 'Noto Serif SC', wt: 700 });
+    const cane = staffG(me.root, 150); gsap.set(cane, { opacity: 0 }); me.hold(cane, 1, 2, 4, 0);
+    const paper = held(mk('g', { opacity: 0 }, me.root)); mk('rect', { x: -2, y: -30, width: 34, height: 40, rx: 2, fill: 'rgba(242,227,194,.2)', stroke: LIGHT, 'stroke-width': 2 }, paper); text(paper, 15, -2, '✗', { s: 26, c: BADL, font: 'Noto Serif SC', wt: 700 });
     me.hold(paper, 2, 0, 0, 0);
     const labs = ['会生病', '会变老', '会失败', '彻底垮掉'].map((w, i) => L(svg, 600, 56, w, i === 3 ? BADL : SOFT, 28));
     on(tl, jar, tE - .3, .7); me.show(tl, tE - .2); me.breathe(tl, tE, tSi);
@@ -192,7 +192,7 @@
     const p1 = person(svg, { x: 170, y: GY, h: 180, op: 0 }); p1.face(tl, 0, 'neutral', .01);
     const c1 = [[150, GY - 150, 1], [184, GY - 120, -1], [166, GY - 70, 1]].map(([x, y, k]) => DP(svg, crackD(x, y, k, 1), { c: BADL, w: 2.4 }));
     const p2 = person(svg, { x: 440, y: GY, h: 180, op: 0 }); p2.face(tl, 0, 'content', .01); p2.pose(tl, 0, 'give', .01);
-    const pl = held(mk('g', { opacity: 0 }, svg));
+    const pl = held(mk('g', { opacity: 0 }, p2.root));
     const plan = [0, 1].map(k => { const g = mk('g', {}, pl); mk('path', { d: k ? 'M24,-44 L50,-44 L50,6 L24,6 L28,-18 Z' : 'M-2,-44 L24,-44 L28,-18 L24,6 L-2,6 Z', fill: 'rgba(242,227,194,.2)', stroke: LIGHT, 'stroke-width': 2 }, g);
       P(g, k ? 'M30,-32 L44,-32 M30,-20 L44,-20 M30,-8 L42,-8' : 'M6,-32 L20,-32 M6,-20 L20,-20 M6,-8 L18,-8', { c: 'rgba(242,227,194,.75)', w: 1.6 }); return g; });
     p2.hold(pl, 1, -4, 0, 0);
@@ -200,7 +200,7 @@
     const pa = person(svg, { x: 760, y: GY, h: 120, op: 0 }), pb = person(svg, { x: 822, y: GY, h: 112, op: 0, dress: true, f: -1 }); pa.face(tl, 0, 'content', .01); pb.face(tl, 0, 'content', .01);
     const c3 = DP(svg, `M792,${GY - 206} l-10,30 l14,26 l-12,30 l10,28 l-8,34 l6,40 l-4,18`, { c: BADL, w: 3 });
     const labs = [L(svg, 170, 132, '身体', SOFT, 24), L(svg, 450, 132, '计划', SOFT, 24), L(svg, 790, 132, '家', SOFT, 24)];
-    const lG = L(svg, 500, 168, '神没有跟着碎', GOLD, 26);
+    const lG = L(svg, 772, 76, '神没有跟着碎', GOLD, 26);   // 放在光的右边，不压在光上
     p1.show(tl, tE - .3); p2.show(tl, tE - .2); on(tl, pl, tE - .2, .5); tl.to(hs, { opacity: 1, duration: .7 }, tE - .1); pa.show(tl, tE); pb.show(tl, tE + .1);
     [p1, p2, pa, pb].forEach(p => p.breathe(tl, tE, tSp + 5));
     SHOW(tl, labs[0], t0 + .1); c1.forEach((c, i) => draw(tl, c, t0 + .4 + i * .3, .4)); p1.face(tl, t0 + .5, 'sad'); p1.to(tl, t0 + .6, .6, { head: 14, lean: 6 });
@@ -222,7 +222,7 @@
     const [cx, cy] = me.chestAt({ ...me.st, ...window.FIG.POSE.hugKnees(me) });
     const hb = mk('g', { opacity: 0 }, svg); mk('path', { d: HEART(cx + 16, cy - 10, 14), fill: rgba(ROSE, .45), stroke: ROSE, 'stroke-width': 1.8 }, hb); P(hb, `M${cx + 16},${cy - 16} l-4,8 l6,6 l-4,8`, { c: '#3a2024', w: 2 });
     const cr = [[cx - 34, cy - 60, 1], [cx + 22, cy - 30, -1], [cx - 10, cy + 20, 1], [cx + 40, cy + 30, -1]].map(([x, y, k]) => DP(svg, crackD(x, y, k, 1), { c: BADL, w: 2.2 }));
-    const lY = L(svg, 360, 52, '你可以碎', BADL, 28), lG = L(svg, 720, 52, '神不会碎', GOLD, 28), lH = L(svg, 420, 392, '也不会松手', GOLD, 24);
+    const lY = L(svg, 360, 52, '你可以碎', BADL, 28), lG = L(svg, 720, 52, '神不会碎', GOLD, 28), lH = L(svg, 655, 330, '也不会松手', GOLD, 24);   // 光挪到人底下以后，字放在右边，不压在光上
     me.show(tl, tE - .3); on(tl, hb, tE, .5); me.breathe(tl, tE, tHo + 8);
     SHOW(tl, lY, tYo); cr.forEach((c, i) => draw(tl, c, tYo + .1 + i * .25, .4)); me.shakeBody(tl, tYo + .2, .8, .6, 6);
     on(tl, lt, tGo, 1); tl.to(lt._rays, { rotation: 20, svgOrigin: '720 170', duration: 14, ease: 'none' }, tGo); SHOW(tl, lG, tGo + .1);
@@ -243,11 +243,12 @@
       const e = mk('path', { d: shardD(x, y, 1.3, i), fill: rgba(i % 3 ? LIGHT : CLAY, .45), stroke: LIGHT, 'stroke-width': 1.6, opacity: 0 }, svg); e._x = x; e._y = y; e._tx = 500 + k * 30; return e; });
     const pile = mk('g', {}, svg); shards.forEach(e => pile.appendChild(e));
     const lH = L(svg, 500, 52, '绝不会松手', GOLD, 28);
-    me.show(tl, tE - .3); me.breathe(tl, tE, tFl);
+    me.show(tl, tE - .3); me.breathe(tl, tE, tHo + 6);
     me.face(tl, tPc, 'worry'); tl.fromTo(pc, { opacity: 1, x: 0, y: 0 }, { opacity: 1, x: -16, y: GY - sy - 8, rotation: 140, svgOrigin: `${sx - 16} ${sy - 6}`, duration: 1, ease: 'power2.in', immediateRender: false }, tPc + .3);
-    me.fade(tl, tFl, 0, .35); tl.to(pc, { opacity: 0, duration: .3 }, tFl);
+    // “碎成一地”：人蜷下去（不让人消失），碎片撒了一地；光从底下来，把人和碎片一起托起来
+    me.pose(tl, tFl, 'hugKnees', .6); me.face(tl, tFl + .2, 'sad'); tl.to(pc, { opacity: 0, duration: .3 }, tFl);
     shards.forEach((e, i) => tl.fromTo(e, { opacity: 1, x: 0, y: 0 }, { opacity: 1, x: e._tx - e._x, y: GY - 8 - e._y - (i % 3) * 4, rotation: (i % 2 ? 1 : -1) * (60 + i * 20), svgOrigin: `${e._x} ${e._y}`, duration: .7 + (i % 4) * .08, ease: 'bounce.out', immediateRender: false }, tFl + .05));
-    on(tl, lt, tHo, 1.2); tl.to(gr, { opacity: .1, duration: 1 }, tHo + .2); tl.to(pile, { y: -26, duration: 1.6, ease: 'sine.inOut' }, tHo + .5); SHOW(tl, lH, tHo + .4);
+    on(tl, lt, tHo, 1.2); tl.to(gr, { opacity: .1, duration: 1 }, tHo + .2); tl.to(pile, { y: -26, duration: 1.6, ease: 'sine.inOut' }, tHo + .5); me.to(tl, tHo + .5, 1.6, { y: GY - 26 }, 'sine.inOut'); me.face(tl, tHo + .8, 'content'); SHOW(tl, lH, tHo + .4);
     tl.fromTo(lt._disc, { scale: 1 }, { scale: 1.08, svgOrigin: `500 ${GY + 6}`, duration: 1.8, yoyo: true, repeat: 1, ease: 'sine.inOut', immediateRender: false }, tHo + 1.4);
   };
 
@@ -308,12 +309,12 @@
     const bird = mk('g', { opacity: 0 }, svg); mk('path', { d: `M726,${GY - 30} Q740,${GY - 52} 764,${GY - 40} L782,${GY - 46} L770,${GY - 34} Q760,${GY - 18} 738,${GY - 20} Z`, fill: rgba(SAND, .35), stroke: SAND, 'stroke-width': 2.2 }, bird);
     P(bird, `M742,${GY - 20} L740,${GY} M752,${GY - 20} L754,${GY}`, { c: SAND, w: 2 });
     // 大教会、小团契
-    const big = churchG(svg, 250, GY, 300, 170); gsap.set(big, { opacity: 0 });
+    const big = churchG(svg, 250, GY, 300, 170).g; gsap.set(big, { opacity: 0 });   // churchG 返回 {g,…}，要拿 .g 这个元素来淡入淡出
     const crowd = [180, 220, 260, 300, 330].map((x, i) => { const p = person(svg, { x, y: GY, h: 70 + (i % 2) * 6, op: 0, f: 1 }); p.face(tl, 0, 'content', .01); return p; });
     const tbl = mk('g', { opacity: 0 }, svg); P(tbl, `M700,${GY - 40} L800,${GY - 40} M716,${GY - 40} L716,${GY} M784,${GY - 40} L784,${GY}`, { c: WOOD, w: 3 });
     const few = [680, 750, 820].map((x, i) => { const p = person(svg, { x, y: GY, h: 92, op: 0, f: i === 2 ? -1 : 1, dress: i === 1 }); p.pose(tl, 0, 'sit', .01); p.face(tl, 0, 'content', .01); return p; });
     // 大教堂、出租屋
-    const cath = churchG(svg, 250, GY, 260, 240); gsap.set(cath, { opacity: 0 });
+    const cath = churchG(svg, 250, GY, 260, 240).g; gsap.set(cath, { opacity: 0 });
     const room = roomG(svg, 750, GY, 110, 90);
     // 有名的牧师、最后一排
     const spot = mk('path', { d: `M255,-10 L170,${GY} L340,${GY} Z`, fill: 'rgba(255,240,200,.1)', opacity: 0 }, svg);
@@ -321,7 +322,7 @@
     const pul = mk('g', { opacity: 0 }, svg); mk('path', { d: `M205,${GY} L215,${GY - 96} L295,${GY - 96} L305,${GY}`, fill: 'rgba(40,32,26,.92)', stroke: WOOD, 'stroke-width': 2.6 }, pul);
     const rows = mk('g', { opacity: 0 }, svg); [640, 700, 760, 820].forEach(x => P(rows, `M${x - 18},${GY - 30} L${x + 18},${GY - 30} M${x - 16},${GY - 30} L${x - 16},${GY} M${x + 16},${GY - 30} L${x + 16},${GY} M${x + 16},${GY - 30} L${x + 18},${GY - 64}`, { c: WOOD, w: 2.2, op: .8 }));
     const last = person(svg, { x: 760, y: GY - 2, h: 96, op: 0, f: -1, dress: true }); last.pose(tl, 0, 'sit', .01); last.face(tl, 0, 'content', .01);
-    const pairs = [['大象', '麻雀'], ['大教会', '小团契'], ['大教堂', '出租屋'], ['有名的牧师', '最后一排']].map(([a, b]) => [L(svg, 250, 330 - 300, a, LIGHT, 24), L(svg, 750, 30, b, LIGHT, 24)]);
+    const pairs = [['大象', '麻雀'], ['大教会', '小团契'], ['大教堂', '出租屋'], ['有名的牧师', '最后一排']].map(([a, b]) => [L(svg, 430, 44, a, LIGHT, 24), L(svg, 750, 30, b, LIGHT, 24)]);
     const T = [t0, tCh, tCa, tPa];
     on(tl, [gL, gR], tE - .3, .8); view.show(tl, tE - .2); view.breathe(tl, tE, tPa + 8);
     // 第一对
