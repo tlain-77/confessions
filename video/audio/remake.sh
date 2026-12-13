@@ -11,6 +11,11 @@
 #      → 段落之间留 1.7 秒（secgap.py）→ build（SRC=_tightg）→ web/selfM_data.js、out/selfM_data.json
 #   4) 整段人声（voicetrack.py）→ 去口水音（mouth.py MODE=post：停顿里的咔哒、咂嘴换成底噪）→ 人声美化（beautify.py：去齿音、均衡、响度）
 #      → 向下扩展（expand.py）→ 配乐（music_mix.py + score2.py，段落起点取自页面数据）→ out/selfM_mix.wav
+# KEEPTIME=1：只是音频处理改了（比如去口水音改进了），时间轴不跟着变：不重新识别，沿用 out/rec_partN.json（对齐是按它算的，
+#   结果不变）；原来那一版 clean35m 改名成 rec/partN_clean35m_t.wav，收紧停顿时在它上面找停顿、定剪口（tighten.py 的 CUTSRC），
+#   新音频按一模一样的剪口剪。（对齐程序本身改了的话，字的时间照样按新程序重算。）
+#   用法：先删掉要重做的那几步的输出（例：rec/partN_mc.wav、_dh.wav、_df35.wav、_clean35.wav 和 out/dfchunksN_35/），
+#   再 KEEPTIME=1 bash audio/remake.sh N selfM。修口误要用到别的讲的 clean35 的，那一讲的第 1 步先重做。
 set -eo pipefail
 cd "$(dirname "$0")/.."
 N=$1; M=$2; T0=$(date +%s)
@@ -23,13 +28,19 @@ say() { echo "[$N $(( $(date +%s) - T0 ))s] $*"; }
 [ -f out/rec_part$N.json ] || python3 tts/transcribe.py rec/part${N}_clean35.wav out/rec_part$N.json | tail -1
 say "前处理好了"
 # 2)
+if [ "$KEEPTIME" = 1 ]; then
+  [ -f out/rec_part$N.json ] || { echo "KEEPTIME=1 要沿用原来的识别结果 out/rec_part$N.json"; exit 1; }
+  [ -f rec/part${N}_clean35m_t.wav ] || mv rec/part${N}_clean35m.wav rec/part${N}_clean35m_t.wav   # 原来那一版（只改一次名）
+  rm -f rec/part${N}_clean35m.wav                               # 修口误很快，每次都按新的 clean35 重做
+fi
 if [ ! -f rec/part${N}_clean35m.wav ]; then
   if [ -f audio/edit$N.py ]; then python3 audio/edit$N.py rec/part${N}_clean35.wav rec/part${N}_clean35m.wav | tail -3
   else cp rec/part${N}_clean35.wav rec/part${N}_clean35m.wav; cp out/rec_part$N.json out/rec_part${N}m.json; fi
 fi
 # 3)
-python3 tts/align.py out/rec_part${N}m.json rec/part${N}_fixed.txt out/aligned_part${N}_clean35m.json
-SRC=_clean35m python3 audio/tighten.py $N
+python3 tts/align.py out/rec_part${N}m.json rec/part${N}_fixed.txt out/aligned_part${N}_clean35m.json > out/align_part$N.txt; head -1 out/align_part$N.txt
+if [ "$KEEPTIME" = 1 ]; then SRC=_clean35m CUTSRC=_clean35m_t python3 audio/tighten.py $N
+else SRC=_clean35m python3 audio/tighten.py $N; fi
 SRC=_tight python3 build_$M.py
 python3 audio/secgap.py $N $M 1.7 | tail -1
 SRC=_tightg python3 build_$M.py

@@ -1,6 +1,11 @@
 """Put the corrected transcript on the recording's clock.
 The recognizer gives a time for every character it heard; the corrected lines are matched against that character
-stream, and characters the recognizer got wrong are placed between their matched neighbours.
+stream. Where the recognizer heard a different character in the same place (a homophone: 畔→判, 戒尺→届时, 留心→流星),
+the corrected character takes the time of the one heard there: one to one when both runs are equally long, spread
+proportionally when they differ by at most a third, and a single character heard as two or three starts with the first.
+Only characters with nothing heard in their place are placed between their matched neighbours. (Interpolating every
+misheard character between matched neighbours put a phrase's last word, or a line's first, into the pause between two
+sentences, often several tenths of a second off, so a subtitle line could appear up to a second before it was said.)
 usage: python3 tts/align.py out/rec_part1.json rec/part1.txt out/aligned_part1.json
 """
 import sys, json, re, difflib
@@ -21,6 +26,20 @@ tm = [None] * len(F); src = [None] * len(F)
 for a, b, n in sm.get_matching_blocks():
     for k in range(n): tm[b + k] = A[aw[a + k][0]][1]; src[b + k] = aw[a + k][0]
 matched = sum(t is not None for t in tm)
+heard = 0                                                   # misheard characters: take the time of what was heard in their place
+for op, i1, i2, j1, j2 in sm.get_opcodes():
+    if op != 'replace': continue
+    m, k = i2 - i1, j2 - j1
+    ts = [A[aw[i][0]][1] for i in range(i1, i2)]
+    if k == 1 and m <= 3:                                     # one character heard as two or three (苦 → 哭是): it starts with the first
+        tm[j1] = ts[0]; src[j1] = aw[i1][0]; heard += 1; continue
+    if not (0.75 <= k / m <= 4 / 3): continue                # too different (a dropped or invented phrase): interpolate below
+    for q in range(k):
+        if k == m: tm[j1 + q] = ts[q]; src[j1 + q] = aw[i1 + q][0]
+        else:
+            u = q * (m - 1) / (k - 1); lo = int(u)                # k >= 2 here (k == 1 was handled above or is too different)
+            tm[j1 + q] = ts[lo] + (ts[min(lo + 1, m - 1)] - ts[lo]) * (u - lo)
+        heard += 1
 # fill the gaps by interpolation between matched neighbours
 known = [i for i, t in enumerate(tm) if t is not None]
 for i in range(len(F)):
@@ -41,5 +60,5 @@ for li, l in enumerate(lines):
 for a, b in zip(out, out[1:]):                             # no overlaps
     if a['end'] > b['start']: a['end'] = b['start']
 json.dump(dict(duration=rec['duration'], lines=out), open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print(f'{sys.argv[2]}: {len(lines)} lines, {matched}/{len(F)} characters matched directly ({matched / len(F):.0%})')
+print(f'{sys.argv[2]}: {len(lines)} lines, {matched}/{len(F)} characters matched directly ({matched / len(F):.0%}), {heard} misheard (timed by what was heard there), {len(F) - matched - heard} interpolated')
 for o in out: print(f"  {o['start']:7.2f} → {o['end']:7.2f}  {o['text']}")
