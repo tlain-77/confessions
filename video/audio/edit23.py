@@ -88,7 +88,7 @@ def M(t):
 
 REC = json.load(open('out/rec_part23.json', encoding='utf-8')); SEG = REC['segments']
 def seg_at(t):                                                    # 含 t 的那一段（没有就取最近的）
-    return min(range(len(SEG)), key=lambda k: 0 if SEG[k]['start'] - .3 <= t <= SEG[k]['end'] + .3 else min(abs(SEG[k]['start'] - t), abs(SEG[k]['end'] - t)))
+    return min(range(len(SEG)), key=lambda k: max(0.0, SEG[k]['start'] - t, t - SEG[k]['end']))
 EDITED = []
 def edit_tokens(i, fn):
     """i 是当初那一版识别结果里的段号，只作说明；重新识别以后分段会变，所以按要改的时刻（fn.t）找段。
