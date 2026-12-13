@@ -1,7 +1,8 @@
 #!/bin/bash
 # 本人录制 · 第十八讲（卷一第十三章上）：整段做成一个视频，不分段。
-# 按 STEP 秒分块渲染（默认 45 秒一块：中间的帧一块不到 1 GB；3 个浏览器一起截，再多机器忙不过来、浏览器会崩）（30fps；分块只是中间文件，用 crf 16 + fast；已渲好的块跳过，可以断点续跑；每块核对帧数），
-# 接起来，配上人声 + 配乐（out/self20_mix.wav），两遍编码把整片压在 395 MB 左右（发送上限 400 MiB，画质优先）。
+# 按 STEP 秒分块渲染（默认 45 秒一块：3 个浏览器一起截，再多机器忙不过来、浏览器会崩；30fps；已渲好的块跳过，可以断点续跑；每块核对帧数）。
+# 分块是旧流程渲的（crf 16 + fast；像素是 BT.601、标签却是 bt709）：成片重压一遍，同时把颜色换成 BT.709，
+# 配上人声 + 配乐（out/self20_mix.wav）。不再限 400 MB，按画质压（CRF 15，slow；分块已经压过一次，比新流程的 16 低一档）。
 set -e
 export TMPDIR=/dev/shm   # 浏览器（headless Chromium）的共享内存临时文件和每块的帧都放内存盘：放在 /tmp、out/ 会临时占掉一两 GB 磁盘
 cd "$(dirname "$0")"
@@ -24,14 +25,13 @@ for s in $(python3 -c "import math; print(' '.join(str(i * $STEP) for i in range
 done
 rm -rf /dev/shm/frames_s20
 [ -n "$CHUNKS_ONLY" ] && { echo CHUNKSDONE; exit 0; }   # 只渲分块（后台任务有两小时的上限：分块和最后的编码分开跑）
-N=$(python3 -c "print(round($TOT * 30))")
-VB=$(python3 -c "print(int(395e6 * 8 / $TOT / 1000 - 134))"); echo "18: $TOT s, $N frames, video $VB kbps"
+N=$(python3 -c "print(round($TOT * 30))"); echo "18: $TOT s, $N frames, crf ${CRF_FINAL:-15}"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
-X="-c:v libx264 -preset slow -b:v ${VB}k -maxrate 7M -bufsize 14M -pix_fmt yuv420p -profile:v high -x264-params aq-mode=3"
-IN="-f concat -safe 0 -i $CK/list.txt"
-[ -n "$SKIP_PASS1" ] && [ -f $CK/p-0.log.mbtree ] || ffmpeg -nostdin -v error -y $IN -vf "fps=30,format=yuv420p" $X -pass 1 -passlogfile $CK/p -an -f null /dev/null
-ffmpeg -nostdin -v error -y $IN -i out/self20_mix.wav -map 0:v -map 1:a -vf "fps=30,format=yuv420p" -af "$AF" $X -pass 2 -passlogfile $CK/p \
-  -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 128k -ar 48000 -shortest -movflags +faststart "$OUT.tmp.mp4"
+VF="fps=30,scale=in_color_matrix=bt601:in_range=tv:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i $CK/list.txt -i out/self20_mix.wav -map 0:v -map 1:a -vf "$VF" -af "$AF" \
+  -c:v libx264 -preset slow -crf ${CRF_FINAL:-15} -pix_fmt yuv420p -profile:v high -x264-params aq-mode=3:aq-strength=1.1:deblock=-1,-1 \
+  -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT.tmp.mp4"
+n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT.tmp.mp4"); echo "frames $n (want $N)"; [ "$n" = "$N" ]
 mv "$OUT.tmp.mp4" "$OUT"
 ls -la "$OUT"; ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$OUT"
 echo ALLDONE
