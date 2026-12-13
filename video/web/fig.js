@@ -2029,12 +2029,13 @@
     man.face(tl, tAll + .4, 'worry'); SHOW(tl, lName, tName);
   };
 
-  // 法庭：被告站在栏杆里，证据一件件摆上法官的台子；他还想狡辩，话里全是窟窿，证据越摆越多 → 不辩了，跪下：“我认了，求你开恩。”
+  // 法庭：被告站在栏杆里（法官席上只有一团光，不画人），证据一件件摆上法官的台子；他还想狡辩，话里全是窟窿，证据越摆越多 → 不辩了，跪下：“我认了，求你开恩。”
   A.trial = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 480), GY = 420;
     const t0 = AT(s.at), tStand = OPT(AT, s, 'stand', t0 + 1.5), tEvid = OPT(AT, s, 'evid', tStand + 1.7), tArgue = OPT(AT, s, 'argue', tEvid + 2.1), tHoles = OPT(AT, s, 'holes', tArgue + 1.4), tBest = OPT(AT, s, 'best', tHoles + 2.2), tStop = OPT(AT, s, 'stop', tBest + 1.8), tMercy = OPT(AT, s, 'mercy', tStop + 1.6);
     ground(svg, 40, 960, GY, { a: .38 });
-    const judge = person(svg, { x: 210, y: 362, h: 236, c: '#cdbfa3', op: 0 }); judge.pose(tl, 0, 'stand', .01, { a1: 40, e1: 70 }); judge.face(tl, 0, 'neutral', .01);
+    // 比喻里的法官指的是神（诗篇130：“你若究察罪孽”）：法官席上不画人，只有一团光
+    const judge = glow(svg, 215, 176, 104, { rays: 12, a: .9 });
     const bench = mk('g', { opacity: 0 }, svg); mk('path', { d: `M100,250 L330,250 L330,${GY} L100,${GY} Z`, fill: '#0b0b0f', stroke: '#bfb3a0', 'stroke-width': 3.2 }, bench); mk('path', { d: `M86,250 L344,250`, stroke: '#bfb3a0', 'stroke-width': 2.4 }, bench);
     const dock = stroke(svg, `M560,${GY} L560,${GY - 110} L760,${GY - 110} L760,${GY} M560,${GY - 60} L760,${GY - 60} M610,${GY - 110} L610,${GY} M660,${GY - 110} L660,${GY} M710,${GY - 110} L710,${GY}`, { c: '#9f9585', w: 2.6 }); gsap.set(dock, { opacity: 0 });
     const def = person(svg, { x: 660, y: GY, h: 214, f: -1, op: 0 }); def.face(tl, 0, 'worry', .01);
@@ -2044,7 +2045,7 @@
     const q = label(svg, 660, 150, '……', { s: 36, c: '#cdbfa3' });
     const ok = bubble(svg, 780, 150, 260, 70, 700, 250, { t: '我认了，求你开恩。', s: 28, c: WARM });
     gsap.set(q, { opacity: 0 });
-    tl.to(bench, { opacity: 1, duration: .7 }, t0); judge.show(tl, t0 + .2, .8); judge.breathe(tl, t0, tMercy + 4);
+    tl.to(bench, { opacity: 1, duration: .7 }, t0); tl.to(judge, { opacity: .8, duration: 1 }, t0 + .2); tl.to(judge._rays, { rotation: 18, svgOrigin: '215 176', duration: 16, ease: 'none' }, t0);
     tl.to(dock, { opacity: 1, duration: .6 }, tStand - .3); def.show(tl, tStand, .7); def.sweat(tl, tEvid + .5, tStop - tEvid);
     evid.slice(0, 4).forEach((g, i) => tl.fromTo(g, { opacity: 0, x: 215, y: 200 }, { opacity: 1, x: 140 + i * 50, y: 236 - (i % 2) * 6, duration: .5, ease: 'power2.out', immediateRender: false }, tEvid + i * .35));
     POP(tl, arg, tArgue); def.talk(tl, tArgue, tBest - tArgue - .3, 'talk', 'worry'); def.gesture(tl, tArgue, tBest - tArgue - .3, 1.1, 2.2);
@@ -2052,7 +2053,7 @@
     evid.slice(4).forEach((g, i) => tl.fromTo(g, { opacity: 0, x: 215, y: 190 }, { opacity: 1, x: 160 + i * 70, y: 214, duration: .5, ease: 'power2.out', immediateRender: false }, tHoles + .6 + i * .35));
     UNPOP(tl, arg, tBest); tl.to(holes, { opacity: 0, duration: .3 }, tBest); SHOW(tl, q, tBest + .1); def.face(tl, tBest, 'sad');
     tl.to(q, { opacity: 0, duration: .3 }, tStop - .2); def.pose(tl, tStop, 'kneel', .6, { a1: 40, e1: 96, a2: 44, e2: 90, lean: 10, head: 18 }); def.face(tl, tStop + .2, 'sleep');
-    POP(tl, ok, tMercy - .1); judge.face(tl, tMercy + .6, 'smile');
+    POP(tl, ok, tMercy - .1); tl.to(judge, { opacity: 1, duration: .8 }, tMercy + .4); tl.fromTo(judge._disc, { scale: 1 }, { scale: 1.16, svgOrigin: '215 176', duration: 1.4, ease: 'sine.inOut', immediateRender: false }, tMercy + .4);
   };
 
   // 通读时的比方：这一段越往后，越像一个人在法庭上（法官席上不画人，只有一团光）→ 先是抬头想看法官的脸 →

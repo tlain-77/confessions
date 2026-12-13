@@ -27,7 +27,7 @@ rm -rf /dev/shm/frames_s22
 [ -n "$CHUNKS_ONLY" ] && { echo CHUNKSDONE; exit 0; }   # 只渲分块（后台任务有两小时的上限：分块和最后的编码分开跑）
 N=$(python3 -c "print(round($TOT * 30))"); echo "20: $TOT s, $N frames, video copied from chunks"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i $CK/list.txt -i out/self22_mix.wav -map 0:v -map 1:a -c:v copy -af "$AF" \
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i $CK/list.txt -i out/self22_mix.wav -map 0:v -map 1:a -c:v copy -af "$AF,apad" \
   -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT.tmp.mp4"
 n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT.tmp.mp4"); echo "frames $n (want $N)"; [ "$n" = "$N" ]
 mv "$OUT.tmp.mp4" "$OUT"

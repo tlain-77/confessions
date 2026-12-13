@@ -28,7 +28,7 @@ rm -rf /dev/shm/frames_s19
 N=$(python3 -c "print(round($TOT * 30))"); echo "17: $TOT s, $N frames, crf ${CRF_FINAL:-15}"
 AF="afade=t=in:d=0.15,afade=t=out:st=$(python3 -c "print(round($TOT - 1.2, 2))"):d=1.2"
 VF="fps=30,scale=in_color_matrix=bt601:in_range=tv:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
-ffmpeg -nostdin -v error -y -f concat -safe 0 -i $CK/list.txt -i out/self19_mix.wav -map 0:v -map 1:a -vf "$VF" -af "$AF" \
+ffmpeg -nostdin -v error -y -f concat -safe 0 -i $CK/list.txt -i out/self19_mix.wav -map 0:v -map 1:a -vf "$VF" -af "$AF,apad" \
   -c:v libx264 -preset slow -crf ${CRF_FINAL:-15} -pix_fmt yuv420p -profile:v high -x264-params aq-mode=3:aq-strength=1.1:deblock=-1,-1 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart "$OUT.tmp.mp4"
 n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT.tmp.mp4"); echo "frames $n (want $N)"; [ "$n" = "$N" ]
