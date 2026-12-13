@@ -466,7 +466,7 @@
     tl.to(bread, { opacity: 1, duration: .3 }, tStone + 1.2); dad.face(tl, tStone + 1.2, 'smile'); tl.to(bread, { x: 420, y: GY - 120, duration: .6 }, tStone + 1.4); UNPOP(tl, ask1, tStone + 1.2);
     son.face(tl, tStone + 1.9, 'laugh'); son.pose(tl, tStone + 1.9, 'carry', .4);
     // 求鱼 → 蛇？✗ → 鱼
-    POP(tl, ask2, tFish); son.pose(tl, tFish + .1, 'reach', .3, { a1: 80 }); tl.to(bread, { x: 380, y: GY - 60, scale: .8, duration: .4 }, tFish);
+    POP(tl, ask2, tFish); son.pose(tl, tFish + .1, 'reach', .3, { a1: 80 }); tl.to(bread, { x: 380, y: GY - 60, scale: .8, duration: .4 }, Math.max(tFish, tStone + 2));
     tl.to(snake, { opacity: 1, duration: .3 }, tSnake); POPT(tl, x2, tSnake + .4); tl.to(snake, { x: 532, duration: .2, yoyo: true, repeat: 3 }, tSnake + .2); tl.to([snake, x2], { opacity: 0, duration: .3 }, tSnake + 1);
     tl.to(fish, { opacity: 1, duration: .3 }, tSnake + 1.1); tl.to(fish, { x: 430, y: GY - 112, duration: .6 }, tSnake + 1.3); UNPOP(tl, ask2, tSnake + 1.1);
     son.face(tl, tSnake + 1.8, 'laugh'); son.pose(tl, tSnake + 1.8, 'carry', .4);

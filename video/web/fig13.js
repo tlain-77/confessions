@@ -17,6 +17,7 @@
   const hide = (...els) => gsap.set(els, { opacity: 0 });
   const fadeIn = (tl, e, t, d = .7, o = 1) => tl.to(e, { opacity: o, duration: d }, t);
   const fadeOut = (tl, e, t, d = .6) => tl.to(e, { opacity: 0, duration: d }, t);
+  const SHOWB = (tl, e, at, end) => { gsap.set(e, { opacity: 0 }); tl.fromTo(e, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: Math.max(.25, Math.min(.9, end - at)), ease: 'power2.out', immediateRender: false }, at); };   // 淡入在 end 之前做完（下一个标签紧跟着来的时候）
   const lab = (par, x, y, t, o = {}) => { const e = label(par, x, y, t, { s: o.s || 24, c: o.c || '#b5aa96' }); gsap.set(e, { opacity: 0 }); return e; };
   const X = (par, x, y, s = 40) => { const e = label(par, x, y, '✗', { s, c: '#e0a08c', font: 'Noto Serif SC', wt: 700 }); gsap.set(e, { opacity: 0 }); return e; };
   const OK = (par, x, y, s = 40) => { const e = label(par, x, y, '✓', { s, c: '#9fd39a', font: 'Noto Serif SC', wt: 700 }); gsap.set(e, { opacity: 0 }); return e; };
@@ -95,7 +96,7 @@
     dad.show(tl, t0 - .2, .8); dad.breathe(tl, t0, tSin + 6);
     tl.to(dad.st, { rot: 3, duration: 1.1, yoyo: true, repeat: Math.max(1, 2 * Math.round((tSin + 5 - t0) / 2.2) - 1), ease: 'sine.inOut', onUpdate: dad.draw }, t0 + .2);
     hearts(tl, svg, 330, 200, t0 + .6, 3, { s: 11 });
-    SHOW(tl, lSmall, tSmall); b.face(tl, tSmall + .3, 'content');
+    SHOWB(tl, lSmall, tSmall, tSoft - .2); b.face(tl, tSmall + .3, 'content');
     fadeOut(tl, lSmall, tSoft - .2, .3); SHOW(tl, lSoft, tSoft); b.to(tl, tSoft + .2, .5, { a1: -90 }); hearts(tl, svg, 350, 210, tSoft + .4, 2, { s: 10, c: '#f3c9b8' });
     tl.to(sin, { opacity: 1, duration: 1 }, tSin); tl.to(gap, { opacity: 1, duration: .6 }, tSin + .5);
     POPT(tl, brk, tSin + 1.1); fadeOut(tl, lSoft, tSin + .9, .3); SHOW(tl, lNo, tSin + 1.1);
@@ -610,7 +611,7 @@
     // 发脾气
     kid.face(tl, tTan, 'shout'); kid.pose(tl, tTan, { ...POSE.stand(kid), a1: 140, e1: 30, a2: 130, e2: 40 }, .3); kid.hop(tl, tTan + .1, 8, 2, .14); POP(tl, T1, tTan); SHOW(tl, lTan, tTan);
     // 抢东西
-    UNPOP(tl, T1, tGrab - .1); fadeOut(tl, lTan, tGrab - .1, .2); tl.to(toy, { opacity: 1, duration: .3 }, tGrab - .3); kid.pose(tl, tGrab, 'reach', .3, { a1: 70 }); tl.to(toy, { x: -60, y: -40, duration: .4 }, tGrab + .2); SHOW(tl, lGrab, tGrab);
+    UNPOP(tl, T1, tGrab - .1); fadeOut(tl, lTan, tGrab - .1, .2); tl.to(toy, { opacity: 1, duration: .3 }, tGrab - .3); kid.pose(tl, tGrab, 'reach', .3, { a1: 70 }); tl.to(toy, { x: -60, y: -40, duration: .4 }, tGrab + .2); SHOWB(tl, lGrab, tGrab, tLie - .2);
     // 说谎：饼干藏在身后
     fadeOut(tl, [lGrab, toy], tLie - .2, .3); tl.to(ck, { opacity: 1, duration: .3 }, tLie - .2); kid.pose(tl, tLie - .1, { ...POSE.stand(kid), a2: -60, e2: 40, a1: 8, e1: 14 }, .3); kid.face(tl, tLie, 'smile'); POP(tl, T3, tLie + .1); SHOW(tl, lLie, tLie);
     // 吓一跳

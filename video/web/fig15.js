@@ -6,6 +6,7 @@
   const { mk, text, DRAW, SHOW, GOLD } = window.AH;
   const { person, baby, pen, ground, glow, bubble, POP, UNPOP, hearts, sparkle, label, rgba, WARM, base, OPT, haha, DROP, BOTTLE, desk } = window.FIG;
   const { stroke, hide, fadeOut, lab, X, OK, QM, table, tipD, mover } = window.FIG13H;
+  const SHOWB = (tl, e, at, end) => { gsap.set(e, { opacity: 0 }); tl.fromTo(e, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: Math.max(.25, Math.min(.9, end - at)), ease: 'power2.out', immediateRender: false }, at); };   // 淡入在 end 之前做完（下一个标签紧跟着来的时候）
   const A = window.ANIMS;
   const COOL = '#c9d6ea', BADL = '#f0b4a0', LIGHT = '#f2e3c2', SOFT = '#b5aa96', GREEN = '#9fd39a', RED = '#e0705c';
   const drawOn = (tl, e, t, d = .6) => { tl.set(e, { opacity: 1 }, t); DRAW(tl, e, t, d); };
@@ -324,8 +325,8 @@
     on(tl, light, tE - .4, 1); ppl.forEach((p, i) => { p.show(tl, tE - .3 + i * .1, .6); p.breathe(tl, t0, tPo + 6); });
     SHOW(tl, lAll, tAll); motes.forEach((m, i) => { tl.fromTo(m, { opacity: 0, attr: { cx: 500, cy: 80 } }, { opacity: 1, attr: { cx: X4[i], cy: GY - 200 }, duration: 1, ease: 'power1.in', immediateRender: false }, tAll + .2 + i * .15); tl.to(m, { opacity: 0, duration: .4 }, tAll + 1.3 + i * .15); });
     fadeOut(tl, lAll, tSp - .4, .3);
-    [tSp, tLe, tCr, tPo].forEach((t, i) => { if (i === 0) POP(tl, props[0], t); else on(tl, props[i], t, .4); SHOW(tl, tags[i], t); ppl[i].face(tl, t, 'smile'); });
-    ppl[0].talk(tl, tSp, 1.2, 'talkh'); ppl[2].gesture(tl, tCr, 1.2, 1);
+    [tSp, tLe, tCr, tPo].forEach((t, i) => { if (i === 0) POP(tl, props[0], t); else on(tl, props[i], t, .4); SHOW(tl, tags[i], t); if (i) ppl[i].face(tl, t, 'smile'); });
+    ppl[0].talk(tl, tSp, 1.2, 'talkh', 'smile'); ppl[2].gesture(tl, tCr, 1.2, 1);
   };
 
   // ── 窗外的小鸟：孩子指着窗外“啊！啊！”；妈妈拿水（不是）、拿玩具（不是）、拿饼干（还不是）；孩子急得大哭；妈妈往窗外一看，窗台上落着一只小鸟
@@ -616,7 +617,7 @@
     const th = bubble(svg, 640, 200, 300, 60, 740, 250, { t: '不要成就我的意思……', s: 22, c: GOLD, tc: GOLD });
     const lW = lab(svg, 200, GY + 34, '用得最多的：“我要”', { s: 22, c: BADL }), lPa = lab(svg, 500, 70, '这一段路，比学说话要长得多', { s: 26, c: WARM });
     kid.show(tl, tE - .4, .6); kid.breathe(tl, t0, tPa + 6);
-    ws.forEach((b, i) => { POP(tl, b, tW + i * .5); }); kid.talk(tl, tW, 1.6, 'talkf'); kid.hop(tl, tW + .4, 8, 2); SHOW(tl, lW, tW + .2);
+    ws.forEach((b, i) => { POP(tl, b, tW + i * .5); }); kid.talk(tl, tW, 1.6, 'talkf'); kid.hop(tl, tW + .4, 8, 2); SHOWB(tl, lW, tW + .2, tD - .3);
     ws.forEach(b => UNPOP(tl, b, tD - .4)); fadeOut(tl, lW, tD - .3, .3);
     drawOn(tl, road, tD, 1.4); on(tl, light, tD + .6, 1); ad.show(tl, tD + 1, .7); POP(tl, th, OPT(AT, s, 'notmine', tD + 1.6)); ad.breathe(tl, tD, tPa + 6);
     SHOW(tl, lPa, tPa);
@@ -658,7 +659,7 @@
     const tags = names.map(n => lab(svg, 500, GY + 34, n, { s: 26, c: GOLD }));
     a.show(tl, tE - .4, .6); b.show(tl, tE - .3, .6); [a, b].forEach(p => p.breathe(tl, t0, T[4] + 6));
     T.forEach((t, i) => {
-      SHOW(tl, tags[i], t); POP(tl, say[i], t + .1); if (i < 4) fadeOut(tl, tags[i], (T[i + 1] || t + 2) - .3, .3); if (i < 4) UNPOP(tl, say[i], (T[i + 1] || t + 2) - .4);
+      if (i < 4) SHOWB(tl, tags[i], t, (T[i + 1] || t + 2) - .3); else SHOW(tl, tags[i], t); POP(tl, say[i], t + .1); if (i < 4) fadeOut(tl, tags[i], (T[i + 1] || t + 2) - .3, .3); if (i < 4) UNPOP(tl, say[i], (T[i + 1] || t + 2) - .4);
     });
     a.gesture(tl, T[0], 1.2); b.face(tl, T[1], 'angry'); a.face(tl, T[1], 'angry'); b.gesture(tl, T[1], 1.2, 1.4); a.face(tl, T[2], 'worry'); a.face(tl, T[3], 'grin'); a.pose(tl, T[3], 'bow', .4); b.face(tl, T[3], 'smile');
     c.show(tl, T[4] - .3, .5); b.turn(tl, T[4], 1); b.pose(tl, T[4], 'face', .4); a.pose(tl, T[4], 'stand', .4); a.face(tl, T[4], 'neutral'); b.face(tl, T[4], 'talk');

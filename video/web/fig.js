@@ -1968,7 +1968,7 @@
     shards.forEach(sh => tl.to(sh, { opacity: 1, duration: .1 }, t0 + 2.05)); tl.fromTo(crash, { opacity: 0, scale: .6, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(3)', immediateRender: false }, t0 + 2.05); tl.to(crash, { opacity: 0, duration: .4 }, t0 + 3);
     kid.face(tl, t0 + 2.1, 'wow'); kid.hop(tl, t0 + 2.1, 10, 1, .16);
     // 跑去告诉妈妈
-    kid.walk(tl, tTell - .9, 620, .9, { stride: 46 }); kid.face(tl, tTell, 'sad'); POP(tl, say, tTell); kid.talk(tl, tTell, 1.4, 'talk', 'sad');
+    kid.walk(tl, tTell - .9, 620, .9, { stride: 46 }); POP(tl, say, tTell); kid.talk(tl, tTell, 1.4, 'talk', 'sad');
     // 妈妈抱住他
     UNPOP(tl, say, tTrust); mom.pose(tl, tTrust, 'squat', .6, { a1: 60, e1: 80, a2: 50, e2: 86, lean: 20, head: 10 }); mom.face(tl, tTrust, 'smile');
     kid.to(tl, tTrust + .1, .6, { x: 690 }); kid.pose(tl, tTrust + .2, 'hug', .5);
@@ -2000,8 +2000,8 @@
     tl.to(bs[2], { opacity: .5, duration: .5 }, tLong); POP(tl, mis, tMis); li.face(tl, tMis, 'angry');
     // 在神面前
     tl.to([...bs, mis], { opacity: 0, duration: .6 }, tGod - .2); tl.to([sp.outer, li.outer], { opacity: .3, duration: .6 }, tGod);
-    tl.to(lit, { opacity: 1, duration: 1.2 }, tGod); tl.to(lit._rays, { rotation: 18, svgOrigin: '780 200', duration: 10, ease: 'none' }, tGod); me.show(tl, tGod + .2, .8); SHOW(tl, lNo, tGod + .4);
-    tl.to(lNo, { opacity: 0, duration: .4 }, tKnow - .2); SHOW(tl, lKnow, tKnow); me.face(tl, tKnow, 'content'); sparkle(tl, svg, 780, 280, tKnow + .4, { r: 34 });
+    tl.to(lit, { opacity: 1, duration: 1.2 }, tGod); tl.to(lit._rays, { rotation: 18, svgOrigin: '780 200', duration: 10, ease: 'none' }, tGod); me.show(tl, tGod + .2, .8);
+    if (tKnow - tGod >= 1.5) { SHOW(tl, lNo, tGod + .4); tl.to(lNo, { opacity: 0, duration: .4 }, tKnow - .2); } else gsap.set(lNo, { opacity: 0 }); SHOW(tl, lKnow, tKnow); me.face(tl, tKnow, 'content'); sparkle(tl, svg, 780, 280, tKnow + .4, { r: 34 });
   };
 
   // 给自己的罪起好听的名字：三个写着“罪”的罐子，一句一句往上贴好看的标签（原生家庭、压力大、状态不好）→ 放在一起看：标签一角翘起来，底下还是“罪”
