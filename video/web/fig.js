@@ -1231,7 +1231,9 @@
     const q = label(svg, 760, 210, '？', { s: 64, c: '#9fb0c8', font: 'Noto Serif SC', wt: 700 });
     const hands = [160, 260, 360, 460, 560].map((x, i) => { const g = mk('g', { opacity: 0 }, svg), y = GY - 10;
       mk('circle', { cx: x, cy: y - 16, r: 28, fill: 'rgba(255,226,160,.16)' }, g);
-      mk('path', { d: `M${x - 12},${y} C${x - 16},${y - 16} ${x - 14},${y - 26} ${x - 10},${y - 32} M${x - 5},${y - 2} L${x - 4},${y - 38} M${x + 2},${y - 2} L${x + 4},${y - 36} M${x + 9},${y} L${x + 11},${y - 28} M${x - 12},${y} C${x - 7},${y + 9} ${x + 9},${y + 9} ${x + 12},${y}`, fill: 'none', stroke: GOLD, 'stroke-width': 2.6, 'stroke-linecap': 'round' }, g); return g; });
+      // 按改革宗教义神不画成手：每一步底下是一小团光
+      mk('circle', { cx: x, cy: y - 16, r: 10, fill: 'rgba(255,238,196,.85)' }, g);
+      mk('path', { d: [0, 60, 120, 180, 240, 300].map(a => { const r = a * Math.PI / 180; return `M${x + 15 * Math.cos(r)},${y - 16 + 15 * Math.sin(r)} L${x + 24 * Math.cos(r)},${y - 16 + 24 * Math.sin(r)}`; }).join(' '), fill: 'none', stroke: GOLD, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g); return g; });
     const lit = pen(svg, `M60,${GY} C200,${GY - 8} 300,${GY + 4} 420,${GY - 2} S560,${GY + 2} 640,${GY + 1}`, { c: GOLD, w: 3, go: .5 });
     const l1 = label(svg, 760, 300, '当下看不懂', { s: 30, c: '#b9c6da' }), l2 = label(svg, 360, 462, '每一步，都有神的手', { s: 32, c: GOLD });
     gsap.set([q, l1, l2], { opacity: 0 }); gsap.set(lit._p, { strokeDashoffset: 1.01 });
