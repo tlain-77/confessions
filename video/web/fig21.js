@@ -767,13 +767,13 @@
   //    “这是罪”：心上一道裂纹；“并没有说读故事书就是罪”：故事那卷旁边一个 ✓；“过于”：粗的那根闪一闪；爱的次序乱了
   A.order19a = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), tE = tEnter(AT, s);
-    const t0 = AT(s.at), tMo = OPT(AT, s, 'more', t0 + 2.6), tSi = OPT(AT, s, 'sin', tMo + 1.6), tNt = OPT(AT, s, 'not', tSi + 1.2), tOv = OPT(AT, s, 'over', tNt + 3), tOr = OPT(AT, s, 'order', tOv + 1.6);
+    const t0 = AT(s.at), tSt = OPT(AT, s, 'story', t0 + 2.4), tMo = OPT(AT, s, 'more', t0 + 2.6), tSi = OPT(AT, s, 'sin', tMo + 1.6), tNt = OPT(AT, s, 'not', tSi + 1.2), tOv = OPT(AT, s, 'over', tNt + 3), tOr = OPT(AT, s, 'order', tOv + 1.6);
     const ht = heartG(svg, 250, 220, 70), ck = P(svg, 'M240,190 l12,18 l-10,16 l12,20', { c: BADL, w: 2.6, op: 0 });
     const sc = scrollG(svg, 740, 130, 120, 76), sl = chalkG(svg, 740, 320, ['A B C'], { w: 130, h: 64, s: 24 });
     const thick = P(svg, 'M320,200 Q520,130 670,130', { c: rgba(GOLD, .85), w: 3, op: 0 }), thin = P(svg, 'M320,240 Q520,320 668,320', { c: 'rgba(181,170,150,.8)', w: 3, op: 0 });
     const lS = L(svg, 740, 66, '编出来的故事', SOFT, 22), lU = L(svg, 740, 390, '有用的知识', SOFT, 22), lSin = L(svg, 250, 336, '这是罪', BADL, 26);
     const ok = at_(OK(svg, 830, 120, 44), 830, 104), lO = L(svg, 500, 120, '过于', GOLD, 28), lR = L(svg, 470, 400, '爱的次序乱了', BADL, 26);
-    on(tl, ht, tE - .4, .6); on(tl, [sc, sl], tE - .3, .6); SHOW(tl, lS, t0 + 1.4);
+    on(tl, ht, tE - .4, .6); on(tl, [sc, sl], tE - .3, .6); SHOW(tl, lS, tSt + .1);   // 说到“编出来的故事”才出字（原来按句首推 1.4 秒，早了将近一秒）
     drawOn(tl, thick, t0 + 1, .8); drawOn(tl, thin, tMo, .8); SHOW(tl, lU, tMo + .6);
     tl.to(thick, { attr: { 'stroke-width': 10 }, duration: .8 }, tMo + .4); tl.to(ht, { scale: 1.06, svgOrigin: '250 220', duration: .4, yoyo: true, repeat: 3 }, tMo + .4);
     drawOn(tl, ck, tSi + .1, .5); SHOW(tl, lSin, tSi + .2);
