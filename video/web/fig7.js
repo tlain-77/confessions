@@ -214,7 +214,7 @@
     on(tl, hs.g, tE - .3, .6); on(tl, lt, tE - .3, .9); wf.show(tl, tE - .2); cm.show(tl, tE - .1); on(tl, bag, tE, .5); wf.breathe(tl, tE, END); cm.breathe(tl, tE, END);
     cm.pose(tl, t0 + .3, 'wave', .5); cm.waveHand(tl, t0 + .6, 3.4); wf.face(tl, tLu, 'look'); wf.walk(tl, tLu + .1, 520, 2.6, { stride: .5 });
     pulse(tl, lt, tNc + .2, 1.06, 2, .7);
-    on(tl, pit, tRu, .8); SHOW(tl, lR, tRu + .4); cm.face(tl, tRu + .3, 'grin');
+    on(tl, pit, tRu, .8); SHOW(tl, lR, tRu + 1.3); cm.face(tl, tRu + .3, 'grin');
     tl.to(lt.W, { x: 400, y: -10, duration: 1, ease: 'power2.inOut' }, tRu + 1.2); tl.to(lt, { scale: 1.5, svgOrigin: lt._o, duration: .8 }, tRu + 1.6);
     cm.face(tl, tRu + 1.8, 'O'); cm.pose(tl, tRu + 1.8, 'tense', .4); cm.walk(tl, tRu + 2, 780, .8); wf.face(tl, tRu + 1.8, 'wow'); wf.turn(tl, tRu + 2.2, -1);
     fadeOut(tl, [lR], tHe - .2, .5); on(tl, hg, tHe + .2, .5); tl.to(hg, { x: 170, y: 40, scale: .8, svgOrigin: hg._o, duration: 1.4, ease: 'power2.inOut' }, tHe + 1);
@@ -402,7 +402,7 @@
     on(tl, [st, moon, sea.g, ch.g], tE - .3, .8); twinkle(tl, st, tE + .5, END); bob(tl, sea.ws, tE, END); on(tl, sh, tE - .2, .6);
     mo.show(tl, tE - .2); mo.breathe(tl, tE, END); au.show(tl, tE - .1); au.breathe(tl, tE, tLe);
     au.walk(tl, t0 + 1, 540, 2, { stride: .45 }); au.fade(tl, t0 + 3, 0, .5); mo.pose(tl, t0 + 1.2, 'kneelPray', .7);
-    on(tl, lt, tPr - .2, .7); POP(tl, pb, tPr + .1); drawOn(tl, pr, tPr + .3, 1); mo.face(tl, tPr + .2, 'cry');
+    on(tl, lt, tPr - .2, .7); POP(tl, pb, tPr + 1.4); drawOn(tl, pr, tPr + .3, 1); mo.face(tl, tPr + .2, 'cry');
     tl.to(sh, { x: 460, duration: 3.2, ease: 'power1.in' }, tLe); tl.to(sh, { opacity: 0, duration: .8 }, tLe + 2.6); mo.tears(tl, tLe + .3, 2.4);
     tl.to(moon, { x: 640, y: 10, duration: 3, ease: 'sine.inOut' }, tYe); tl.to(st, { rotation: 14, svgOrigin: '500 330', duration: 3, ease: 'sine.inOut' }, tYe);
     UNPOP(tl, pb, tNo + .2); tl.to(pr, { opacity: .2, duration: .8 }, tNo + .3);
@@ -507,13 +507,13 @@
     const lI = L(svg, 900, GY - 150, '连本带利', GOLD, 24);
     on(tl, lt, tE - .3, .8); sv.forEach((q, i) => { q.show(tl, tE - .2 + i * .1); q.breathe(tl, tE, END); });
     [c1, c2, c3].forEach((cs, j) => cs.forEach((c, i) => { on(tl, c, tGi + j * .5 + i * .08, .2); tl.fromTo(c, { x: 130 - [390, 560, 612][j], y: -200 }, { x: 0, y: 0, duration: .7, ease: 'power2.in', immediateRender: false }, tGi + j * .5 + i * .08); }));
-    tl.to(lt, { opacity: .15, duration: .8 }, tGi + 2); tl.to(lt, { opacity: 1, duration: .6 }, tBa - .2);
+    tl.to(lt, { opacity: .15, duration: .5 }, Math.min(tGi + 2, tBa - .9)); tl.to(lt, { opacity: 1, duration: .6 }, tBa + .2);
     sv.forEach((q, i) => q.turn(tl, tBa, -1)); [d1, d2].forEach((cs, j) => cs.forEach((c, i) => popIn(tl, c, tBa + .5 + j * .3 + i * .06))); sv[0].face(tl, tBa + .6, 'happy'); sv[1].face(tl, tBa + .8, 'happy');
     on(tl, hole, tBu - .3, .4); sv[2].walk(tl, tBu - .4, 760, .6); tl.to(c3, { x: 136, y: 16, duration: .5 }, tBu); sv[2].pose(tl, tBu + .1, 'squat', .4); sv[2].face(tl, tBu + .2, 'worry');
     tl.to(c3, { y: -30, duration: .5 }, tBu + 1.3); sv[2].pose(tl, tBu + 1.3, 'give', .4);
     pulse(tl, lt, tSa + .1, 1.1, 1, .4);
     on(tl, bank, tBk - .2, .5); drawOn(tl, arr, tBk + .3, 1); on(tl, gc, tBk + 1.3, .3);
-    popIn(tl, gc2, tIn + .2); SHOW(tl, lI, tIn + .3); sparkle(tl, svg, 912, GY - 112, tIn + .4, { r: 24 });
+    popIn(tl, gc2, tIn + .2); SHOW(tl, lI, tIn + 1.2); sparkle(tl, svg, 912, GY - 112, tIn + .4, { r: 24 });
   };
 
   // ════════ 老师要作业 ════════
@@ -583,7 +583,7 @@
     on(tl, [stall, lt], tE - .3, .7); kid.show(tl, tE - .2); kid.breathe(tl, tE, END); on(tl, cs, tE, .4);
     kid.walk(tl, t0 + .2, 340, 1, { stride: .4 }); tl.to(cs, { x: -150, y: -20, opacity: 0, duration: .6, stagger: .1 }, tBu); on(tl, box, tBu + .5, .4); kid.pose(tl, tBu + .4, 'carry', .4);
     kid.turn(tl, tBu + 1, 1); kid.walk(tl, tBu + 1.2, 600, 1.4, { stride: .45 }); tl.to(box, { x: 250, duration: 1.4, ease: 'power1.inOut' }, tBu + 1.2); kid.pose(tl, tMo - .4, 'give', .4); tl.to(box, { x: 290, y: -30, duration: .4 }, tMo - .4);
-    tl.to(lt.W, { x: -150, y: 80, duration: 1, ease: 'power2.inOut' }, tMo); tl.to(lt, { scale: 1.5, svgOrigin: lt._o, duration: .8 }, tMo + .4); POP(tl, tb, tMo + .9); hearts(tl, svg, 640, 150, tMo + 1, 3); kid.face(tl, tMo + .8, 'content');
+    tl.to(lt.W, { x: -150, y: 80, duration: 1, ease: 'power2.inOut' }, tMo); tl.to(lt, { scale: 1.5, svgOrigin: lt._o, duration: .8 }, tMo + .4); POP(tl, tb, tMo + 1.9); hearts(tl, svg, 640, 150, tMo + 1, 3); kid.face(tl, tMo + .8, 'content');
     UNPOP(tl, tb, tWh - .2); popIn(tl, q, tWh + .2);
     fadeOut(tl, [q, stall], tMn - .3, .4); on(tl, ins, tMn - .2, .5); SHOW(tl, lM, tMn + .3);
     ic.forEach((c, i) => { tl.to(c, { opacity: 1, duration: .2 }, tMn + .4 + i * .35); tl.fromTo(c, { x: 150 - i * 12, y: -46 }, { x: 0, y: 0, duration: .7, ease: 'power2.in', immediateRender: false }, tMn + .4 + i * .35); });
@@ -711,7 +711,7 @@
     me.show(tl, tE - .2); me.breathe(tl, tE, END); ot.forEach((q, i) => { q.show(tl, tE - .1 + i * .15); q.breathe(tl, tE, END); }); me.turn(tl, tE + .2, -1);
     bs.forEach((b, i) => { const t = TW[i] ?? t0 + 1 + i * 1.2; POP(tl, b, t); me.talk(tl, t, 1); me.gesture(tl, t, 1); });
     ot.forEach((q, i) => q.nod(tl, (TW[1] || t0 + 2) + i * .4, 2, 8));
-    UNPOP(tl, bs, tNo - .2); me.turn(tl, tNo, 1); POP(tl, eb, tNo + .4); me.face(tl, tNo + .5, 'blank'); SHOW(tl, lN, tNo + 1); pulse(tl, lt, tNo + 1, 1.06, 2, .6);
+    UNPOP(tl, bs, tNo - .2); me.turn(tl, tNo, 1); POP(tl, eb, tNo + .4); me.face(tl, tNo + .5, 'blank'); SHOW(tl, lN, tNo + 2); pulse(tl, lt, tNo + 1, 1.06, 2, .6);
   };
 
   // ════════ 跟谁都聊，就是不跟妈妈说话 ════════
@@ -727,7 +727,7 @@
     const av = [[350, 120], [390, 100], [430, 120], [470, 96]].map(([x, y]) => { const g = mk('g', { opacity: 0 }, svg); mk('circle', { cx: x, cy: y, r: 13, fill: 'rgba(159,198,232,.2)', stroke: '#9fc6e8', 'stroke-width': 1.8 }, g); mk('circle', { cx: x, cy: y - 3, r: 4, fill: '#9fc6e8' }, g); P(g, `M${x - 7},${y + 8} Q${x},${y + 1} ${x + 7},${y + 8}`, { c: '#9fc6e8', w: 1.6 }); g._o = `${x} ${y}`; return g; });
     const lt = glow(svg, 760, 160, 60, { a: .9, rays: 10 }), mute = mk('g', { opacity: 0 }, svg); P(mute, 'M600,150 L660,150', { c: '#f3d38c', w: 3 }); text(mute, 630, 136, '……', { s: 22, c: '#f3d38c' });
     const lM = L(svg, 760, 260, '妈妈', GOLD, 24);
-    on(tl, lt, tE - .3, .8); kid.show(tl, tE - .2); kid.breathe(tl, tE, END); on(tl, ph, tE, .3); SHOW(tl, lM, tNe2 + .2);
+    on(tl, lt, tE - .3, .8); kid.show(tl, tE - .2); kid.breathe(tl, tE, END); on(tl, ph, tE, .3); SHOW(tl, lM, tNe2 + 1);
     cm.forEach((q, i) => { q.show(tl, tCl - .2 + i * .15); q.breathe(tl, tCl, END); }); POP(tl, b1, tCl + .3); kid.talk(tl, tCl + .3, 1.2); POP(tl, b2, tFr); UNPOP(tl, [b1, b2], tNe - .2);
     av.forEach((g, i) => popIn(tl, g, tNe + i * .3)); kid.face(tl, tNe, 'grin'); kid.talk(tl, tNe + .2, 2);
     tl.to(lt, { scale: 1.08, svgOrigin: '760 160', duration: .8, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tNe2); on(tl, mute, tNe2 + .4, .5);
