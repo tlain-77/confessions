@@ -1321,4 +1321,552 @@
     a2.pose(tl, tYe + .3, 'stand', .6); a2.face(tl, tYe + .4, 'content'); tl.fromTo(a2.mitre, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, tBi);
     sparkle(tl, svg, 700, GY - 170, tBi + .2, { r: 36 }); on(tl, lBi, tBi + .3, .5);
   };
+
+  // ══════════════════════════ 视频02 后半（self2b：他为什么这样写）══════════════════════════
+  // 说话的声波：头旁边三道弧（dir = 1 朝右，-1 朝左）
+  const sayArcs = (svg, p, dir = 1, c = SOFTT) => { const [hx, hy] = p.headAt();
+    return [0, 1, 2].map(i => P(svg, `M${hx + dir * (30 + i * 13)},${hy - 12 - i * 6} Q${hx + dir * (40 + i * 15)},${hy + 4} ${hx + dir * (30 + i * 13)},${hy + 20 + i * 6}`, { c, w: 2.2, op: 0 })); };
+  const say = (tl, arcs, t, d = 1.1) => arcs.forEach((a, i) => { on(tl, a, t + i * .15, .2); tl.to(a, { opacity: 0, duration: .4 }, t + d + i * .1); });
+  // 兔子（脚底中心 x、地面 gy）：朝右
+  const rabbitG = (par, x, gy, s = 1) => { const g = mk('g', { opacity: 0 }, par), c = '#e8dcc4';
+    mk('ellipse', { cx: x, cy: gy - 12 * s, rx: 15 * s, ry: 10 * s, fill: 'rgba(232,220,196,.25)', stroke: c, 'stroke-width': 2 }, g);
+    mk('circle', { cx: x + 15 * s, cy: gy - 22 * s, r: 7 * s, fill: 'rgba(232,220,196,.25)', stroke: c, 'stroke-width': 2 }, g);
+    P(g, `M${x + 13 * s},${gy - 28 * s} q-4,${-14 * s} 0,${-20 * s} M${x + 18 * s},${gy - 28 * s} q2,${-14 * s} 7,${-18 * s}`, { c, w: 2 });
+    mk('circle', { cx: x - 15 * s, cy: gy - 15 * s, r: 3.5 * s, fill: c }, g); g._o = `${x} ${gy}`; return g; };
+  // 一张纸 / 一块板（左上 x, y，宽 w、高 h）
+  const sheetG = (par, x, y, w, h, o = {}) => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x, y, width: w, height: h, rx: o.rx ?? 6, fill: o.fill || 'rgba(246,231,196,.07)', stroke: o.c || '#e8dcc4', 'stroke-width': o.w || 2 }, g); g._o = `${x + w / 2} ${y + h / 2}`; return g; };
+  // 一个打钩的单子项：✓ + 字（中心 x, y）
+  const tick = (par, x, y, t, c = INKT, sz = 22) => L(par, x, y, '✓　' + t, c, sz);
+  // 一本竖着的书脊（底边中心 x、地面 gy）
+  const spineG = (par, x, gy, w = 26, h = 104, c = SOFTT) => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x: x - w / 2, y: gy - h, width: w, height: h, rx: 3, fill: 'rgba(205,191,163,.12)', stroke: c, 'stroke-width': 2 }, g);
+    P(g, `M${x - w / 2 + 4},${gy - h + 16} L${x + w / 2 - 4},${gy - h + 16} M${x - w / 2 + 4},${gy - 16} L${x + w / 2 - 4},${gy - 16}`, { c, w: 1.6 }); g._o = `${x} ${gy - h / 2}`; return g; };
+  // 朋友圈的一条：头像、两行字、一颗心（中心 x, y）
+  const postG = (par, x, y) => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x: x - 62, y: y - 26, width: 124, height: 52, rx: 8, fill: 'rgba(185,198,218,.1)', stroke: COOLT, 'stroke-width': 1.8 }, g);
+    mk('circle', { cx: x - 40, cy: y - 6, r: 10, fill: 'rgba(243,211,140,.35)', stroke: GOLDT, 'stroke-width': 1.6 }, g);
+    P(g, `M${x - 22},${y - 10} L${x + 46},${y - 10} M${x - 22},${y + 4} L${x + 30},${y + 4}`, { c: COOLT, w: 2 });
+    gsap.set(heartG(g, x + 44, y + 13, 5, { fill: 'rgba(224,104,90,.7)', c: REDT }), { opacity: 1 }); g._o = `${x} ${y}`; return g; };
+  // 罐子（底边中心 x、地面 gy，宽 w、高 h）：罐身 + 盖子；g._lb 是贴标签的位置
+  const jar2 = (par, x, gy, w = 120, h = 104) => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x: x - w / 2, y: gy - h, width: w, height: h, rx: 14, fill: 'rgba(160,136,104,.16)', stroke: '#c8b090', 'stroke-width': 2.4 }, g);
+    mk('rect', { x: x - w / 2 + 10, y: gy - h - 14, width: w - 20, height: 14, rx: 4, fill: 'rgba(160,136,104,.28)', stroke: '#c8b090', 'stroke-width': 2 }, g);
+    g._lb = [x, gy - h / 2]; g._o = `${x} ${gy - h / 2}`; return g; };
+  // 贴在罐子上的好听名字（金色小签，中心 x, y）
+  const stickerG = (par, x, y, t, sz = 18) => { const g = mk('g', { opacity: 0 }, par), w = t.length * sz + 18;
+    mk('rect', { x: x - w / 2, y: y - sz * .9, width: w, height: sz * 1.8, rx: 5, fill: 'rgb(74,62,40)', stroke: GOLDT, 'stroke-width': 1.8 }, g);
+    text(g, x, y + sz * .36, t, { s: sz, c: GOLDT, font: 'Noto Serif SC', wt: 600 }); g._o = `${x} ${y}`; return g; };
+  // 包装：罐子上一横一竖两道丝带 + 顶上一个蝴蝶结
+  const ribbonG = (par, x, gy, w = 120, h = 104) => { const g = mk('g', { opacity: 0 }, par), c = '#e0a08c', top = gy - h - 14;
+    P(g, `M${x - w / 2},${gy - h * .78} L${x + w / 2},${gy - h * .78} M${x + w * .34},${top} L${x + w * .34},${gy}`, { c, w: 4 });
+    P(g, `M${x + w * .34},${top} q-18,-16 -22,-2 q4,10 22,2 q18,-16 22,-2 q-4,10 -22,2`, { c, w: 2.6 }); g._o = `${x} ${gy - h / 2}`; return g; };
+  // 画框（左上 x, y，宽 w、高 h）
+  const frameG = (par, x, y, w, h) => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x: x - 8, y: y - 8, width: w + 16, height: h + 16, rx: 4, fill: 'none', stroke: '#c8a86a', 'stroke-width': 4 }, g);
+    mk('rect', { x, y, width: w, height: h, rx: 2, fill: 'rgba(205,191,163,.05)', stroke: 'rgba(200,168,106,.5)', 'stroke-width': 1.6 }, g);
+    g._o = `${x + w / 2} ${y + h / 2}`; return g; };
+
+  // ════════ 你是希波教会的一个普通会友：新来的主教名气大、口才好，可传言也多；按立的时候，一位老主教站出来反对 ════════
+  // ── 左边希波的教堂，“你”站在会友中间；讲台后面新来的主教（“名气很大”“口才极好”，说起话来一圈声波）；
+  //    两个会友凑过来咬耳朵，一句一句的传言（以前信摩尼教 / 信了九年 / 在迦太基过得很乱 / 还有个儿子）；
+  //    按立做主教：他头上戴上主教冠；右边一位白胡子的老主教走进来，指着他：“这人底子不干净！”
+  A.rumor2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { churchG } = window.FIG18H;
+    const t0 = AT(s.at), tMe = OPT(AT, s, 'mem', t0 + 2.2), tNw = OPT(AT, s, 'new', tMe + 2.5), tEl = OPT(AT, s, 'elo', tNw + 2.2), tRu = OPT(AT, s, 'rum', tEl + 1.7),
+      tMa = OPT(AT, s, 'mani', tRu + 2.3), tNi = OPT(AT, s, 'nine', tMa + 2.8), tCa = OPT(AT, s, 'carth', tNi + 2.7), tSo = OPT(AT, s, 'son', tCa + 2.4), tOr = OPT(AT, s, 'ord', tSo + 2.1),
+      tOl = OPT(AT, s, 'old', tOr + 2), tDi = OPT(AT, s, 'dirty', tOl + 3.3), END = tDi + 2;
+    ground(svg, 30, 970, GY, { a: .3 });
+    const chG = churchG(svg, 120, GY, 170, 118).g, lHp = L(svg, 120, 64, '希波教会', GOLDT, 26);
+    const you = person(svg, { x: 330, y: GY, h: 150, op: 0 }); you.face(tl, 0, 'neutral', .01); const lYou = L(svg, 330, 390, '你', GOLDT, 24);
+    const wa = person(svg, { x: 250, y: GY, h: 144, op: 0 }), wb = person(svg, { x: 412, y: GY, h: 140, f: -1, dress: true, op: 0 }); [wa, wb].forEach(p => p.face(tl, 0, 'neutral', .01));
+    const lec = lecternG(svg, 646, GY), bp = person(svg, { x: 712, y: GY, h: 166, f: -1, mitre: true, op: 0 }); bp.face(tl, 0, 'content', .01); gsap.set(bp.mitre, { opacity: 0 });
+    const arcs = sayArcs(svg, bp, -1), cFa = chip(svg, 712, 62, '名气很大', { icon: IC.star, c: GOLDT, s: 22 }), cEl = chip(svg, 712, 110, '口才极好', { c: GOLDT, s: 22 });
+    const hA = wa.headAt(), hB = wb.headAt();
+    const B1 = bub(svg, 300, 96, 240, hA[0] + 10, hA[1] - 18, '听说以前信摩尼教', { s: 22, c: INKT }), c9 = chip(svg, 486, 96, '信了九年', { c: GOLDT, s: 20 });
+    const B2 = bub(svg, 352, 96, 274, hB[0] - 10, hB[1] - 18, '听说在迦太基过得很乱', { s: 22, c: INKT }), B3 = bub(svg, 300, 96, 210, hA[0] + 10, hA[1] - 18, '听说还有个儿子', { s: 22, c: INKT });
+    const lOr = L(svg, 712, 120, '按立做主教', GOLDT, 24);
+    const ob = person(svg, { x: 990, y: GY, h: 164, f: -1, beard: true, mitre: true, op: 0 }); ob.face(tl, 0, 'frown', .01);
+    const lOl = L(svg, 870, 140, '资历很深的老主教', SOFTT, 20);
+    const B4 = bub(svg, 800, 70, 260, 856, 170, '这人底子不干净！', { s: 24, c: '#f0a090' });
+
+    // 把自己放到希波教会一个普通会友的位置上
+    on(tl, chG, tE, .7); on(tl, lHp, t0 + 1, .4); you.show(tl, tE + .1, .6); you.breathe(tl, tE, END); wa.show(tl, tE + .2, .6); wb.show(tl, tE + .3, .6);
+    wa.breathe(tl, tE, END); wb.breathe(tl, tE, END); on(tl, lYou, tMe + .2, .4); you.face(tl, tMe + .3, 'look');
+    // 新来的主教：名气特别大，口才也特别好
+    on(tl, lec, tNw, .5); bp.show(tl, tNw + .1, .6); bp.breathe(tl, tNw, END); POP(tl, cFa, tNw + .8); [you, wa, wb].forEach((p, i) => p.face(tl, tNw + .9 + i * .1, 'smile'));
+    POP(tl, cEl, tEl + .3); bp.pose(tl, tEl + .2, 'open', .4); bp.face(tl, tEl + .3, 'talk'); say(tl, arcs, tEl + .4, 1.2); bp.face(tl, tEl + 1.8, 'content'); bp.pose(tl, tEl + 1.8, 'stand', .5);
+    // 关于他的传言也比较多：两边的会友凑过来咬耳朵
+    wa.to(tl, tRu + .2, .5, { lean: 10, head: 12 }); wb.to(tl, tRu + .3, .5, { lean: 10, head: 12 }); you.face(tl, tRu + .5, 'neutral'); [wa, wb].forEach(p => p.face(tl, tRu + .4, 'grin'));
+    POP(tl, B1, tMa + .2); you.turn(tl, tMa + .2, -1); you.face(tl, tMa + .5, 'wow'); POP(tl, c9, tNi + .3);
+    UNPOP(tl, [B1, c9], tCa - .4); POP(tl, B2, tCa + .1); you.turn(tl, tCa, 1); you.face(tl, tCa + .4, 'worry');
+    UNPOP(tl, B2, tSo); POP(tl, B3, tSo + .5); you.turn(tl, tSo + .3, -1); you.face(tl, tSo + .8, 'wow');
+    // 按立做主教的时候
+    UNPOP(tl, B3, tOr); UNPOP(tl, [cFa, cEl], tOr); wa.to(tl, tOr, .5, { lean: 0, head: 0 }); wb.to(tl, tOr, .5, { lean: 0, head: 0 }); you.turn(tl, tOr + .1, 1); [you, wa, wb].forEach(p => p.face(tl, tOr + .2, 'neutral'));
+    tl.fromTo(bp.mitre, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, tOr + .5); sparkle(tl, svg, 712, 150, tOr + .7, { r: 30 }); on(tl, lOr, tOr + .6, .4);
+    // 资历很深的老主教站出来反对
+    fadeOut(tl, lOr, tOl, .4); ob.show(tl, tOl + .1, .5); ob.walk(tl, tOl + .2, 878, 1.2, { stride: 44 }); on(tl, lOl, tOl + 1.6, .4);
+    ob.pose(tl, tOl + 2, 'point', .4); ob.face(tl, tOl + 2, 'angry'); bp.turn(tl, tOl + 1.2, 1); bp.face(tl, tOl + 1.4, 'worry');
+    // 说这人底子不干净
+    fadeOut(tl, lOl, tDi, .3); POP(tl, B4, tDi + .1); ob.shakeBody(tl, tDi + .2, .8, .6); bp.face(tl, tDi + .6, 'sad'); bp.sweat(tl, tDi + .8, 1.2);
+    [you, wa, wb].forEach((p, i) => p.face(tl, tDi + .4 + i * .1, 'wow'));
+  };
+
+  // ════════ 换了你会怎么办？今天的标准做法：写一份声明（写给大家看）；奥古斯丁写了十三卷——写给神，第二人称“你” ════════
+  // ── 第一幕：一个人坐在桌前写声明；右边一张大纸：“声　明”，一行行写上（年少时走过一段弯路 / 迅速回到神的恩典 / 今后全心投入事奉），
+  //    底下“以前…… → 现在……”；纸下三个人仰头看
+  //    第二幕：奥古斯丁坐在桌前写，桌边的书一卷卷摞到十三卷；下面那三个人打叉（不是写给会众的）；上面一团光（神），光里一个“你”；
+  //    右边一张单子，一项项打钩：偷梨、那个女人、“不要现在”、骗母亲的那一晚；两个人冒问号——别人不知道的事，他自己往外说
+  A.decl2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s);
+    const t0 = AT(s.at), tSd = OPT(AT, s, 'std', t0 + 2.1), tTo = OPT(AT, s, 'tone', tSd + 3.2), tW1 = OPT(AT, s, 'wr1', tTo + 4.4), tW2 = OPT(AT, s, 'wr2', tW1 + 2.9), tW3 = OPT(AT, s, 'wr3', tW2 + 2.5),
+      tWa = OPT(AT, s, 'was', tW3 + 5), tNo = OPT(AT, s, 'now', tWa + 1.6), tBk = OPT(AT, s, 'b13', tNo + 2.4), tNc = OPT(AT, s, 'notc', tBk + 2.2), tGo = OPT(AT, s, 'god', tNc + 2.1),
+      tYo = OPT(AT, s, 'you', tGo + 2.7), tPe = OPT(AT, s, 'pear', tYo + 1.9), tWo = OPT(AT, s, 'wom', tPe + 1.4), tNy = OPT(AT, s, 'notyet', tWo + 3), tLi = OPT(AT, s, 'lie', tNy + 2.1),
+      tUn = OPT(AT, s, 'unk', tLi + 2.5), tOu = OPT(AT, s, 'out', tUn + 1.2), END = tOu + 2.5;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：写声明
+    const S1 = mk('g', {}, svg);
+    const wr = person(S1, { x: 120, y: GY, h: 150, op: 0 }); wr.pose(tl, 0, 'sit', .01, SIT); wr.face(tl, 0, 'neutral', .01);
+    const top = GY - wr.SH - wr.H * .16, ch1 = chair(S1, wr, 120, GY, 1, { op: 0 }), dk1 = desk(S1, 160, 290, top, GY, { op: 0 }); S1.appendChild(wr.outer); const q1 = quillOn(wr);
+    const PN = sheetG(S1, 420, 16, 440, 200), lDe = L(S1, 640, 58, '声　明', GOLDT, 30);
+    const DL = [['年少时走过一段弯路……', 98], ['迅速回到神的恩典……', 132], ['今后全心投入事奉……', 166]].map(([t, y]) => L(S1, 640, y, t, INKT, 22));
+    const lWa = L(S1, 556, 204, '以前……', SOFTT, 22), arW = arrowG(S1, 602, 197, 672, 197, { c: SOFTT, w: 2.2 }); gsap.set(arW, { opacity: 0 }); const lNo = L(S1, 726, 204, '现在……', GOLDT, 22);
+    const cTo = chip(S1, 290, 96, '言辞恳切', { c: COOLT, s: 22 });
+    const rd = [560, 640, 720].map((x, i) => { const p = person(svg, { x, y: GY, h: 112 + (i % 2) * 6, f: i === 2 ? -1 : 1, op: 0 }); p.face(tl, 0, 'neutral', .01); return p; });
+    const xRd = crossX(svg, 640, 290, 62);
+    // 第二幕：十三卷，写给神
+    const S2 = mk('g', { opacity: 0 }, svg);
+    const au = person(S2, { x: 120, y: GY, h: 156, op: 0 }); au.pose(tl, 0, 'sit', .01, SIT); au.face(tl, 0, 'neutral', .01);
+    const top2 = GY - au.SH - au.H * .16; gsap.set(chair(S2, au, 120, GY, 1, { op: 0 }), { opacity: 1 }); gsap.set(desk(S2, 160, 290, top2, GY, { op: 0 }), { opacity: 1 }); S2.appendChild(au.outer); const q2 = quillOn(au);
+    const BK = Array.from({ length: 13 }, (_, i) => { const b = mk('rect', { x: 316 + (i % 2) * 4, y: GY - 9 * (i + 1), width: 54, height: 8, rx: 2, fill: i % 3 ? 'rgba(205,191,163,.2)' : 'rgba(243,211,140,.28)', stroke: i % 3 ? SOFTT : GOLDT, 'stroke-width': 1.4, opacity: 0 }, svg); return b; });
+    const l13 = L(svg, 345, GY - 136, '十三卷', GOLDT, 24);
+    const lt = glowW(svg, 560, 70, 54, { a: .85, rays: 10, op: 1 }); gsap.set(lt.W, { opacity: 0 }); const lYo = L(svg, 560, 84, '你', '#fff3cf', 40);
+    (lYo.tagName === 'text' ? [lYo] : [...lYo.querySelectorAll('text')]).forEach(e => { e.setAttribute('stroke', 'rgba(24,16,4,.9)'); e.setAttribute('stroke-width', '8'); e.setAttribute('stroke-linejoin', 'round'); e.setAttribute('paint-order', 'stroke'); });
+    const TK = [['偷梨', 128], ['那个女人', 170], ['“不要现在”', 212], ['骗母亲的那一晚', 254]].map(([t, y]) => tick(svg, 836, y, t));
+    const ot = [560, 650].map(x => { const p = person(svg, { x, y: GY, h: 128, f: -1, op: 0 }); p.face(tl, 0, 'neutral', .01); return p; }), qs = [560, 650].map(x => qm(svg, x, 186, 34));
+    const arcs = sayArcs(svg, au, 1, GOLDT);
+
+    // 今天的标准做法：写一份声明
+    on(tl, [ch1, dk1], tE, .6); wr.show(tl, tE + .1, .6); wr.breathe(tl, tE, tBk); wr.face(tl, t0 + .3, 'worry'); wr.to(tl, t0 + .3, .4, { head: 8 });
+    tl.set(q1, { opacity: 1 }, tSd + .3); wr.face(tl, tSd + .3, 'neutral'); on(tl, PN, tSd + .6, .6); on(tl, lDe, tSd + 2.2, .4); scribble(tl, wr, tSd + .5, tNo - tSd + 1);
+    rd.forEach((p, i) => { p.show(tl, tSd + 1 + i * .15, .6); p.breathe(tl, tSd + 1, tGo + 1); p.to(tl, tSd + 1.6, .5, { head: -12 }); });
+    // 言辞恳切一点，该认真的认真一点
+    POP(tl, cTo, tTo + .3); wr.face(tl, tTo + .3, 'worry'); UNPOP(tl, cTo, tW1 - .3);
+    // 年少时走过一段弯路 / 迅速回到神的恩典 / 今后全心投入事奉
+    on(tl, DL[0], tW1 + 1.9, .5); on(tl, DL[1], tW3 + .5, .5); on(tl, DL[2], tW3 + 1.7, .5); wr.face(tl, tW3 + 1.4, 'content');
+    // 我以前怎么怎么样，那么现在我怎么怎么样
+    on(tl, lWa, tWa + .3, .4); on(tl, arW, tNo + .2, .3); on(tl, lNo, tNo + .5, .4); rd.forEach((p, i) => { p.face(tl, tNo + .8 + i * .1, 'smile'); p.nod(tl, tNo + 1 + i * .1, 1, 8); });
+    // 奥古斯丁写了十三卷
+    fadeOut(tl, S1, tBk - .2, .5); tl.set(q1, { opacity: 0 }, tBk + .3); rd.forEach(p => p.face(tl, tBk, 'neutral'));
+    on(tl, S2, tBk, .5); au.show(tl, tBk + .1, .5); au.breathe(tl, tBk, END); tl.set(q2, { opacity: 1 }, tBk + .4); scribble(tl, au, tBk + .5, tOu - tBk - .8);
+    BK.forEach((b, i) => tl.fromTo(b, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: .22, ease: 'power2.out', immediateRender: false }, tBk + .3 + i * .09)); on(tl, l13, tBk + 1, .4);
+    // 这个不是给会众写的
+    drawX(tl, xRd, tNc + .9); rd.forEach(p => p.fade(tl, tGo + .2, 0, .6)); tl.to(xRd, { opacity: 0, duration: .5 }, tGo + .3);
+    // 是写给神的：全书从头到尾用的是第二人称“你”
+    on(tl, lt.W, tGo + .5, 1); au.to(tl, tGo + .6, .5, { head: -10 }); au.face(tl, tGo + .7, 'content'); on(tl, lYo, tYo + .8, .5); sparkle(tl, svg, 622, 30, tYo + .9, { r: 22 });
+    // 偷梨、那个女人、“不要现在”、骗母亲的那一晚：都写进去了
+    on(tl, TK[0], tPe + .2, .4); on(tl, TK[1], tWo + .3, .4); on(tl, TK[2], tNy + .1, .4); on(tl, TK[3], tLi + .5, .4); au.face(tl, tPe + .3, 'sad');
+    // 别人不知道的事，他自己却往外说
+    ot.forEach((p, i) => { p.show(tl, tUn + i * .12, .5); p.breathe(tl, tUn, END); }); qs.forEach((q, i) => POP(tl, q, tUn + .5 + i * .12));
+    au.to(tl, tOu, .4, { head: 0 }); au.face(tl, tOu + .1, 'talk'); say(tl, arcs, tOu + .2, 1.4); UNPOP(tl, qs, tOu + .9); ot.forEach((p, i) => p.face(tl, tOu + .7 + i * .1, 'wow'));
+  };
+
+  // ════════ 为什么对着神写，不对着读者写？对着人写，再诚实也忍不住管理形象；对着神写，祂本来就知道，只能说实话 ════════
+  // ── 中间一道虚线分开。左边：一个人坐着写，头上三只大眼睛盯着（对着人写）；他回头看、冒汗，纸上划掉一行（这句怎么说好听一点？），
+  //    想一想（那件事要不要提？）。右边：上面一团光（对着神写），一个人坐着写；左边的眼睛和泡泡都暗下去（没有意义）；
+  //    “祂本来就知道”；右边的人一行行写下去：说实话——唯一能做的
+  A.face2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { eyeG } = window.FIG17H;
+    const t0 = AT(s.at), tRd = OPT(AT, s, 'rd', t0 + 2.6), tPp = OPT(AT, s, 'ppl', tRd + 3.4), tIm = OPT(AT, s, 'img', tPp + 2.8), tNi = OPT(AT, s, 'nice', tIm + 2.8), tMn = OPT(AT, s, 'men', tNi + 2.5),
+      tGw = OPT(AT, s, 'godw', tMn + 2.2), tMo = OPT(AT, s, 'moot', tGw + 1.3), tKn = OPT(AT, s, 'know', tMo + 1.7), tTr = OPT(AT, s, 'tru', tKn + 1.6), tOn = OPT(AT, s, 'only', tTr + 2.4), tT2 = OPT(AT, s, 'tru2', tOn + 2.1), END = tT2 + 2.3;
+    ground(svg, 30, 970, GY, { a: .3 });
+    const mid = P(svg, `M500,30 L500,${GY + 6}`, { c: 'rgba(205,191,163,.35)', w: 2, op: 0, dash: '6 8' });
+    // 左：对着人写
+    const wa = person(svg, { x: 130, y: GY, h: 150, op: 0 }); wa.pose(tl, 0, 'sit', .01, SIT); wa.face(tl, 0, 'neutral', .01);
+    const tA = GY - wa.SH - wa.H * .16, chA = chair(svg, wa, 130, GY, 1, { op: 0 }), dkA = desk(svg, 170, 300, tA, GY, { op: 0 }); svg.appendChild(wa.outer); const qa = quillOn(wa);
+    const EY = [[90, 118], [250, 96], [410, 118]].map(([x, y]) => eyeG(svg, x, y, .8)), lPp = L(svg, 250, 40, '对着人写', SOFTT, 26);
+    const lIm = L(svg, 250, 186, '忍不住管理形象', INKT, 22);
+    const pa = mk('rect', { x: 192, y: tA - 46, width: 80, height: 42, rx: 2, fill: 'rgba(246,231,196,.1)', stroke: '#e8dcc4', 'stroke-width': 1.6, opacity: 0 }, svg), lnA = P(svg, `M198,${tA - 30} L262,${tA - 30}`, { c: INKT, w: 1.8, op: 0 }), xA = P(svg, `M192,${tA - 36} L266,${tA - 24}`, { c: REDT, w: 2.4, op: 0 });
+    const BN = bub(svg, 240, 180, 290, 150, 236, '这句怎么说好听一点？', { s: 22, c: INKT }), BM = bub(svg, 240, 180, 240, 150, 236, '那件事要不要提？', { s: 22, c: COOLT, kind: 'think' });
+    // 右：对着神写
+    const lt = glowW(svg, 760, 70, 52, { a: .85, rays: 10, op: 1 }); gsap.set(lt.W, { opacity: 0 }); const lGw = L(svg, 760, 150, '对着神写', GOLDT, 26);
+    const wb = person(svg, { x: 640, y: GY, h: 150, op: 0 }); wb.pose(tl, 0, 'sit', .01, SIT); wb.face(tl, 0, 'neutral', .01);
+    const tB = GY - wb.SH - wb.H * .16, chB = chair(svg, wb, 640, GY, 1, { op: 0 }), dkB = desk(svg, 680, 810, tB, GY, { op: 0 }); svg.appendChild(wb.outer); const qb = quillOn(wb);
+    const pb = mk('rect', { x: 698, y: tB - 46, width: 84, height: 42, rx: 2, fill: 'rgba(246,231,196,.1)', stroke: '#e8dcc4', 'stroke-width': 1.6, opacity: 0 }, svg), lnB = [0, 1, 2].map(i => P(svg, `M704,${tB - 34 + i * 8} L${i === 2 ? 744 : 772},${tB - 34 + i * 8}`, { c: INKT, w: 1.6, op: 0 }));
+    const lKn = L(svg, 760, 192, '祂本来就知道', INKT, 22), cTr = chip(svg, 900, 250, '说实话', { c: GOLDT, s: 24 }), lOn = L(svg, 900, 300, '唯一能做的', SOFTT, 18);
+
+    // 他为什么对着神写，不对着我们读者写
+    on(tl, mid, tE, .6); on(tl, [chA, dkA, chB, dkB, pa, pb], tE, .6); wa.show(tl, tE + .1, .6); wb.show(tl, tE + .2, .6); wa.breathe(tl, tE, END); wb.breathe(tl, tE, END);
+    tl.set([qa, qb], { opacity: 1 }, tE + .4); scribble(tl, wa, t0 + .4, tIm - t0); wb.to(tl, t0 + .4, .4, { head: 8 }); wb.face(tl, t0 + .6, 'neutral');
+    // 我们对着人写
+    EY.forEach((e, i) => POP(tl, e, tPp + .1 + i * .15)); on(tl, lPp, tPp + .2, .4); wa.face(tl, tPp + .6, 'worry');
+    // 再诚实，也忍不住会管理自己的形象
+    wa.to(tl, tIm + .3, .4, { head: -14 }); wa.sweat(tl, tIm + .8, 1.4); on(tl, lIm, tIm + 1.8, .4); wa.to(tl, tIm + 1.6, .4, { head: 0 });
+    // 这句话怎么说好听一点：划掉重写
+    fadeOut(tl, lIm, tNi, .3); POP(tl, BN, tNi + .2); drawOn(tl, lnA, tNi + .4, .4); drawOn(tl, xA, tNi + 1.2, .3); scribble(tl, wa, tNi + 1.6, 1);
+    // 那件事我要不要提
+    UNPOP(tl, BN, tMn); POP(tl, BM, tMn + .1); wa.face(tl, tMn + .2, 'look'); wa.to(tl, tMn + .2, .4, { head: 10 });
+    // 如果是对着神写：这些完全没有意义
+    on(tl, lt.W, tGw + .2, 1); on(tl, lGw, tGw + .5, .4); wb.to(tl, tGw + .4, .5, { head: -10 }); wb.face(tl, tGw + .6, 'content');
+    tl.to([...EY, BM, lPp, xA, lnA], { opacity: .18, duration: .7 }, tMo + .2); wa.fade(tl, tMo + .2, .4, .7);
+    // 因为祂本来就知道
+    on(tl, lKn, tKn + .3, .4);
+    // 你能做的，就是说实话；唯一能做的，就是说实话
+    wb.to(tl, tTr, .4, { head: 6 }); lnB.forEach((l, i) => drawOn(tl, l, tTr + .2 + i * .5, .45)); scribble(tl, wb, tTr + .2, tT2 - tTr + 1.2); POP(tl, cTr, tTr + 1.3);
+    on(tl, lOn, tOn + .8, .4); sparkle(tl, svg, 900, 250, tT2 + .9, { r: 30 }); tl.to(lt.W, { scale: 1.12, svgOrigin: '760 70', duration: .8, yoyo: true, repeat: 1 }, tT2 + .6);
+  };
+
+  // ════════ 很多见证是“以前很糟 → 信了主 → 现在好了”；可卷十写的是“现在的我”：一个当了主教的人，还在一样一样地查自己 ════════
+  // ── 第一幕：左边一个灰溜溜的人（以前很糟），一道箭头（信了主），右边一个笑的人（现在好了）——前后对比
+  //    第二幕：一排十本书：前九本是信主的经历，第十本亮起来：现在的我；戴主教冠的奥古斯丁拿起放大镜照自己
+  //    第三幕：三小格，一样一样查——吃（桌上的面包，吃得很香，停下来：太享受了？）、听（教会里的诗歌，音符飘：歌词？旋律？）、
+  //    好奇（他在野外走，一只狗追一只兔子跑过，他忍不住停下来回头看）
+  //    第四幕：被人夸（几个人鼓掌，他笑：喜欢被人夸，戒不掉）；他摆手不要夸，头上却冒出一顶小王冠（得意）——为“不爱虚荣”而虚荣；
+  //    手里一封公开的书信；最后他跪下：连谦卑都想让人夸
+  A.ten2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { table } = window.FIG13H, { dogG, breadG } = window.FIG20H, { magH } = window.FIG22H, { letterG } = window.FIG21H;
+    const t0 = AT(s.at), tBa = OPT(AT, s, 'bad', t0 + 2.2), tBe = OPT(AT, s, 'bel', tBa + 1.1), tGd = OPT(AT, s, 'good', tBe + 1.8), tCl = OPT(AT, s, 'clean', tGd + 1.3), tNs = OPT(AT, s, 'notst', tCl + 2.7),
+      tN9 = OPT(AT, s, 'nine', tNs + 1.9), tTn = OPT(AT, s, 'ten', tN9 + 3.3), tMe = OPT(AT, s, 'me', tTn + 2.1), tBs = OPT(AT, s, 'bish', tMe + 1.6), tFi = OPT(AT, s, 'fight', tBs + 1.8),
+      tEa = OPT(AT, s, 'each', tFi + 2), tEt = OPT(AT, s, 'eat', tEa + 1.7), tEj = OPT(AT, s, 'enjoy', tEt + 1.5), tHe = OPT(AT, s, 'hear', tEj + 1.6), tSg = OPT(AT, s, 'song', tHe + 1.6),
+      tLy = OPT(AT, s, 'lyr', tSg + 1.7), tMl = OPT(AT, s, 'mel', tLy + 2.3), tCu = OPT(AT, s, 'cur', tMl + 1.5), tFd = OPT(AT, s, 'field', tCu + 1.8), tDg = OPT(AT, s, 'dog', tFd + 1.7),
+      tSt = OPT(AT, s, 'stop', tDg + 1.7), tBt = OPT(AT, s, 'best', tSt + 2.9), tPr = OPT(AT, s, 'praise', tBt + 1.2), tLk = OPT(AT, s, 'like', tPr + 1.6), tQt = OPT(AT, s, 'quit', tLk + 2.5),
+      tWs = OPT(AT, s, 'worse', tQt + 1.8), tPd = OPT(AT, s, 'proud', tWs + 1.4), tVa = OPT(AT, s, 'vain', tPd + 2.8), tPb = OPT(AT, s, 'pub', tVa + 4.7), tLt = OPT(AT, s, 'letter', tPb + 1),
+      tHu = OPT(AT, s, 'humb', tLt + 3.2), END = tHu + 2.8;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：见证的前后对比
+    const S0 = mk('g', {}, svg);
+    const pA = person(S0, { x: 200, y: GY, h: 150, op: 0 }); pA.pose(tl, 0, 'bow', .01); pA.face(tl, 0, 'sad', .01);
+    const pB = person(S0, { x: 800, y: GY, h: 156, op: 0 }); pB.face(tl, 0, 'happy', .01);
+    const lBa = L(S0, 200, 140, '以前很糟', SOFTT, 24), lGd = L(S0, 800, 130, '现在好了', GOLDT, 24), lBe = L(S0, 500, 222, '信了主', GOLDT, 24), lCl = L(S0, 500, 70, '前后对比', SOFTT, 26);
+    const arB = arrowG(S0, 300, 256, 700, 256, { c: GOLDT, w: 2.6, dash: '8 8' }); gsap.set(arB, { opacity: 0 });
+    // 第二幕：十卷书
+    const S1 = mk('g', {}, svg), SP = Array.from({ length: 10 }, (_, i) => spineG(S1, 300 + i * 40, GY, 30, 104, i === 9 ? GOLDT : SOFTT));
+    const l19 = L(S1, 480, GY - 126, '卷一 — 卷九', SOFTT, 22), lCv = L(S1, 480, GY - 160, '信主的经历', SOFTT, 22), l10 = L(S1, 660, GY - 126, '卷十', GOLDT, 24), lMe = L(S1, 660, GY - 160, '现在的我', GOLDT, 24);
+    const au = person(svg, { x: 500, y: GY, h: 160, mitre: true, op: 0 }); au.face(tl, 0, 'neutral', .01); const mg = magH(au.root); gsap.set(mg, { opacity: 0 }); au.hold(mg, 1, 4, -8);
+    const lEa = L(svg, 500, 60, '一样一样地查', GOLDT, 26), hA = au.headAt();
+    // 第三幕：吃 / 听 / 好奇（三小格）
+    const C1 = mk('g', { opacity: 0 }, svg), C2 = mk('g', { opacity: 0 }, svg), C3 = mk('g', { opacity: 0 }, svg);
+    const tb = table(C1, 120, 260, GY - 62, GY, { op: 1 }), br = breadG(C1, 176, GY - 70, .9); gsap.set(br, { opacity: 1 });
+    const e1 = person(C1, { x: 70, y: GY, h: 128, mitre: true }); e1.face(tl, 0, 'neutral', .01); const lE = L(C1, 170, 60, '吃', GOLDT, 28);
+    const qE = qm(svg, 70, 160, 30), cEj = chip(svg, 190, 110, '太享受了？', { c: COOLT, s: 20 });
+    const arch = P(C2, `M390,${GY} L390,${GY - 130} A110,90 0 0 1 610,${GY - 130} L610,${GY}`, { c: 'rgba(205,191,163,.45)', w: 2.2 });
+    const e2 = person(C2, { x: 500, y: GY, h: 128, mitre: true }); e2.face(tl, 0, 'neutral', .01); const lH = L(C2, 500, 60, '听', GOLDT, 28);
+    const NT = [[420, 196], [452, 166], [552, 180], [586, 152]].map(([x, y]) => noteG(svg, x, y, .8)), cLy = chip(svg, 430, 110, '歌词？', { c: COOLT, s: 20 }), cMl = chip(svg, 570, 110, '旋律？', { c: COOLT, s: 20 });
+    const grass = P(C3, Array.from({ length: 9 }, (_, i) => `M${680 + i * 34},${GY} l-4,-12 M${684 + i * 34},${GY} l4,-14`).join(' '), { c: 'rgba(143,191,138,.6)', w: 2 });
+    const e3 = person(C3, { x: 940, y: GY, h: 128, f: -1, mitre: true }); e3.face(tl, 0, 'neutral', .01); const lC = L(C3, 820, 60, '好奇', GOLDT, 28);
+    const rab = rabbitG(svg, 680, GY, .9), dog = dogG(svg, 630, GY, .7), cSt = chip(svg, 820, 110, '忍不住停下来看', { c: COOLT, s: 20 });
+    // 第四幕：被人夸
+    const cp = [[300, 1], [380, 1], [700, -1]].map(([x, f]) => { const p = person(svg, { x, y: GY, h: 128, f, op: 0 }); p.face(tl, 0, 'smile', .01); return p; });
+    const lPr = L(svg, 500, 60, '被人夸', GOLDT, 26), cLk = chip(svg, 330, 120, '喜欢被人夸', { icon: IC.heart, c: GOLDT, s: 22 }), cQt = chip(svg, 680, 120, '戒不掉', { c: REDT, bc: REDT, s: 22 });
+    const lNc = L(svg, 300, 150, '不在乎别人夸', COOLT, 22), cPd = chip(svg, 700, 150, '得意', { c: GOLDT, s: 22 }), crn = crown(svg, hA[0], hA[1] - au.HR - 46, .5);
+    const lVa = L(svg, 500, 106, '为“不爱虚荣”而虚荣', REDT, 26), lt = letterG(svg, 590, 250, 1.1), lLt = L(svg, 700, 236, '公开的书信', SOFTT, 22);
+    const lHu = L(svg, 500, 106, '我连谦卑都想让人夸', GOLDT, 28);
+
+    // 很多见证：以前很糟 → 信了主 → 现在好了
+    pA.show(tl, tE + .1, .6); pA.breathe(tl, tE, tNs + 1); on(tl, lBa, tBa + .3, .4); on(tl, arB, tBe + .4, .6); on(tl, lBe, tBe + .7, .4);
+    pB.show(tl, tGd, .5); pB.breathe(tl, tGd, tNs + 1); on(tl, lGd, tGd + .2, .4); sparkle(tl, svg, 800, 220, tGd + .3, { r: 30 }); pB.hop(tl, tGd + .4, 10, 1, .25); on(tl, lCl, tCl + .2, .4);
+    // 但《忏悔录》不是这个结构：信主的经历写到第九卷就结束了
+    fadeOut(tl, S0, tNs, .6); SP.slice(0, 9).forEach((b, i) => popC(tl, b, tNs + .8 + i * .1)); on(tl, lCv, tN9 + .6, .4); on(tl, l19, tN9 + 1.6, .4);
+    // 第十卷：现在的我
+    popC(tl, SP[9], tTn + .5); tl.to(SP[9], { scale: 1.08, svgOrigin: `660 ${GY - 52}`, duration: .5, yoyo: true, repeat: 1 }, tTn + 1.1); on(tl, l10, tTn + .6, .4); on(tl, lMe, tMe + .5, .4);
+    // 已经当上了主教的我，还在跟什么较劲；一样一样地查
+    tl.to(S1, { opacity: .16, duration: .6 }, tBs); au.show(tl, tBs + .1, .6); au.breathe(tl, tBs, tEt); popC(tl, mg, tFi + .2); au.pose(tl, tFi + .2, 'stand', .5, { a1: 50, e1: 70 });
+    au.face(tl, tFi + .4, 'look'); au.to(tl, tFi + .6, .5, { head: 14 }); on(tl, lEa, tEa + .3, .4); au.to(tl, tEa + .6, .5, { head: -6 });
+    // 吃：是不是吃得太享受了
+    fadeOut(tl, [S1, lEa], tEt - .2, .4); au.fade(tl, tEt - .2, 0, .4); on(tl, C1, tEt, .5); on(tl, lE, tEt + .3, .3); e1.breathe(tl, tEt, END);
+    e1.pose(tl, tEt + .5, 'reach', .4); e1.pose(tl, tEt + 1, 'face', .4); e1.face(tl, tEt + 1.1, 'happy'); e1.nod(tl, tEt + 1.2, 2, 6);
+    e1.pose(tl, tEj, 'stand', .4); e1.face(tl, tEj + .2, 'look'); POP(tl, qE, tEj + .3); POP(tl, cEj, tEj + .6);
+    // 听：在教会听诗歌，是被歌词打动，还是被旋律打动
+    tl.to([C1, qE, cEj], { opacity: .3, duration: .5 }, tHe); on(tl, C2, tHe + .1, .5); on(tl, lH, tHe + .3, .3); e2.breathe(tl, tHe, END);
+    NT.forEach((n, i) => { popC(tl, n, tSg + .2 + i * .25); tl.to(n, { y: -16, duration: 1.6, yoyo: true, repeat: 2, ease: 'sine.inOut' }, tSg + .5 + i * .25); });
+    e2.face(tl, tSg + .4, 'content'); e2.gesture(tl, tSg + .6, tMl - tSg + .6, .6); POP(tl, cLy, tLy + 1); POP(tl, cMl, tMl + .6); e2.face(tl, tLy + 1, 'look');
+    // 好奇：走在野外，看见狗追兔子，还是忍不住停下来看
+    tl.to([C2, ...NT, cLy, cMl], { opacity: .3, duration: .5 }, tCu); on(tl, C3, tCu + .1, .5); on(tl, lC, tCu + .9, .3);
+    e3.walk(tl, tFd, 860, 1.6, { stride: 40 }); e3.breathe(tl, tFd + 1.6, END);
+    on(tl, [rab, dog], tDg, .2); tl.to(rab, { x: 300, duration: 2, ease: 'none' }, tDg); tl.to(dog, { x: 300, duration: 2.1, ease: 'none' }, tDg + .1);
+    tl.to(rab, { y: -10, duration: .18, yoyo: true, repeat: 9, ease: 'sine.out' }, tDg); tl.to([rab, dog], { opacity: 0, duration: .3 }, tDg + 1.9);
+    e3.turn(tl, tSt, 1); e3.face(tl, tSt + .1, 'wow'); e3.to(tl, tSt + .3, .4, { head: -6 }); POP(tl, cSt, tSt + 1.2); e3.face(tl, tSt + 1.4, 'smile');
+    // 最绝的是：被人夸
+    tl.to([C1, C2, C3, qE, cEj, ...NT, cLy, cMl, cSt], { opacity: 0, duration: .5 }, tBt); au.show(tl, tPr, .5); au.breathe(tl, tPr, END); tl.set(mg, { opacity: 0 }, tPr); au.pose(tl, tPr, 'stand', .01);
+    au.face(tl, tPr, 'neutral'); au.to(tl, tPr, .01, { head: 0 }); on(tl, lPr, tPr + .7, .4);
+    cp.forEach((p, i) => { p.show(tl, tPr + .2 + i * .1, .5); p.breathe(tl, tPr, tWs + 1); clap(tl, p, tPr + .6 + i * .1, tWs - tPr - .4); });
+    // 我还是喜欢被人夸，这个我戒不掉
+    au.face(tl, tLk + .3, 'happy'); au.blush(tl, tLk + .5, .6); hearts(tl, svg, 500, 170, tLk + .6, 3, { s: 13 }); POP(tl, cLk, tLk + 1.2); POP(tl, cQt, tQt + .6);
+    // 更麻烦的是：要是因为不在乎别人夸而得意
+    UNPOP(tl, [cLk, cQt], tWs); fadeOut(tl, lPr, tWs, .4); cp.forEach(p => p.fade(tl, tWs + .2, 0, .6));
+    au.pose(tl, tPd + .4, 'open', .4, { a1: 70, e1: 40 }); au.face(tl, tPd + .5, 'neutral'); on(tl, lNc, tPd + 1, .4);
+    au.pose(tl, tPd + 1.9, 'stand', .4); au.face(tl, tPd + 2, 'grin'); POP(tl, cPd, tPd + 2.1); popC(tl, crn, tPd + 2.2);
+    // 那就是在“不爱虚荣”这件事上虚荣
+    on(tl, lVa, tVa + 2.6, .5); tl.to(crn, { y: -6, duration: .5, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tVa + 1);
+    // 一位主教，在公开的书信上这样写
+    UNPOP(tl, [cPd], tPb); fadeOut(tl, [lNc, lVa], tPb, .4); popC(tl, lt, tLt + .3); on(tl, lLt, tLt + 1.3, .4); au.pose(tl, tLt + .3, 'give', .5); au.face(tl, tLt + .4, 'neutral');
+    // 我发现我连谦卑都想让人夸
+    fadeOut(tl, [lt, lLt, crn], tHu, .5); au.pose(tl, tHu + .2, 'kneelPray', .7); au.face(tl, tHu + .5, 'sad'); on(tl, lHu, tHu + 1, .5);
+  };
+
+  // ════════ 一个诊断：睡前刷手机到一点，放下的那一秒，心是空的；卷不动、躺不平、朋友圈人人都比你好——焦虑、内耗；
+  //          于是想办法：换工作、健身、旅行、断舍离、下一个冥想软件、还充了年费——你找错地方了 ════════
+  // ── 第一幕：夜里，床上躺着一个人举着手机，屏幕的光照着脸；床头闹钟“01:00”；放下手机，胸口一颗空心；他翻来覆去（卷不动 / 躺不平）；
+  //    手机又亮：一条条朋友圈飘出来，人人都比你好；焦虑、内耗
+  //    第二幕：他站起来想办法，身边一样一样冒出来：换工作、健身（举起手）、旅行（一只箱子）、断舍离、冥想软件（一部手机），一枚钱投进去（年费）；
+  //    这些都暗下去——找错地方了；上面亮起一团光（他的诊断只有一句话：等第一章读到）
+  A.anx2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { heartEmpty } = window.FIG16H;
+    const t0 = AT(s.at), tEr = OPT(AT, s, 'era', t0 + 2.3), tUr = OPT(AT, s, 'unrest', tEr + 1.5), tPh = OPT(AT, s, 'phone', tUr + 1.7), tDn = OPT(AT, s, 'down', tPh + 2.2), tEm = OPT(AT, s, 'empty', tDn + 1.4),
+      tRo = OPT(AT, s, 'roll', tEm + 1.3), tFl = OPT(AT, s, 'flat', tRo + 1.5), tMo = OPT(AT, s, 'moments', tFl + 1.2), tAx = OPT(AT, s, 'anx', tMo + 2.6), tDr = OPT(AT, s, 'drain', tAx + 1.5),
+      tFx = OPT(AT, s, 'fix', tDr + 1), tJb = OPT(AT, s, 'job', tFx + 1.5), tGy = OPT(AT, s, 'gym', tJb + 1.5), tTr = OPT(AT, s, 'trip', tGy + .8), tDc = OPT(AT, s, 'decl', tTr + 1),
+      tAp = OPT(AT, s, 'app', tDc + 1), tFe = OPT(AT, s, 'fee', tAp + 1.4), tNu = OPT(AT, s, 'notuse', tFe + 1.9), tAu = OPT(AT, s, 'aug', tNu + 1.7), tWr = OPT(AT, s, 'wrong', tAu + 1.4),
+      tOn = OPT(AT, s, 'one', tWr + 1.4), END = tOn + 3.5;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：夜里
+    const S1 = mk('g', { opacity: 0 }, svg), sky = nightG(S1, 900, 60); gsap.set(sky, { opacity: 1 });
+    const bed = bedG(S1, 110, 400, GY, 46); gsap.set(bed, { opacity: 1 }); const top = bed._top;
+    const sl = person(S1, { x: 214, y: top, h: 150 }); sl.pose(tl, 0, 'lie', .01); sl.face(tl, 0, 'blank', .01);
+    mk('path', { d: `M200,${top + 4} Q204,${top - 24} 234,${top - 22} L318,${top - 14} Q328,${top - 10} 326,${top + 4} Z`, fill: 'rgba(110,130,175,.5)', stroke: COOLT, 'stroke-width': 2, 'stroke-linejoin': 'round' }, S1);
+    const hd = sl.headAt(), ph = mk('g', { opacity: 0 }, S1), phX = hd[0] + 26, phY = hd[1] - 64;
+    const scr = mk('circle', { cx: phX, cy: phY + 30, r: 46, fill: 'rgba(150,190,255,.16)' }, ph);
+    mk('rect', { x: phX - 13, y: phY - 22, width: 26, height: 44, rx: 5, fill: 'rgba(150,190,255,.45)', stroke: '#cfe0f6', 'stroke-width': 2 }, ph);
+    P(ph, `M${hd[0] + 8},${hd[1] - 8} L${phX - 4},${phY + 18}`, { c: '#e8dcc4', w: 3 });
+    P(S1, `M440,${GY} L440,${GY - 50} M500,${GY} L500,${GY - 50} M432,${GY - 50} L508,${GY - 50}`, { c: '#bfae92', w: 3 }); const ck = clockG(S1, 470, GY - 78, 22); gsap.set(ck, { opacity: 1 });
+    const l01 = L(svg, 470, GY - 120, '01:00', GOLDT, 24), cs = sl.chestAt(), hE = heartEmpty(svg, cs[0], cs[1] - 24, 13), lEm = L(svg, 300, 150, '心是空的', INKT, 24);
+    const cRo = chip(svg, 700, 96, '卷又卷不动', { c: COOLT, s: 22 }), cFl = chip(svg, 700, 146, '躺又躺不平', { c: COOLT, s: 22 });
+    const PO = [[610, 210], [760, 236], [900, 206]].map(([x, y]) => postG(svg, x, y)), lMo = L(svg, 760, 290, '朋友圈里人人都比你好', SOFTT, 20);
+    const cAx = chip(svg, 600, 40, '焦虑', { c: REDT, bc: REDT, s: 22 }), cDr = chip(svg, 740, 40, '内耗', { c: REDT, bc: REDT, s: 22 });
+    // 第二幕：想办法
+    const pp = person(svg, { x: 150, y: GY, h: 156, op: 0 }); pp.face(tl, 0, 'neutral', .01); const lFx = L(svg, 150, 132, '想办法', GOLDT, 24);
+    const cs2 = pp.chestAt(), hE2 = heartEmpty(svg, cs2[0], cs2[1], 12);
+    const IT = [['换工作', 360, 86, IC.case], ['健身', 500, 70], ['旅行', 640, 86], ['断舍离', 780, 70], ['冥想软件', 900, 140]].map(([t, x, y, icon]) => chip(svg, x, y, t, { icon, c: SOFTT, s: 22 }));
+    const suit = mk('g', { opacity: 0 }, svg); mk('rect', { x: 196, y: GY - 44, width: 40, height: 44, rx: 6, fill: 'rgba(160,136,104,.3)', stroke: '#c8b090', 'stroke-width': 2 }, suit); P(suit, `M208,${GY - 44} l0,-8 l16,0 l0,8`, { c: '#c8b090', w: 2 }); suit._o = `216 ${GY - 22}`;
+    const box = mk('g', { opacity: 0 }, svg); mk('rect', { x: 252, y: GY - 40, width: 52, height: 40, rx: 3, fill: 'rgba(205,191,163,.14)', stroke: SOFTT, 'stroke-width': 2 }, box); P(box, `M252,${GY - 40} l-12,-14 M304,${GY - 40} l12,-14`, { c: SOFTT, w: 2 }); box._o = `278 ${GY - 20}`;
+    const app = mk('g', { opacity: 0 }, svg); mk('rect', { x: 880, y: 186, width: 40, height: 70, rx: 7, fill: 'rgba(150,190,255,.14)', stroke: '#cfe0f6', 'stroke-width': 2 }, app);
+    mk('circle', { cx: 900, cy: 221, r: 11, fill: 'none', stroke: '#9fd39a', 'stroke-width': 2 }, app); app._o = '900 221';
+    const cFe = chip(svg, 900, 290, '年费', { icon: IC.coin, c: GOLDT, s: 20 });
+    const lWr = L(svg, 560, 210, '你找错地方了', GOLDT, 30), lt = glowW(svg, 560, 60, 50, { a: .85, rays: 10, op: 1 }); gsap.set(lt.W, { opacity: 0 });
+
+    // 我们在这个时代，不缺不安：睡前刷手机到一点
+    on(tl, S1, tE, .7); twinkle(tl, sky, tE, tFx); on(tl, ph, tEr + .2, .5); sl.face(tl, tEr + .3, 'neutral'); tl.to(scr, { opacity: .5, duration: .4, yoyo: true, repeat: 5 }, tUr);
+    on(tl, l01, tPh + 1.2, .4); sl.face(tl, tPh + .5, 'tired');
+    // 放下的那一秒：心是空的
+    fadeOut(tl, ph, tDn + .3, .5); sl.face(tl, tDn + .6, 'blank'); on(tl, hE, tEm + .1, .4); on(tl, lEm, tEm + .2, .4); pulse(tl, hE, tEm + .5, 1.4, 4, .12);
+    // 工作上卷又卷不动，躺又躺不平
+    POP(tl, cRo, tRo + .5); sl.shakeBody(tl, tRo + .4, 1, .6); POP(tl, cFl, tFl + .1); sl.face(tl, tFl + .2, 'worry'); sl.shakeBody(tl, tFl + .3, .9, .7);
+    // 朋友圈里人人都过得比你好
+    fadeOut(tl, [lEm], tMo, .3); on(tl, ph, tMo + .1, .4); PO.forEach((p, i) => popC(tl, p, tMo + .4 + i * .25)); on(tl, lMo, tMo + 1.4, .4); sl.face(tl, tMo + .8, 'sad');
+    // 我们管这个叫焦虑，叫内耗
+    POP(tl, cAx, tAx + .8); POP(tl, cDr, tDr + .2); sl.sweat(tl, tAx + 1, 1.4);
+    // 然后我们会想办法
+    tl.to([S1, hE, l01, cRo, cFl, ...PO, lMo, cAx, cDr], { opacity: 0, duration: .6 }, tFx - .1);
+    pp.show(tl, tFx + .2, .6); pp.breathe(tl, tFx, END); on(tl, hE2, tFx + .4, .4); on(tl, lFx, tFx + .5, .4); pp.face(tl, tFx + .5, 'look');
+    // 换工作、健身、旅行、断舍离、下一个冥想软件、还充了年费
+    fadeOut(tl, lFx, tJb, .3); POP(tl, IT[0], tJb + .4); pp.face(tl, tJb + .4, 'smile');
+    POP(tl, IT[1], tGy + .05); pp.pose(tl, tGy + .05, 'up', .25); pp.pose(tl, tGy + .4, 'stand', .25);
+    POP(tl, IT[2], tTr + .05); popC(tl, suit, tTr + .1);
+    POP(tl, IT[3], tDc + .2); popC(tl, box, tDc + .25);
+    POP(tl, IT[4], tAp + .5); popC(tl, app, tAp + .6); pp.pose(tl, tAp + .6, 'point', .4); pp.face(tl, tAp + .7, 'content');
+    toss(tl, svg, 190, GY - 110, 900, 220, tFe + .2, .7, 70); POP(tl, cFe, tFe + .5); pp.pose(tl, tFe + 1, 'stand', .4);
+    // 不是说这些没有用，可奥古斯丁会告诉你：你找错地方了
+    pp.face(tl, tNu + .3, 'neutral'); tl.to([...IT, suit, box, app, cFe], { opacity: .22, duration: .8 }, tAu + .2); pulse(tl, hE2, tAu + .6, 1.2, 3, .14);
+    on(tl, lWr, tWr + .3, .5); pp.face(tl, tWr + .4, 'sad');
+    // 他的诊断只有一句话（第一章会读到）：上面亮起一团光
+    fadeOut(tl, [lWr, ...IT, suit, box, app, cFe], tOn + .4, .5); on(tl, lt.W, tOn + .6, 1.2); pp.to(tl, tOn + .8, .6, { head: -12 }); pp.face(tl, tOn + 1, 'look');
+  };
+
+  // ════════ 一面镜子：读着读着，“原来奥古斯丁是这样一个人”掉过来成了“原来我是这样一个人”；我给自己的毛病起的好听名字 ════════
+  // ── 第一幕：左边一个人捧着书读；右边一个画框，框里是奥古斯丁：偷东西、同居、甩锅、骗母亲、嘴上说要改、身体却很诚实（一项项小牌子）；
+  //    画框一翻——框里成了捧着书的他自己：原来我是这样一个人
+  //    第二幕：一排五个罐子，先露出难听的名字（骄傲、嫉妒、控制欲、贪心、躲着神），他一个个贴上好听的金签（坚持原则、追求公平、
+  //    我这是在关心你、正常需要、最近状态不好）；列完了，他笑不出来，心里不安宁，眼前一团雾；最后给罐子一个个扎上丝带：换包装
+  A.mirror2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s);
+    const t0 = AT(s.at), tOd = OPT(AT, s, 'odd', t0 + 1.9), tLk = OPT(AT, s, 'look', tOd + 2.3), tAu = OPT(AT, s, 'aug', tLk + 2), tSt = OPT(AT, s, 'steal', tAu + 2.2), tLv = OPT(AT, s, 'live', tSt + .8),
+      tBl = OPT(AT, s, 'blame', tLv + 1), tLi = OPT(AT, s, 'lie', tBl + .7), tSa = OPT(AT, s, 'say', tLi + .7), tBo = OPT(AT, s, 'body', tSa + 1), tFl = OPT(AT, s, 'flip', tBo + 1.6),
+      tMe = OPT(AT, s, 'me', tFl + 3.2), tLs = OPT(AT, s, 'list', tMe + 2.4), tNm = OPT(AT, s, 'names', tLs + 2.3), tRd = OPT(AT, s, 'read', tNm + 2.9),
+      tP = ['p1', 'p2', 'p3', 'p4', 'p5'].map((k, i) => OPT(AT, s, k, tRd + 2.4 + i * 3.1)), tN = ['n1', 'n2', 'n3', 'n4', 'n5'].map((k, i) => OPT(AT, s, k, tP[i] + 1)),
+      tDo = OPT(AT, s, 'done', tN[4] + 1.3), tNl = OPT(AT, s, 'nolaugh', tDo + 1.3), tPc = OPT(AT, s, 'peace', tNl + 2.6), tBd = OPT(AT, s, 'blind', tPc + 1.9), tWp = OPT(AT, s, 'wrap', tBd + 2.8),
+      END = tWp + 2.8;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：读书的人 + 画框
+    const rd = person(svg, { x: 150, y: GY, h: 156, op: 0 }); rd.face(tl, 0, 'neutral', .01); const bk = bookH(rd.root, .5); rd.hold(bk, 1, 10, -6);
+    const lMi = L(svg, 500, 40, '一面镜子', GOLDT, 28);
+    const FR = frameG(svg, 470, 70, 250, 260), IN1 = mk('g', { opacity: 0 }, svg), IN2 = mk('g', { opacity: 0 }, svg);
+    const fa = person(IN1, { x: 570, y: 322, h: 118 }); fa.face(tl, 0, 'grin', .01); const pr = pearG(IN1, 618, 240, 9);
+    const fw = person(IN1, { x: 660, y: 322, h: 108, dress: true, f: -1, op: 0 }); fw.face(tl, 0, 'neutral', .01);
+    const fm = person(IN2, { x: 600, y: 322, h: 124, f: -1 }); fm.face(tl, 0, 'neutral', .01); const bk2 = bookH(fm.root, .45); fm.hold(bk2, 1, 10, -6); gsap.set(bk2, { opacity: 1 });
+    const CH = [['偷东西', 88], ['同居', 130], ['甩锅', 172], ['骗母亲', 214], ['嘴上说要改', 256], ['身体却很诚实', 298]].map(([t, y]) => chip(svg, 860, y, t, { c: SOFTT, s: 20 }));
+    const hr = rd.headAt(), T1 = bub(svg, 300, 100, 290, hr[0] + 16, hr[1] - 20, '原来奥古斯丁是这样一个人', { s: 20, c: INKT, kind: 'think' }), T2 = bub(svg, 300, 100, 250, hr[0] + 16, hr[1] - 20, '原来我是这样一个人……', { s: 20, c: GOLDT, kind: 'think' });
+    // 第二幕：五个罐子
+    const XJ = [260, 410, 560, 710, 860], JR = XJ.map(x => jar2(svg, x, GY, 128, 100));
+    const BAD = ['骄傲', '嫉妒', '控制欲', '贪心', '躲着神'].map((t, i) => L(svg, XJ[i], GY - 42, t, REDT, 24));
+    const NICE = ['坚持原则', '追求公平', '我这是在关心你', '正常需要', '最近状态不好'].map((t, i) => stickerG(svg, XJ[i], GY - 50, t, 17));
+    const RB = XJ.map(x => ribbonG(svg, x, GY, 128, 100)); NICE.forEach(n => svg.appendChild(n)); const lNm = L(svg, 560, 60, '给自己的毛病起的好听名字', GOLDT, 26), lPk = L(svg, 560, 212, '换包装', GOLDT, 26);
+    const rp = paperH(rd.root, 24, 30); rd.hold(rp, 1, 8, -6);
+    
+    // 再一样是一面镜子；这本书有一个很奇怪的效果
+    rd.show(tl, tE + .1, .6); rd.breathe(tl, tE, END); popC(tl, bk, tE + .3); rd.to(tl, tE + .4, .4, { head: 12 }); on(tl, lMi, t0 + .5, .4); rd.face(tl, tOd + .3, 'look');
+    // 你开始看他：原来奥古斯丁是这样的一个人
+    on(tl, FR, tLk, .6); on(tl, IN1, tLk + .2, .6); rd.to(tl, tLk + .3, .4, { head: 0 }); POP(tl, T1, tAu + .2); rd.face(tl, tAu + .4, 'smile');
+    // 偷东西、同居、甩锅、骗他妈，嘴上说要改，身体却诚实得很
+    POP(tl, CH[0], tSt + .1); popC(tl, pr, tSt + .1); fa.pose(tl, tSt, 'reach', .3);
+    POP(tl, CH[1], tLv + .1); fw.show(tl, tLv, .4); fa.pose(tl, tLv + .1, 'stand', .3);
+    POP(tl, CH[2], tBl + .1); fa.turn(tl, tBl, -1); fa.pose(tl, tBl + .1, 'point', .3);
+    POP(tl, CH[3], tLi + .2); fa.turn(tl, tLi + .1, 1); fa.pose(tl, tLi + .2, 'stand', .3); fw.fade(tl, tLi + .2, 0, .4);
+    POP(tl, CH[4], tSa + .2); fa.pose(tl, tSa + .2, 'up', .3); fa.face(tl, tSa + .2, 'talk');
+    POP(tl, CH[5], tBo + .3); fa.pose(tl, tBo + .4, 'reach', .3); fa.face(tl, tBo + .4, 'grin');
+    // 看着看着，方向就掉过来了：原来我是这样的一个人
+    UNPOP(tl, [T1, ...CH], tFl); tl.to(FR, { scaleX: 0, svgOrigin: '595 200', duration: .45, ease: 'power2.in' }, tFl + .4); tl.to(IN1, { opacity: 0, duration: .3 }, tFl + .5);
+    tl.to(FR, { scaleX: 1, svgOrigin: '595 200', duration: .45, ease: 'power2.out' }, tFl + .85); on(tl, IN2, tFl + 1, .5);
+    rd.face(tl, tFl + 1.4, 'wow'); POP(tl, T2, tMe + .1); rd.face(tl, tMe + .6, 'sad'); fm.face(tl, tMe + .6, 'sad');
+    // 我在读的时候自己列过一个单子：给自己的毛病起的好听名字
+    UNPOP(tl, T2, tLs); tl.to([FR, IN2, lMi], { opacity: 0, duration: .5 }, tLs); tl.set(bk, { opacity: 0 }, tLs + .3); popC(tl, rp, tLs + .4); rd.face(tl, tLs + .4, 'neutral'); rd.walk(tl, tLs + .3, 110, .6, { stride: 30 });
+    JR.forEach((j, i) => popC(tl, j, tLs + .8 + i * .12)); on(tl, lNm, tNm + 1.6, .5);
+    // 骄傲——坚持原则；嫉妒——追求公平；控制欲——我这是在关心你；贪心——正常需要；躲着神——最近状态不好
+    BAD.forEach((b, i) => { on(tl, b, tP[i] + .1, .3); popC(tl, NICE[i], tN[i] + .2); tl.to(b, { opacity: 0, duration: .2 }, tN[i] + .5); rd.pose(tl, tN[i], 'point', .3); rd.pose(tl, tN[i] + .8, 'stand', .3); });
+    rd.face(tl, tN[0] + .3, 'smile');
+    const ch = rd.chestAt(), h2 = rd.headAt(), hJ = heartG(svg, ch[0] + 2, ch[1] + 2, 9, { fill: 'rgba(224,104,90,.5)', c: REDT }), fg = fogG(svg, h2[0], h2[1], 34);
+    // 列完之后，我自己都有点笑不出来
+    fadeOut(tl, lNm, tDo, .4); rd.face(tl, tDo + .2, 'grin'); rd.face(tl, tNl + .4, 'blank');
+    // 难怪我心里不得安宁
+    on(tl, hJ, tPc + .3, .3); pulse(tl, hJ, tPc + .5, 1.4, 5, .16); rd.shakeBody(tl, tPc + .5, .9, .5); rd.face(tl, tPc + .6, 'worry');
+    // 我连自己是什么样子的都没看清
+    on(tl, fg, tBd + .4, .8); fadeOut(tl, hJ, tBd + .6, .5);
+    // 每天给这些东西换包装
+    fadeOut(tl, fg, tWp, .5); RB.forEach((r, i) => popC(tl, r, tWp + .3 + i * .22)); on(tl, lPk, tWp + 1.5, .4); rd.face(tl, tWp + .4, 'neutral');
+  };
+
+  // ════════ 回头看自己的过去：美化 / 不敢碰 / 一地碎片；奥古斯丁当着神的面从头到尾过一遍——神一直都在；当时看是偶然，回头看是带领 ════════
+  // ── 第一幕：一个人回头看：一张镶花边、闪着光的旧照片（美化）；一只捆死的箱子，他别过脸去（不敢碰）；一地碎片，想串也串不起来
+  //    第二幕：上面一团光（当着神的面）；一条路从左画到右，他从头走到尾；光往路上洒下三道（神一直都在）；
+  //    路上三站：岸边的夜里，母亲跪着哭，一条船开走了（当时看：没蒙应允的祷告；回头看：成全了她一直在求的）；
+  //    喝醉的乞丐；讲台上的主教，台下一个人抱着听口才的心态；“当时看是偶然”；一道金线把三站串起来：回头看是带领
+  // 字的深色描边：线条从字后面穿过时，字周围留一圈暗边，不被线条划花
+  const halo = (...els) => els.flat().forEach(el => (el.tagName === 'text' ? [el] : [...el.querySelectorAll('text')]).forEach(e => { e.setAttribute('stroke', 'rgba(8,10,14,.92)'); e.setAttribute('stroke-width', '7'); e.setAttribute('stroke-linejoin', 'round'); e.setAttribute('paint-order', 'stroke'); }));
+  A.back2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { shardsG } = window.FIG17H, { shipG } = window.FIG20H, { seaG, bob } = window.FIG18H, { cupH } = window.FIG22H;
+    const t0 = AT(s.at), tHw = OPT(AT, s, 'how', t0 + 2.6), tPt = OPT(AT, s, 'pretty', tHw + 2.3), tAv = OPT(AT, s, 'avoid', tPt + 2.8), tSh = OPT(AT, s, 'shards', tAv + 3.7), tCt = OPT(AT, s, 'cant', tSh + 3.2),
+      tFa = OPT(AT, s, 'face', tCt + 2.1), tWh = OPT(AT, s, 'whole', tFa + 1.9), tTh = OPT(AT, s, 'there', tWh + 5.2), tSo = OPT(AT, s, 'shore', tTh + 1.7), tUa = OPT(AT, s, 'unans', tSo + 3.1),
+      tSn = OPT(AT, s, 'son', tUa + 4.6), tLa = OPT(AT, s, 'later', tSn + 2.6), tFu = OPT(AT, s, 'full', tLa + 4.4), tBg = OPT(AT, s, 'beg', tFu + 3), tAm = OPT(AT, s, 'amb', tBg + 1.5),
+      tCh = OPT(AT, s, 'chance', tAm + 4.4), tLd = OPT(AT, s, 'lead', tCh + 1.6), END = tLd + 2.6;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：三种看法
+    const pp = person(svg, { x: 680, y: GY, h: 156, op: 0 }); pp.face(tl, 0, 'neutral', .01);
+    const ph = mk('g', { opacity: 0 }, svg); mk('rect', { x: 92, y: 96, width: 116, height: 86, rx: 3, fill: 'rgba(224,150,150,.18)', stroke: '#e0b090', 'stroke-width': 3 }, ph);
+    P(ph, 'M104,170 L132,136 L150,154 L170,128 L196,170', { c: '#e8c8a0', w: 2.2 }); mk('circle', { cx: 180, cy: 116, r: 7, fill: 'rgba(243,211,140,.6)' }, ph); ph._o = '150 139';
+    const lPt = L(svg, 150, 226, '美化', GOLDT, 24);
+    const bx = mk('g', { opacity: 0 }, svg); mk('rect', { x: 266, y: GY - 66, width: 96, height: 66, rx: 4, fill: 'rgba(120,110,100,.3)', stroke: '#a89878', 'stroke-width': 2.4 }, bx);
+    P(bx, `M266,${GY - 66} L362,${GY} M362,${GY - 66} L266,${GY}`, { c: '#8a7c68', w: 4 }); bx._o = `314 ${GY - 33}`; const lAv = L(svg, 314, 250, '不敢碰', SOFTT, 24);
+    const sh = [shardsG(svg, 430, GY), shardsG(svg, 500, GY), shardsG(svg, 560, GY)], lSh = L(svg, 495, 250, '一地碎片', SOFTT, 24);
+    const sLn = P(svg, `M424,${GY - 6} Q460,${GY - 40} 496,${GY - 6} Q530,${GY - 40} 556,${GY - 6}`, { c: SOFTT, w: 2, op: 0, dash: '5 6' }), lCt = L(svg, 495, 196, '串不起来', SOFTT, 22);
+    // 第二幕：路、光、三站
+    const lt = glowW(svg, 500, 56, 48, { a: .85, rays: 10, op: 1 }); gsap.set(lt.W, { opacity: 0 }); const lTh = L(svg, 666, 62, '神一直都在', GOLDT, 24);
+    const road = P(svg, `M60,${GY - 2} L940,${GY - 2}`, { c: GOLDT, w: 3, op: 0 });
+    const beams = [230, 500, 760].map(x => P(svg, `M500,90 L${x},${GY - 130}`, { c: 'rgba(255,236,190,.35)', w: 2, op: 0, dash: '4 8' }));
+    // 第一站：岸边的夜里
+    const st1 = mk('g', { opacity: 0 }, svg), sea = seaG(st1, 250, 340, GY - 36, 2); gsap.set(sea.g, { opacity: 1 });
+    const mo = person(st1, { x: 190, y: GY, h: 104, dress: true }); mo.pose(tl, 0, 'kneelPray', .01); mo.face(tl, 0, 'cry', .01);
+    const ship = shipG(svg, 300, GY - 58, .32);
+    const lSo = L(svg, 230, 226, '岸边哭的那一晚', SOFTT, 20), lUa = L(svg, 230, 194, '当时看：没蒙应允的祷告', SOFTT, 20), lFu = L(svg, 230, 162, '回头看：成全了她一直在求的', GOLDT, 20);
+    // 第二站：喝醉的乞丐；第三站：讲台上的主教
+    const bg = person(svg, { x: 500, y: GY, h: 104, op: 0 }); bg.face(tl, 0, 'happy', .01); const cup = cupH(bg.root); bg.hold(cup, 1, 6, -4); const lBg = L(svg, 500, 226, '喝醉的乞丐', SOFTT, 20);
+    const lec = lecternG(svg, 790, GY), bs = person(svg, { x: 830, y: GY, h: 116, f: -1, mitre: true, op: 0 }); bs.face(tl, 0, 'talk', .01);
+    const yg = person(svg, { x: 720, y: GY, h: 104, op: 0 }); yg.face(tl, 0, 'neutral', .01); const lAm = L(svg, 764, 186, '抱着听口才的心态', SOFTT, 20); halo(lTh, lSo, lUa, lFu, lBg, lAm);
+    const lCh = L(svg, 220, 48, '当时看是偶然', SOFTT, 24), lLd = L(svg, 780, 48, '回头看是带领', GOLDT, 26), qs = [230, 500, 770].map(x => qm(svg, x, 236, 26));
+    const thread = P(svg, `M230,${GY - 40} C330,${GY - 120} 400,${GY - 120} 500,${GY - 40} C600,${GY - 120} 680,${GY - 120} 770,${GY - 40} C800,${GY - 200} 880,${GY - 200} 914,${GY - 76}`, { c: GOLDT, w: 3, op: 0 });
+
+    // 他教人怎么回头看自己的过去
+    pp.show(tl, tE + .1, .6); pp.breathe(tl, tE, END); pp.turn(tl, tHw + .2, -1); pp.face(tl, tHw + .3, 'look');
+    // 要么美化：那时候有多好多好
+    popC(tl, ph, tPt + .2); on(tl, lPt, tPt + .3, .4); sparkle(tl, svg, 150, 139, tPt + .6, { r: 26 }); pp.face(tl, tPt + 1, 'smile');
+    // 要么不敢碰：有些事情不愿意想
+    popC(tl, bx, tAv + .2); on(tl, lAv, tAv + .4, .4); pp.turn(tl, tAv + 1.4, 1); pp.pose(tl, tAv + 1.4, 'open', .4, { a1: 40, e1: 40 }); pp.face(tl, tAv + 1.5, 'worry');
+    // 要么就是一地碎片：这一件那一件，串都串不起来
+    pp.pose(tl, tSh, 'stand', .4); pp.turn(tl, tSh + .1, -1); sh.forEach((x, i) => on(tl, x.g, tSh + .3 + i * .12, .3)); on(tl, lSh, tSh + .9, .4);
+    drawOn(tl, sLn, tCt + .1, .8); on(tl, lCt, tCt + .6, .4); tl.to(sLn, { opacity: 0, duration: .25, yoyo: true, repeat: 3 }, tCt + 1.1); pp.face(tl, tCt + .8, 'sad');
+    // 奥古斯丁是当着神的面，把过去从头到尾过了一遍
+    tl.to([ph, lPt, bx, lAv, ...sh.map(x => x.g), lSh, sLn, lCt], { opacity: 0, duration: .6 }, tFa); on(tl, lt.W, tFa + .8, 1.2);
+    pp.fade(tl, tFa + .1, 0, .5); pp.set(tl, tWh, { x: 60, f: 1 }); pp.fade(tl, tWh + .1, 1, .4);
+    drawOn(tl, road, tWh + .2, 2); pp.walk(tl, tWh + .2, 930, 2.6, { stride: 56 }); pp.face(tl, tWh + .3, 'neutral');
+    // 过完之后，他发现一件事：神一直都在
+    pp.turn(tl, tTh - .9, -1); beams.forEach((b, i) => drawOn(tl, b, tTh + .1 + i * .15, .6)); on(tl, lTh, tTh + .2, .5);
+    // 还记得他妈在岸边哭的那天晚上吗
+    fadeOut(tl, lTh, tSo, .4); on(tl, st1, tSo + .2, .6); bob(tl, sea.ws, tSo, END); tl.to(ship, { opacity: .8, duration: .5 }, tSo + .4); mo.tears(tl, tSo + .8, tLa - tSo); on(tl, lSo, tSo + 1.6, .4);
+    // 当时看那是一个没蒙应允的祷告；一个儿子骗了他的母亲
+    on(tl, lUa, tUa + 1.7, .4); tl.to(ship, { x: 60, opacity: 0, duration: 2.4, ease: 'power1.in' }, tSn + .2);
+    // 十几年后回头看：没有照她当时求的做，是为了成全她一直在求的
+    pp.face(tl, tLa + .3, 'look'); tl.to(lt.W, { scale: 1.1, svgOrigin: '500 56', duration: .7, yoyo: true, repeat: 1 }, tLa + .4); on(tl, lFu, tFu + 1.4, .5); mo.face(tl, tFu + .9, 'content'); sparkle(tl, svg, 200, 290, tFu + 1, { r: 24 });
+    // 那个喝醉的乞丐
+    bg.show(tl, tBg, .5); popC(tl, cup, tBg + .1); bg.breathe(tl, tBg, END); bg.to(tl, tBg + .3, .5, { lean: 6 }); bg.to(tl, tBg + .8, .5, { lean: -4 }); on(tl, lBg, tBg + .6, .4);
+    // 那位抱着听听口才的心态去听的主教
+    on(tl, lec, tAm, .4); bs.show(tl, tAm + .1, .5); yg.show(tl, tAm + .2, .5); bs.breathe(tl, tAm, END); yg.breathe(tl, tAm, END); bs.pose(tl, tAm + .4, 'open', .4); bs.gesture(tl, tAm + .8, 2.4, .5);
+    yg.to(tl, tAm + 1, .5, { head: -8 }); yg.face(tl, tAm + 1.2, 'content'); on(tl, lAm, tAm + 1.6, .4);
+    // 都是这样：当时看是偶然
+    fadeOut(tl, [lSo, lBg, lAm], tCh, .3); on(tl, lCh, tCh + .2, .4); qs.forEach((q, i) => POP(tl, q, tCh + .3 + i * .15));
+    // 回头看是带领
+    UNPOP(tl, qs, tLd); drawOn(tl, thread, tLd, 1); on(tl, lLd, tLd + .2, .5); pp.face(tl, tLd + .6, 'smile'); [230, 500, 770].forEach((x, i) => sparkle(tl, svg, x, GY - 60, tLd + .3 + i * .25, { r: 22 }));
+  };
+
+  // ════════ 马丁·路德的九十五条，第一条：主耶稣说“你们应当悔改”，意思是信徒一生都要悔改；路德是奥古斯丁修会的修士；
+  //          加尔文写《基督教要义》，圣经以外引得最多的就是奥古斯丁；“唯独恩典”不是在书房里推出来的，是这个人用半辈子撞出来的 ════════
+  // ── 第一幕：路德坐在桌前写；右边一张大纸：“九十五条”，“第一条”，一行行：主耶稣说：/“你们应当悔改。”/ 意思是：信徒一生都要悔改；
+  //    他头上一块牌子：奥古斯丁修会的修士
+  //    第二幕：加尔文（有胡子）坐在桌前写一本厚书《基督教要义》；右边一卷卷书（奥古斯丁）里一张张小签飞进那本书：圣经以外引得最多
+  //    第三幕：上面“唯独恩典”；左边一间书房，一个人托着下巴想——打叉；右边一条坑坑洼洼的路，一个人一路撞墙、摔倒、爬起来，走到光那里
+  A.luther2 = function ({ tl, el, AT, s }) {
+    const { svg } = base(el, 400), GY = 350, tE = tEnter(AT, s), { openBookG } = window.FIG17H;
+    const t0 = AT(s.at), tL9 = OPT(AT, s, 'l95', t0 + 1.2), tFi = OPT(AT, s, 'first', tL9 + 3), tLo = OPT(AT, s, 'lord', tFi + 1.9), tRp = OPT(AT, s, 'rep', tLo + 1.4), tMn = OPT(AT, s, 'mean', tRp + 1.6),
+      tLf = OPT(AT, s, 'life', tMn + .6), tMk = OPT(AT, s, 'monk', tLf + 1.9), tFr = OPT(AT, s, 'fr', tMk + 2.4), tCv = OPT(AT, s, 'calv', tFr + 1.7), tCt = OPT(AT, s, 'cite', tCv + 2.8),
+      tAg = OPT(AT, s, 'ago', tCt + 2), tSo = OPT(AT, s, 'sola', tAg + 1.7), tSt = OPT(AT, s, 'study', tSo + 3.3), tCr = OPT(AT, s, 'crash', tSt + 2.8), tOu = OPT(AT, s, 'ours', tCr + 3.3), END = tOu + 4.5;
+    ground(svg, 30, 970, GY, { a: .3 });
+    // 第一幕：路德
+    const S1 = mk('g', {}, svg);
+    const lu = person(S1, { x: 120, y: GY, h: 152, op: 0 }); lu.pose(tl, 0, 'sit', .01, SIT); lu.face(tl, 0, 'neutral', .01);
+    const top = GY - lu.SH - lu.H * .16, ch1 = chair(S1, lu, 120, GY, 1, { op: 0 }), dk1 = desk(S1, 160, 290, top, GY, { op: 0 }); S1.appendChild(lu.outer); const q1 = quillOn(lu);
+    const lLu = L(S1, 150, 104, '马丁·路德', GOLDT, 26), cMk = chip(S1, 170, 150, '奥古斯丁修会的修士', { c: SOFTT, s: 20 });
+    const PN = sheetG(S1, 400, 20, 500, 290), l95 = L(S1, 650, 66, '九十五条', GOLDT, 30), lF1 = L(S1, 650, 112, '第一条', SOFTT, 22);
+    const TH = [['主耶稣说：', 160, INKT, 24], ['“你们应当悔改。”', 206, GOLDT, 28], ['意思是：信徒一生都要悔改', 262, INKT, 24]].map(([t, y, c, z]) => L(S1, 650, y, t, c, z));
+    // 第二幕：加尔文
+    const S2 = mk('g', { opacity: 0 }, svg);
+    const cv = person(S2, { x: 120, y: GY, h: 152, beard: true }); cv.pose(tl, 0, 'sit', .01, SIT); cv.face(tl, 0, 'neutral', .01);
+    const top2 = GY - cv.SH - cv.H * .16; chair(S2, cv, 120, GY, 1, { op: 1 }); desk(S2, 160, 290, top2, GY, { op: 1 }); S2.appendChild(cv.outer); const q2 = quillOn(cv); gsap.set(q2, { opacity: 1 });
+    const lCv = L(S2, 150, 104, '加尔文', GOLDT, 26), ib = openBookG(svg, 500, 200, 1.6), lIb = L(svg, 500, 100, '《基督教要义》', GOLDT, 26);
+    const scr = mk('g', { opacity: 0 }, svg); [0, 1, 2].forEach(i => mk('rect', { x: 800 + i * 12, y: 170 + i * 26, width: 110, height: 22, rx: 10, fill: 'rgba(205,191,163,.16)', stroke: SOFTT, 'stroke-width': 1.8 }, scr));
+    const lAg = L(svg, 866, 140, '奥古斯丁', GOLDT, 26), lCt = L(svg, 500, 300, '圣经以外引得最多', INKT, 24);
+    const tags = Array.from({ length: 8 }, (_, i) => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: 846, y: 196 + (i % 3) * 22, width: 26, height: 14, rx: 3, fill: 'rgba(243,211,140,.5)', stroke: GOLDT, 'stroke-width': 1.2 }, g); return g; });
+    // 第三幕：唯独恩典
+    const lSo = L(svg, 500, 52, '唯独恩典', GOLDT, 34);
+    const S3 = mk('g', { opacity: 0 }, svg), st = person(S3, { x: 110, y: GY, h: 140 }); st.pose(tl, 0, 'sit', .01, SIT); st.face(tl, 0, 'neutral', .01);
+    const top3 = GY - st.SH - st.H * .16; chair(S3, st, 110, GY, 1, { op: 1 }); desk(S3, 148, 268, top3, GY, { op: 1 }); S3.appendChild(st.outer);
+    [0, 1, 2, 3].forEach(i => mk('rect', { x: 200 + (i % 2) * 3, y: top3 - 10 - i * 9, width: 50, height: 8, rx: 2, fill: 'rgba(205,191,163,.2)', stroke: SOFTT, 'stroke-width': 1.3 }, S3));
+    const xSt = crossX(svg, 180, 250, 70);
+    const RD = mk('g', { opacity: 0 }, svg); P(RD, `M380,${GY} L460,${GY - 6} L520,${GY + 2} L600,${GY - 8} L680,${GY} L760,${GY - 6} L840,${GY}`, { c: '#a89878', w: 2.4 });
+    const wl = [[540, 76], [720, 90]].map(([x, h]) => { const g = mk('g', { opacity: 0 }, svg); mk('rect', { x: x - 12, y: GY - h, width: 24, height: h, fill: 'rgb(44,40,36)', stroke: '#a89878', 'stroke-width': 2.2 }, g); return g; });
+    const au = person(svg, { x: 400, y: GY, h: 128, op: 0 }); au.face(tl, 0, 'neutral', .01);
+    const lt = glowW(svg, 900, 200, 44, { a: .85, rays: 10, op: 1 }); gsap.set(lt.W, { opacity: 0 }); const lCr = L(svg, 560, 116, '用半辈子撞出来的', INKT, 24);
+    const bump = (t, x) => { au.face(tl, t, 'wow'); au.shakeBody(tl, t, .5, .8); sparkle(tl, svg, x, GY - 90, t, { r: 18 }); };
+
+    // 再多说一句：马丁·路德的九十五条
+    on(tl, [ch1, dk1], tE, .5); lu.show(tl, tE + .1, .5); lu.breathe(tl, tE, tCv); on(tl, lLu, tL9 + .2, .4); tl.set(q1, { opacity: 1 }, tL9 + .4); scribble(tl, lu, tL9 + .5, tMk - tL9);
+    on(tl, PN, tL9 + .6, .5); on(tl, l95, tL9 + 1.3, .4);
+    // 第一条：主耶稣说“你们应当悔改”，意思是信徒一生都要悔改
+    on(tl, lF1, tFi + .2, .4); on(tl, TH[0], tLo + .1, .4); on(tl, TH[1], tRp + .1, .5); on(tl, TH[2], tLf + .1, .5); sparkle(tl, svg, 650, 206, tRp + .5, { r: 30 });
+    // 路德自己就是奥古斯丁修会出来的修士
+    lu.face(tl, tMk + .2, 'content'); lu.to(tl, tMk + .2, .4, { head: -8 }); tl.to(PN, { opacity: .4, duration: .5 }, tMk + .3); POP(tl, cMk, tFr + .9);
+    // 加尔文写《基督教要义》
+    fadeOut(tl, S1, tCv - .2, .5); on(tl, S2, tCv, .5); cv.breathe(tl, tCv, tSo); on(tl, lCv, tCv + .3, .4); scribble(tl, cv, tCv + .4, tSo - tCv - .6); POP(tl, ib, tCv + .8); on(tl, lIb, tCv + 1.2, .4);
+    // 圣经以外引用最多的人，就是奥古斯丁
+    popC(tl, scr, tCt + .2); tags.forEach((g, i) => { const t = tCt + .5 + i * .3; tl.set(g, { opacity: 1 }, t); tl.to(g, { x: -400 + (i % 4) * 28, y: (i % 2) * 14 - 30, duration: .6, ease: 'power2.inOut' }, t); tl.to(g, { opacity: .6, duration: .3 }, t + .5); });
+    on(tl, lCt, tCt + 1.6, .4); on(tl, lAg, tAg + .3, .4); cv.face(tl, tAg + .3, 'smile');
+    // 我们今天说“唯独恩典”这四个字
+    tl.to([S2, ib, lIb, scr, ...tags, lAg, lCt], { opacity: 0, duration: .6 }, tSo - .1); on(tl, lSo, tSo + 1.2, .6); sparkle(tl, svg, 500, 52, tSo + 1.4, { r: 40 });
+    // 不是在谁的书房里推出来的
+    on(tl, S3, tSt, .5); st.breathe(tl, tSt, END); st.pose(tl, tSt + .4, 'think', .5); st.face(tl, tSt + .5, 'look'); drawX(tl, xSt, tSt + 1.8);
+    // 正是这个人用半辈子撞出来的
+    on(tl, [RD, ...wl], tCr, .5); au.show(tl, tCr + .1, .4); au.breathe(tl, tCr, END); on(tl, lt.W, tCr + .3, .8); on(tl, lCr, tCr + 1.5, .4);
+    const over = (t, x1) => { au.to(tl, t, .3, { y: GY - 92 }, 'power2.out'); au.to(tl, t, .6, { x: x1 }, 'none'); au.to(tl, t + .3, .3, { y: GY }, 'power2.in'); };
+    au.walk(tl, tCr + .2, 518, .9, { stride: 40 }); bump(tCr + 1.1, 536); au.pose(tl, tCr + 1.5, 'kneel', .4); au.face(tl, tCr + 1.6, 'sad'); au.pose(tl, tCr + 2.1, 'stand', .4); au.face(tl, tCr + 2.3, 'neutral');
+    over(tCr + 2.5, 580); au.walk(tl, tCr + 3.2, 698, .8, { stride: 40 }); bump(tCr + 4, 716); au.pose(tl, tCr + 4.4, 'kneel', .4); au.face(tl, tCr + 4.5, 'sad');
+    au.pose(tl, tCr + 5, 'stand', .4); au.face(tl, tCr + 5.2, 'neutral'); over(tCr + 5.4, 760); au.walk(tl, tCr + 6.1, 870, 1, { stride: 44 });
+    au.face(tl, tCr + 7, 'content'); au.pose(tl, tCr + 7.2, 'up', .5); sparkle(tl, svg, 900, 200, tCr + 7.3, { r: 34 });
+    // 所以读这本书，也是在看我们自己所信的，是从哪儿来的
+    tl.to(lt.W, { scale: 1.15, svgOrigin: '900 200', duration: .8, yoyo: true, repeat: 1 }, tOu + .5);
+  };
 })();
