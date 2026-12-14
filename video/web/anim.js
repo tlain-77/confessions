@@ -1058,7 +1058,7 @@
       const glowC = mk('ellipse', { cx: bx + 102, cy: by + 128, rx: 110, ry: 90, fill: grad(defs, 'rg' + uid, 'radialGradient', { cx: bx + 102, cy: by + 128, r: 110 }, [[0, '#ffe6a6', 0.35], [1, GOLD, 0]]), opacity: 0 }, svg);
       const lsig = text(svg, 250, 430, '电台一直在播', { s: 32, c: '#e2d6bd', font: 'LXGW WenKai', wt: 400 });
       const lsta = text(svg, bx + bw / 2, by + bh + 60, '没调准：只能听到沙沙的杂音', { s: 30, c: '#cdbfa3', font: 'LXGW WenKai', wt: 400 });
-      const ltun = text(svg, bx + bw / 2, by + bh + 60, '调准了：听见了', { s: 32, c: GOLD });
+      const ltun = text(svg, bx + bw / 2, by + bh + 60, s.tuneTxt || '调准了：听见了', { s: 32, c: GOLD });
       const t0 = AT(s.at); DRAW(tl, tower, t0, 1.0); DRAW(tl, box, t0 + 0.3, 1.2); DRAW(tl, grille, t0 + 0.8, 1.0); DRAW(tl, scale, t0 + 0.9, 0.8);
       tl.to([ptr, mark], { opacity: 1, duration: 0.5 }, t0 + 1.4);
       const tsg = s.signal !== undefined ? AT(s.signal) : t0 + 1.2;
