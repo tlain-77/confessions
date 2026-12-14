@@ -628,7 +628,7 @@
     const son = person(svg, { x: 930, y: GY, h: 150, op: 0, f: -1 }); son.face(tl, 0, 'sad', .01); son.pose(tl, 0, 'bow', .01, { lean: 14, head: 16 });
     const look = P(svg, `M214,${GY - 60} L780,${GY - 90}`, { c: 'rgba(255,226,160,.6)', w: 2, dash: '4 8', op: 0 });
     on(tl, [hs.g, road], tE - .3, .6); on(tl, lt, tE - .3, .8); son.show(tl, tE - .2); son.breathe(tl, tE, END);
-    son.walk(tl, tE, 790, Math.max(1.5, tRa + .6 - tE), { stride: .4 });
+    son.walk(tl, tE, 790, Math.max(1.5, tRa + .6 - tE), { stride: 40 });
     tl.to(lt, { scale: 1.25, svgOrigin: `160 ${GY - 46}`, duration: .6 }, tSa); drawOn(tl, look, tSa + .2, .8);
     hearts(tl, svg, 160, GY - 100, tMe + .1, 3); tl.to(lt, { scale: 1.12, svgOrigin: `160 ${GY - 46}`, duration: .4, yoyo: true, repeat: 3 }, tMe + .3);
     fadeOut(tl, look, tRa, .3); tl.to(ltW, { x: 626, y: -14, duration: 1.2, ease: 'power2.inOut' }, tRa); tl.to(lt, { scale: 2.1, svgOrigin: `160 ${GY - 46}`, duration: .8, ease: 'sine.out' }, tRa + 1.1);
