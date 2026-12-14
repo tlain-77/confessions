@@ -1,5 +1,6 @@
 // 本人录制：讲稿以外、自己加的话，用一张“旁白卡”盖在原来的画面上；也可以带一幅画。
 // 用法：window.ASIDES = tl => makeAsides(tl, DATA, [ {a, b, k, lines:[{t, at, cls}], cols:[...], foot, img:{src, fit, side, kb, cap, pos}, html, fx(tl, sec)} ])
+//   anim: '动画名', s: {at, 各步的时刻…}, w: 宽（默认 1120）, top：火柴人例子动画放在卡片中间（时刻可以写录音里的一句话）
 //   img.fit = 'cover'：整幅画铺满，慢推镜头，文字放在 side 一侧（'l' / 'r' / 'c'）
 //   img.fit = 'frame'：画装在金框里，放在 side 一侧，文字在另一侧
 // makeBackdrops(tl, [{a, b, src, o, pos, kb}])：画淡淡地衬在原画面后面，不挡原来的动画
@@ -107,6 +108,16 @@
       sec.querySelectorAll('.ax-col').forEach((c, i) => { tl.set(c, { opacity: 0 }, 0); tl.fromTo(c, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', immediateRender: false }, a.cols[i].at - 0.5); });
       if (a.foot) IN(sec.querySelector('.ax-foot'), a.foot.at - 0.15, { d: 0.9, y: 16 });
       if (a.fx) a.fx(tl, sec, { IN, dust, sweep, kenburns });
+      if (a.anim) {   // 火柴人例子动画（anim.js、fig*.js）：卡片中间放一张动画，各步等录音里说到那句话再动
+        sec.classList.add('has-an');
+        const box = document.createElement('div'); box.className = 'ax-an'; if (a.top !== undefined) box.style.top = a.top + 'px';
+        const d = document.createElement('div'); box.appendChild(d); sec.appendChild(box);
+        const AT = x => typeof x === 'number' ? x : Array.isArray(x) ? window.atP(D, x[0], x[1]) : x && typeof x === 'object' ? window.atP(D, x.p, x.n || 0) + (x.d || 0) : window.atP(D, x);
+        const s = Object.assign({ at: a.a + 0.3 }, a.s || {});
+        const rep = window.ANIM_BUILD(a.anim, d, s, AT); d.style.setProperty('--aw', (a.w || 1120) + 'px');
+        const t1 = s.enter !== undefined ? Math.min(AT(s.at), AT(s.enter)) : AT(s.at);
+        tl.set(d, { opacity: 0 }, 0); IN(d, Math.max(a.a + 0.05, t1 - 0.4), { y: 8, d: 0.9, blur: 2 }); rep(tl);
+      }
       tl.to(sec, { autoAlpha: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power2.in' }, B - 0.45);
     }
   };
