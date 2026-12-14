@@ -36,21 +36,28 @@
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   (async () => {
     for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'fig16.js', 'fig17.js', 'fig18.js', 'fig19.js', 'fig20.js', 'fig21.js', 'fig22.js', 'fig22b.js', 'fig22c.js', 'ill.js']) await load(f);
-    const pn = (PG.match(/^self(\d+)$/) || [])[1]; if (pn && +pn <= 8) { if (+pn === 8) await load('fig7.js'); await load('fig' + pn + '.js').catch(() => {}); }   // 前几讲重做的火柴人（fig4.js …）
-    await load(PG + '_lec.js');   // fig11.js：第九讲起的动画
+    const pn = (PG.match(/^self(\d+)/) || [])[1]; if (pn && +pn <= 8) { await load('fig7.js'); if (+pn === 2) await load('fig3.js'); if (+pn !== 7) await load('fig' + pn + '.js').catch(() => {}); }   // 前几讲重做的火柴人（fig1.js …）
+    // 场景表（第四讲起：selfN_lec.js）；没有场景表的老页面（self1、self2a、self3 …）从旁白卡（selfN_ax.js 里的 makeAsides）里找
+    let AXL = null;
+    try { await load(PG + '_lec.js'); } catch (e) {
+      window.makeAsides = (tl, D, list) => { AXL = (AXL || []).concat(list); }; window.syncText = window.makeFx = () => {};
+      window.SHOT_CAPS = new Proxy({}, { get: () => '' }); window.FOCUS = new Proxy({}, { get: () => [0, 0, 0, []] });
+      await load(PG + '_ax.js'); window.ASIDES({});
+    }
     await window.ILL_LOAD(); await document.fonts.ready;
     const D = window.EPD || window.EP; const P = (p, n = 0) => atP(D, p, n);
     const AT = a => typeof a === 'number' ? a : Array.isArray(a) ? P(a[0], a[1]) : a && typeof a === 'object' ? P(a.p, a.n || 0) + (a.d || 0) : P(a);
     const name = Q.get('anim'), nth = +(Q.get('n') || 0);
     let k = 0, it = null, sc = null, si = -1;
     if (Q.get('demo')) { it = { anim: name, at: 0.5, w: +(Q.get('w') || 1150) }; sc = { at: 0 }; }   // 试姿势用：不在场景表里，时刻直接是秒
+    else if (AXL) { const c = AXL.filter(x => x.anim === name)[nth]; if (c) { it = Object.assign({ at: c.a + 0.3 }, c.s || {}, { anim: name, w: c.w || 1120 }); sc = { at: c.a, b: c.b }; } }
     else LEC.forEach((S, i) => (S.items || []).forEach(x => { if (x.anim === name) { if (k === nth) { it = x; sc = S; si = i; } k++; } }));
     if (!it) throw new Error('场景表里没有这个动画：' + name);
     if (Q.get('bg')) document.getElementById('bgimg').style.backgroundImage = `url(img/${Q.get('bg')}.jpg)`;
     const el = document.getElementById('a');
     const replay = window.ANIM_BUILD(name, el, it, AT); if (it.w) el.style.setProperty('--aw', it.w + 'px');
     const tl = gsap.timeline({ paused: true }); replay(tl);
-    const t0 = AT(sc.at), t1 = Q.get('demo') ? +(Q.get('dur') || 12) : si + 1 < LEC.length ? AT(LEC[si + 1].at) : D.total;
+    const t0 = AT(sc.at), t1 = Q.get('demo') ? +(Q.get('dur') || 12) : sc.b !== undefined ? sc.b : si + 1 < LEC.length ? AT(LEC[si + 1].at) : D.total;
     for (let t = 0; t <= t1 + .05; t += 1 / 30) tl.time(t, true);
     tl.time(0, true);
     window.RANGE = [t0, t1];
