@@ -45,7 +45,7 @@
       await load(PG + '_ax.js'); window.ASIDES({});
     }
     await window.ILL_LOAD(); await document.fonts.ready;
-    const D = window.EPD || window.EP; const P = (p, n = 0) => atP(D, p, n);
+    const D = window.EPD || window.EP || window.EP2; const P = (p, n = 0) => atP(D, p, n);
     const AT = a => typeof a === 'number' ? a : Array.isArray(a) ? P(a[0], a[1]) : a && typeof a === 'object' ? P(a.p, a.n || 0) + (a.d || 0) : P(a);
     const name = Q.get('anim'), nth = +(Q.get('n') || 0);
     let k = 0, it = null, sc = null, si = -1;
