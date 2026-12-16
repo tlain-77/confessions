@@ -36,7 +36,7 @@
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   (async () => {
     for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'fig16.js', 'fig17.js', 'fig18.js', 'fig19.js', 'fig20.js', 'fig21.js', 'fig22.js', 'fig22b.js', 'fig22c.js', 'ill.js']) await load(f);
-    const pn = (PG.match(/^self(\d+)/) || [])[1]; if (pn && +pn <= 8) { await load('fig7.js'); if (+pn === 2) await load('fig3.js'); if (+pn !== 7) await load('fig' + pn + '.js').catch(() => {}); }   // 前几讲重做的火柴人（fig1.js …）
+    const pn = (PG.match(/^self(\d+)/) || [])[1]; if (pn && +pn <= 8) { await load('fig7.js'); if (+pn === 2) await load('fig3.js'); if (+pn !== 7) await load('fig' + pn + '.js').catch(() => {}); if (+pn === 1) await load('fig1b.js'); }   // 前几讲重做的火柴人（fig1.js …）
     // 场景表（第四讲起：selfN_lec.js）；没有场景表的老页面（self1、self2a、self3 …）从旁白卡（selfN_ax.js 里的 makeAsides）里找
     let AXL = null;
     try { await load(PG + '_lec.js'); } catch (e) {
@@ -61,8 +61,9 @@
     for (let t = 0; t <= t1 + .05; t += 1 / 30) tl.time(t, true);
     tl.time(0, true);
     window.RANGE = [t0, t1];
+    const CUES = D.cues || (D.subs || []).map(c => ({ start: c.s, end: c.e, sub: c.t }));   // 老页面（self1）的数据只有 subs
     window.seek = t => { tl.time(t, false); document.getElementById('tc').textContent = t.toFixed(2);
-      const c = D.cues.find(c => c.start <= t && t < c.end + .25); document.getElementById('sub').textContent = c ? c.sub : ''; };
+      const c = CUES.find(c => c.start <= t && t < c.end + .25); document.getElementById('sub').textContent = c ? c.sub : ''; };
     window.READY = true;
   })().catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f88;font-size:22px;position:absolute;top:60px;left:20px">${e.stack}</pre>`); console.error(e); });
 </script>
