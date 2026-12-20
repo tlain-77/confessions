@@ -22,3 +22,4 @@ rec/fix*/*_t[0-9][0-9].wav
 # 单声道原始录音（可由 rec/selfN/src.mp3 重新生成）
 rec/part1[4-9].wav
 rec/part2[0-9].wav
+rec/part3[0-9].wav
