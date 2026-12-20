@@ -74,7 +74,7 @@
   const shopG = (par, x, gy, w, h, t, c = SOFT) => { const g = mk('g', { opacity: 0 }, par), n = [...t].length, sz = Math.min(20, (w - 18) / n);
     mk('rect', { x: x - w / 2, y: gy - h, width: w, height: h, rx: 3, fill: 'rgba(30,28,36,.6)', stroke: c, 'stroke-width': 2.2 }, g);
     mk('rect', { x: x - w * .2, y: gy - h * .52, width: w * .4, height: h * .52, fill: 'rgba(14,13,16,.75)', stroke: c, 'stroke-width': 1.8 }, g);
-    mk('rect', { x: x - w / 2 + 6, y: gy - h + 8, width: w - 12, height: sz + 14, rx: 3, fill: 'rgba(110,30,26,.85)', stroke: GOLD, 'stroke-width': 1.6 }, g); text(g, x, gy - h + 15 + sz * .86, t, { s: sz, c: '#ffe2a0' }); return g; };
+    mk('rect', { x: x - w / 2 + 6, y: gy - h + 8, width: w - 12, height: sz + 14, rx: 3, fill: 'rgba(110,30,26,.85)', stroke: GOLD, 'stroke-width': 1.6 }, g); g._t = text(g, x, gy - h + 15 + sz * .86, t, { s: sz, c: '#ffe2a0' }); return g; };
   // 台阶（左下角 (x0, gy)，n 级）
   const stairsG = (par, x0, gy, n = 5, sw = 44, sh = 30, c = SOFT) => { let d = `M${x0},${gy}`; for (let i = 0; i < n; i++) d += ` l0,${-sh} l${sw},0`; const g = mk('g', { opacity: 0 }, par); P(g, d + ` l0,${n * sh}`, { c, w: 2.6 }); return g; };
   // 地球（中心 (x, y)）
@@ -99,7 +99,7 @@
     const bk = openBookG(svg, 460, 250, 1.6), bt = boltP(svg, 470, 140, 1.5, BOLTC, 3.4), l2 = L(svg, 460, 310, '课本', LIGHT, 18);
     const pp = person(svg, { x: 600, y: PY, h: 110, op: 0, hair: true }); pp.face(tl, 0, 'neutral', .01); const tg = tagG(svg, 590, 156, '借口', BADL);
     const hm = scrollT(svg, 830, 130, '荷马', { s: 20 }), sn = cardT(svg, 830, 240, '罪恶', REDC, 30), sg = cardT(svg, 830, 240, '罪恶', '#8a8478', 30), l3 = L(svg, 830, 320, '不再成为罪恶', SOFT, 18);
-    pans.forEach((p, i) => on(tl, p, tE - .4 + i * .1, .5)); SHOW(tl, lT, t0 + .2); on(tl, rv.g, tE - .2, .5); rv.flow(tl, tE, tZ); popIn(tl, bk, tE, .5); popIn(tl, hm, tE + .1, .5);
+    pans.forEach((p, i) => on(tl, p, tE - .4 + i * .1, .5)); SHOW(tl, lT, t0 + .2); on(tl, rv.g, tE - .2, .5); rv.flow(tl, tE, tZ); popIn(tl, bk, tE, .5);
     // 奥古斯丁喊：“人世间习俗的洪流真可怕！”
     SHOW(tl, l1, tCr); tl.to(rv.ws, { y: -8, duration: .45, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tCr + .2);
     // 当时的课本里，众神之王优庇特又打雷、又犯奸淫
@@ -107,9 +107,9 @@
     // 人犯罪的时候，就有了借口
     pp.show(tl, tEx - .5); pp.breathe(tl, tEx, tZ); popIn(tl, tg, tEx, .45); pp.face(tl, tEx + .3, 'grin'); pp.pose(tl, tEx + .3, 'shrug', .5);
     // 荷马把神写成无恶不作的人
-    popIn(tl, sn, tHo + .4, .45);
+    popIn(tl, hm, tHo, .5);
     // 使罪恶不再成为罪恶
-    tl.set(sg, { opacity: 0 }, 0); tl.to(sn, { opacity: 0, duration: 1.2 }, tSi + .2); tl.to(sg, { opacity: .8, duration: 1.2 }, tSi + .2); SHOW(tl, l3, tSi + .3);
+    tl.set(sg, { opacity: 0 }, 0); popIn(tl, sn, tSi + .3, .4); tl.to(sn, { opacity: 0, duration: 1.2 }, tSi + 1.0); tl.to(sg, { opacity: .8, duration: 1.2 }, tSi + 1.0); SHOW(tl, l3, tSi + .85);
   };
 
   // ── 今天的问题：右边一条暗红的洪流；先是“这股洪流有多可怕？”；然后岸上一个孩子，身后出现一个看不清的大人（灰影）——“是谁？”；
@@ -152,7 +152,7 @@
     // 前一层，他问：是谁把孩子丢进这河里？是大人，还交了学费，还当成一件大事来办
     SHOW(tl, h1, tWh); kd.face(tl, tWh + .3, 'worry'); SHOW(tl, lA, tAd); da.to(tl, tAd + .1, .4, { head: -8 });
     da.pose(tl, tFe, 'give', .4); cs.forEach((c, i) => { on(tl, c, tFe + i * .12, .2); tl.to(c, { x: 60, y: 70, opacity: 0, duration: .7, ease: 'power1.in' }, tFe + .4 + i * .12); });
-    popIn(tl, sl, tBg, .45); tl.to(sl, { rotation: -8, svgOrigin: '236 160', duration: .3 }, tBg + .1); kd.to(tl, tBg + .5, .6, { x: 240 }, 'power1.inOut');
+    popIn(tl, sl, tBg + 1.3, .45); tl.to(sl, { rotation: -8, svgOrigin: '236 160', duration: .3 }, tBg + 1.4); kd.to(tl, tBg + .5, .6, { x: 240 }, 'power1.inOut');
     // 后一层，他是把两样东西分开：有罪的不是杯子，是杯子里的酒
     SHOW(tl, h2, tSp); SHOW(tl, ok, tCu); sparkle(tl, svg, 500, 190, tCu + .2, { r: 26, c: '#ffe9b0' });
     on(tl, gb.wine, tWi, .7); SHOW(tl, bad, tWi + .2); POP(tl, xx, tWi + .5);
@@ -361,11 +361,11 @@
     pa.show(tl, tFe - .4); pa.breathe(tl, tFe, tZ); pa.pose(tl, tFe + .1, 'give', .4); cs.forEach((c, i) => { tl.set(c, { x: 260, y: GY - 92 - i * 7 }, tFe); on(tl, c, tFe + .2 + i * .12, .15); tl.to(c, { x: 410, y: GY - 150 - i * 7, duration: .8 }, tFe + .35 + i * .12); tl.to(c, { opacity: 0, duration: .2 }, tFe + 1.3); });
     tc.face(tl, tFe + .8, 'smile');
     // 国家还会另外给他们发薪水
-    popIn(tl, lw, tSa - .3, .45); SHOW(tl, lSa, tSa); cs2.forEach((c, i) => { tl.set(c, { x: 830, y: 150 + i * 4 }, tSa); on(tl, c, tSa + .2 + i * .14, .15); tl.to(c, { x: 450, y: 200 + i * 6, duration: 1, ease: 'power1.inOut' }, tSa + .3 + i * .14); tl.to(c, { opacity: 0, duration: .2 }, tSa + 1.5); });
+    SHOW(tl, lSa, tSa); cs2.forEach((c, i) => { tl.set(c, { x: 830, y: 150 + i * 4 }, tSa); on(tl, c, tSa + .2 + i * .14, .15); tl.to(c, { x: 450, y: 200 + i * 6, duration: 1, ease: 'power1.inOut' }, tSa + .3 + i * .14); tl.to(c, { opacity: 0, duration: .2 }, tSa + 1.5); });
     // 这是写进法律里的
-    tl.to(lw, { scale: 1.12, svgOrigin: lw._o, duration: .3, yoyo: true, repeat: 1 }, tLa);
+    popIn(tl, lw, tLa + .8, .45); tl.to(lw, { scale: 1.12, svgOrigin: lw._o, duration: .3, yoyo: true, repeat: 1 }, tLa + 1.3);
     // 也就是说：整个社会，都在替这件事做担保
-    SHOW(tl, lSo, tSo); tl.to([lO, lB, lP], { opacity: 0, duration: .5 }, tSo); POP(tl, sl, tSe, .5); tl.to(sl, { rotation: -6, svgOrigin: sl._o, duration: .25 }, tSe + .1);
+    SHOW(tl, lSo, tSo); tl.to([lO, lB, lP], { opacity: 0, duration: .5 }, tSo); POP(tl, sl, tSe + 1.3, .5); tl.to(sl, { rotation: -6, svgOrigin: sl._o, duration: .25 }, tSe + 1.4);
   };
 
   // ── 香烟广告：墙上一张海报，画着一位穿白大褂的医生，手里一支冒烟的香烟，海报上写着那句广告词；
@@ -528,7 +528,7 @@
     const { svg } = base(el, 420), GY = 370, tE = tEnter(AT, s);
     const t0 = AT(s.at), tMa = OPT(AT, s, 'mall', t0 + 2.4), tSa = OPT(AT, s, 'sale', tMa + 1.4), tFr = OPT(AT, s, 'friend', tSa + 1.6), tCa = OPT(AT, s, 'cant', tFr + 1.2), tMo = OPT(AT, s, 'mouth', tCa + 2.4), tHe = OPT(AT, s, 'heart', tMo + 1.4), tZ = tHe + 8;
     ground(svg, 40, 960, GY, { a: .3 });
-    const shops = [160, 360, 560, 760].map((x, i) => shopG(svg, x + 40, GY - 90, 170, 150, i % 2 ? '打折' : '大减价', SOFT));
+    const shops = [160, 360, 560, 760].map((x, i) => shopG(svg, x + 40, GY - 90, 170, 150, '打折', SOFT)); shops.forEach(g => tl.set(g._t, { opacity: 0 }, 0));
     const hs = [[120, 100, 1], [500, 80, 1], [880, 100, -1]].map(([x, y, f]) => hornG(svg, x, y, f, GOLD));
     const sb = [[220, 60], [600, 50], [800, 160]].map(([x, y]) => bubble(svg, x, y, 110, 46, x - 30, y + 46, { c: BADL, t: '打折！', s: 20 }));
     const a = person(svg, { x: 400, y: GY, h: 146, op: 0, hair: true }), b = person(svg, { x: 520, y: GY, h: 150, op: 0, hair: true, f: -1 }); [a, b].forEach(p => p.face(tl, 0, 'neutral', .01));
@@ -540,7 +540,7 @@
     // 浪声太大的时候，别的声音就听不见了；就好像走在热闹的商场里
     a.walk(tl, tMa - .4, 430, 1, { ease: 'none' }); b.walk(tl, tMa - .4, 540, 1, { ease: 'none' });
     // 到处都有喇叭在喊打折
-    hs.forEach((h, i) => popIn(tl, h, tSa - .2 + i * .15, .4)); sb.forEach((g, i) => { POP(tl, g, tSa + i * .3); tl.to(g, { scale: 1.1, svgOrigin: g._o, duration: .25, yoyo: true, repeat: 5 }, tSa + .6 + i * .3); });
+    hs.forEach((h, i) => popIn(tl, h, tSa - .2 + i * .15, .4)); sb.forEach((g, i) => { POP(tl, g, tSa + 1.25 + i * .25); tl.to(g, { scale: 1.1, svgOrigin: g._o, duration: .25, yoyo: true, repeat: 5 }, tSa + 1.8 + i * .25); }); shops.forEach((g, i) => tl.to(g._t, { opacity: 1, duration: .4 }, tSa + 1.3 + i * .1));
     // 身边的人跟你说话，你都听不清
     a.turn(tl, tFr - .2, 1); a.talk(tl, tFr, 2); POP(tl, tb, tFr + .2); b.to(tl, tCa, .4, { head: 14, lean: -8 }); b.face(tl, tCa + .1, 'worry'); POP(tl, qm, tCa + .3);
     // 孩子要的，不是一张会说话的嘴，更是要一颗能听见神说话的心
