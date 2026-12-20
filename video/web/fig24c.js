@@ -312,7 +312,7 @@
   //    他身边一块“罪”的牌子，换成一块金色的“好听的名字”
   A.proud22 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
-    const t0 = AT(s.at), tBd = OPT(AT, s, 'bad', t0 + 2.4), tNs = OPT(AT, s, 'notsin', tBd + 2.4), tUn = OPT(AT, s, 'uneasy', tNs + 1.6), tLe = OPT(AT, s, 'learn', tUn + 3.4), tNm = OPT(AT, s, 'name', tLe + 1.6);
+    const t0 = AT(s.at), tHo = OPT(AT, s, 'homer', t0 + 1.8), tBd = OPT(AT, s, 'bad', tHo + 1), tNs = OPT(AT, s, 'notsin', tBd + 2.4), tUn = OPT(AT, s, 'uneasy', tNs + 1.6), tLe = OPT(AT, s, 'learn', tUn + 3.4), tNm = OPT(AT, s, 'name', tLe + 1.6);
     ground(svg, 380, 960, GY, { a: .3 });
     const bk = G0(svg, 220, 180); gsap.set(openBookG(bk, 220, 180, 2.4), { opacity: 1 }); const lH = L(svg, 220, 92, '荷马', LIGHT, 22);
     const bolt = boltP(svg, 190, 146, .9, BOLTC, 3), bh = brokenHeart(svg, 250, 168, 12), cn = coinG(svg, 252, 204, 9);
@@ -322,7 +322,7 @@
     const ch = held(mk('g', { opacity: 0 }, me.root)); mk('circle', { cx: 0, cy: -4, r: 8, fill: rgba(GOLD, .45), stroke: '#f3d38c', 'stroke-width': 1.8 }, ch); me.hold(ch, 1, 0, 0);
     const ex = bang(svg, 640, 200, REDC, 44), lU = L(svg, 640, 410, '本来心里就会不安', LIGHT, 20), bL = bubble(svg, 470, 120, 220, 50, 600, 212, { c: GOLD, t: '学天上的神', s: 20, kind: 'think' });
     const tS = tagG(svg, 790, 140, '罪', BADL), tN = tagG(svg, 790, 140, '好听的名字', GOLD), lM = L(svg, 640, 410, '罪换了一个好听的名字', GOLD, 22);
-    on(tl, bk, tE - .4, .6); SHOW(tl, lH, tE - .2); on(tl, dk, tE - .3, .5); on(tl, pile, tE - .2, .4); me.show(tl, tE - .3); me.breathe(tl, tE, tNm + 8);
+    on(tl, bk, tE - .4, .6); SHOW(tl, lH, tHo); on(tl, dk, tE - .3, .5); on(tl, pile, tE - .2, .4); me.show(tl, tE - .3); me.breathe(tl, tE, tNm + 8);
     // 他是把神写成了什么坏事都做的人
     on(tl, bolt, tBd, .3); on(tl, bh.h, tBd + .4, .3); on(tl, bh.crack, tBd + .6, .3); popIn(tl, cn, tBd + .8, .3);
     // 结果是什么？使罪恶不成为罪恶
@@ -419,7 +419,7 @@
     const lt = LT(svg, 160, 110, 44, 14), mr = mirrorG(svg, 470, GY, 130, 210), ref = glow(mr.inner, 470, mr.cy - 10, 70, { a: .9 });
     const au = glow(svg, 720, GY - 80, 100, { a: .75 }), me = person(svg, { x: 720, y: GY, h: 150, op: 0, hair: true, f: -1 }); me.face(tl, 0, 'neutral', .01);
     const ray = rayP(svg, 196, 124, 420, mr.cy - 30, 4, .45), ray2 = rayP(svg, 520, mr.cy - 10, 690, GY - 110, 4, .45);
-    const lG = L(svg, 720, 60, '荣上加荣', GOLD, 24), lL = L(svg, 500, 410, '你常常看着谁，就会慢慢变成谁的样子', GOLD, 20);
+    const lG = L(svg, 720, 60, '荣上加荣', GOLD, 24), lL = L(svg, 330, 410, '你常常看着谁，', GOLD, 20), lL2 = L(svg, 600, 410, '就会慢慢变成谁的样子', GOLD, 20);
     on(tl, lt, tE - .4, .8); me.show(tl, tE - .3); me.breathe(tl, tE, tGr + 8);
     // 我们众人既然敞着脸得以看见主的荣光
     on(tl, mr.g, tCo, .6); me.face(tl, tCo + .4, 'look'); me.to(tl, tCo + .4, .5, { head: -6 });
@@ -428,7 +428,7 @@
     // 就变成了主的形状，荣上加荣
     tl.to(au, { opacity: .3, duration: .8 }, tCh); me.face(tl, tCh + .4, 'content'); tl.to(au, { opacity: .6, duration: .8 }, tGl); tl.to(au, { opacity: 1, duration: .8 }, tGl + 1.2); SHOW(tl, lG, tGl + .2);
     // 你常常看着谁，你就会慢慢变成谁的样子
-    SHOW(tl, lL, tLo + .2); me.pose(tl, tGr, 'open', .6); sparkle(tl, svg, 720, GY - 170, tGr + .4, { r: 30 });
+    SHOW(tl, lL, tLo + .2); SHOW(tl, lL2, tGr + .1); me.pose(tl, tGr, 'open', .6); sparkle(tl, svg, 720, GY - 170, tGr + .4, { r: 30 });
   };
 
   // ════════ 收尾 ════════

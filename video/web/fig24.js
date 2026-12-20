@@ -52,7 +52,7 @@
   const moldG = (par, x, y, w = 420, h = 200) => { const g = mk('g', { opacity: 0 }, par);
     mk('rect', { x: x - w / 2, y: y - h, width: w, height: h, rx: 8, fill: 'rgba(90,96,110,.28)', stroke: '#9aa4b4', 'stroke-width': 3 }, g);
     for (let i = 0; i < 5; i++) { const cx = x - w / 2 + w * (i + .5) / 5; mk('circle', { cx, cy: y - h + 48, r: 14, fill: 'rgba(20,22,28,.9)', stroke: '#9aa4b4', 'stroke-width': 1.6 }, g); P(g, `M${cx},${y - h + 62} L${cx},${y - 40} M${cx - 18},${y - h + 90} L${cx + 18},${y - h + 90}`, { c: '#9aa4b4', w: 1.6 }); }
-    text(g, x, y - h + 24, '世界的模子', { s: 18, c: '#c0c8d4' }); g._o = `${x} ${y}`; return g; };
+    text(g, x, y - h + 24, '模子', { s: 18, c: '#c0c8d4' }); g._o = `${x} ${y}`; return g; };
   // 一股暗暗的风（不是人形）：从 (x, y) 往右推
   const darkWindG = (par, x, y, s = 1) => { const g = mk('g', { opacity: 0 }, par);
     mk('ellipse', { cx: x, cy: y, rx: 90 * s, ry: 70 * s, fill: 'rgba(30,26,40,.55)' }, g);
@@ -172,7 +172,7 @@
     const t0 = AT(s.at), tDr = OPT(AT, s, 'drift', t0 + 1.4), tEa = OPT(AT, s, 'easy', tDr + 1.2), tTu = OPT(AT, s, 'turn', tEa + 1.6), tSt = OPT(AT, s, 'strong', tTu + 1.6),
       tCu = OPT(AT, s, 'custom', tSt + 1.8), tSp = OPT(AT, s, 'stop', tCu + 1.4);
     const rv = riverG(svg, 40, 960, WY, 3), sw = swimmer(svg, 200, WY + 4, 170);
-    const l1 = L(svg, 300, 120, '顺着漂：一点感觉都没有', GREEN, 22), l2 = L(svg, 700, 120, '往回游：才知道它有多大的力气', BADL, 22), lC = L(svg, 500, 390, '习俗也是这样', GOLD, 24);
+    const l1 = L(svg, 300, 120, '顺着水漂：感觉不到水在流', GREEN, 22), l2 = L(svg, 700, 120, '往回游：才知道这股水有多大的力气', BADL, 22), lC = L(svg, 500, 390, '习俗也是这样', GOLD, 24);
     on(tl, rv.g, tE - .4, .6); sw.p.show(tl, tE - .3); sw.p.breathe(tl, tE, tSp + 8); rv.flow(tl, tE, tSp + 10);
     sw.p.pose(tl, t0, { a1: 60, e1: 30, a2: 50, e2: 30, lean: 10 }, .5); sw.p.face(tl, t0 + .2, 'neutral');
     // 顺着水漂，很轻松
@@ -189,7 +189,7 @@
   //    “别人家二十万”和“你家两万”两张牌；“是不是女儿有什么问题？”；最后爸爸叹口气，牌子换成二十万
   A.bride22 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
-    const t0 = AT(s.at), tHi = OPT(AT, s, 'high', t0 + 1.4), tNw = OPT(AT, s, 'notwant', tHi + 1.6), tWa = OPT(AT, s, 'watch', tNw + 1.6), tOt = OPT(AT, s, 'others', tWa + 1.4),
+    const t0 = AT(s.at), tHi = OPT(AT, s, 'high', t0 + 1.4), tBr = OPT(AT, s, 'bride', tHi - 1), tNw = OPT(AT, s, 'notwant', tHi + 1.6), tWa = OPT(AT, s, 'watch', tNw + 1.6), tOt = OPT(AT, s, 'others', tWa + 1.4),
       tAs = OPT(AT, s, 'ask', tOt + 2), tFo = OPT(AT, s, 'follow', tAs + 2), tNo = OPT(AT, s, 'nobody', tFo + 1.6);
     ground(svg, 60, 940, GY, { a: .3 });
     const da = person(svg, { x: 430, y: GY, h: 160, op: 0, hair: true }), mo = person(svg, { x: 500, y: GY, h: 150, op: 0, dress: true }), gi = person(svg, { x: 570, y: GY, h: 140, op: 0, dress: true, hair: true });
@@ -199,7 +199,7 @@
     const nbs = [[110, 1], [190, 1], [820, -1], [890, -1]].map(([x, f], i) => { const p = person(svg, { x, y: GY, h: 132 + (i % 2) * 10, op: 0, hair: i % 2 === 0, dress: i % 2 === 1, f }); p.face(tl, 0, 'neutral', .01); return p; });
     const pO = priceG(svg, 230, 150, '别人家：二十万'), pM = priceG(svg, 500, 150, '我家：两万', '#c9b48c'), pM2 = priceG(svg, 500, 150, '我家：二十万');
     const bA = bubble(svg, 760, 90, 260, 54, 826, 230, { c: BADL, t: '是不是女儿有什么问题？', s: 18 }), lN = L(svg, 500, 410, '没有人喜欢这个规矩，可是谁也不敢第一个停下来', GOLD, 20);
-    [da, mo, gi].forEach((p, i) => { p.show(tl, tE - .3 + i * .1); p.breathe(tl, tE, tNo + 8); }); SHOW(tl, lP, t0 + .1);
+    [da, mo, gi].forEach((p, i) => { p.show(tl, tE - .3 + i * .1); p.breathe(tl, tE, tNo + 8); }); SHOW(tl, lP, tBr);
     // 这些年越要越高
     on(tl, axis, tHi - .2, .4); bars.forEach((b, i) => tl.to(b, { attr: { y: 200 - (20 + i * 22), height: 20 + i * 22 }, duration: .4 }, tHi + i * .25)); SHOW(tl, lH, tHi + .8);
     // 本来不想要那么多
@@ -219,16 +219,16 @@
   // ── 那个时代的洪流：家家户户的爸爸妈妈牵着孩子往学校走，孩子手里拿着书卷（上面写着“神话故事”）；大人们点头，觉得这样很好
   A.myths22 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
-    const t0 = AT(s.at), tSc = OPT(AT, s, 'school', t0 + 1.4), tSe = OPT(AT, s, 'send', tSc + 2), tNo = OPT(AT, s, 'nobody', tSe + 2);
+    const t0 = AT(s.at), tSc = OPT(AT, s, 'school', t0 + 1.4), tMy = OPT(AT, s, 'myth', tSc + 2), tSe = OPT(AT, s, 'send', tMy + .8), tNo = OPT(AT, s, 'nobody', tSe + 2);
     ground(svg, 60, 940, GY, { a: .3 });
     const sc = schoolG(svg, 800, GY, 240, 170), lT = L(svg, 800, 120, '学校', SOFT, 22), lM = L(svg, 800, 410, '人人都读、人人都背：神话故事', LIGHT, 20);
     const fam = [[90, 0], [250, 1]].map(([x, k]) => { const pa = person(svg, { x, y: GY, h: 150, op: 0, hair: k === 0, dress: k === 1 }), ch = person(svg, { x: x + 54, y: GY, h: 86, op: 0, kind: 'child', hair: true });
       pa.face(tl, 0, 'smile', .01); ch.face(tl, 0, 'neutral', .01); const sr = scrollG(ch.root, 0, 0, 34, 24); held(sr); ch.hold(sr, 1, 0, 0); return { pa, ch, sr }; });
     const tag = mk('g', { opacity: 0 }, svg); mk('rect', { x: 460, y: 150, width: 120, height: 36, rx: 6, fill: 'rgba(14,13,16,.8)', stroke: '#c8a0c8', 'stroke-width': 1.6 }, tag); text(tag, 520, 174, '神话故事', { s: 18, c: '#e0c8e0' });
     const lN = L(svg, 360, 80, '没有人觉得有什么不对', SOFT, 22);
-    on(tl, sc, tE - .4, .6); SHOW(tl, lT, tE - .2); fam.forEach(({ pa, ch }, i) => { pa.show(tl, tE - .2 + i * .1); ch.show(tl, tE - .1 + i * .1); [pa, ch].forEach(p => p.breathe(tl, tE, tNo + 6)); });
+    on(tl, sc, tE - .4, .6); SHOW(tl, lT, tSc); fam.forEach(({ pa, ch }, i) => { pa.show(tl, tE - .2 + i * .1); ch.show(tl, tE - .1 + i * .1); [pa, ch].forEach(p => p.breathe(tl, tE, tNo + 6)); });
     // 学校里人人都读的神话故事
-    SHOW(tl, lM, tSc + .2); popIn(tl, tag, tSc + .4, .4); fam.forEach(({ sr }, i) => on(tl, sr, tSc + .6 + i * .2, .3));
+    SHOW(tl, lM, tMy + .1); popIn(tl, tag, tMy + .2, .4); fam.forEach(({ sr }, i) => on(tl, sr, tMy + .4 + i * .2, .3));
     // 家家都把孩子送去读
     fam.forEach(({ pa, ch }, i) => { pa.walk(tl, tSe + i * .3, 440 + i * 140, 2.2); ch.walk(tl, tSe + i * .3, 494 + i * 140, 2.2); });
     // 没有人觉得有什么不对
@@ -323,7 +323,7 @@
     const says = XS.slice(0, 5).map((x, i) => { const b = bubble(svg, x, 200, 56, 44, x + 8, 252, { c: BADL, t: 'C', s: 22 }); return b; }), mine = bubble(svg, 760, 200, 56, 44, 768, 252, { c: BADL, t: 'C', s: 22 });
     const ok = at_(OK(svg, 560, 196, 34), 560, 184), qm = at_(QM(svg, 820, 196, 40), 820, 182), st = mk('g', { opacity: 0 }, svg), stp = [0, 1, 2, 3].map(i => pplI(st, 425 + i * 50, 100, SOFT));
     const lT = L(svg, 500, 170, '四个人就有三个，至少跟着错了一次', GOLD, 22), lE = L(svg, 560, 196, '一眼就看得出来', GREEN, 18);
-    on(tl, chs, tE - .4, .5); ppl.forEach((p, i) => { p.show(tl, tE - .3 + i * .05); p.breathe(tl, tE, tTh + 6); }); SHOW(tl, lY, t0 + .1);
+    on(tl, chs, tE - .4, .5); ppl.forEach((p, i) => { p.show(tl, tE - .3 + i * .05); p.breathe(tl, tE, tTh + 6); }); SHOW(tl, lY, t0 + 2.4);
     // 两张卡片
     popIn(tl, c1, tCa, .4); popIn(tl, c2, tCa + .4, .4);
     // 哪一条一样长？一眼就看得出来（B）
