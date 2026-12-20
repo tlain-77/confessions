@@ -165,7 +165,7 @@
     const lt = LT(svg, 840, 100, 38, 12), lY = L(svg, 420, 60, '好多年', SOFT, 22), lB = L(svg, 640, 410, '卷八', SOFT, 20);
     const sh = [0, 1, 2].map(i => { const p = person(svg, { x: 430 - i * 50, y: GY, h: 92 - i * 6, op: 0, kind: 'child', c: SHADEC }); p.face(tl, 0, 'smile', .01); return p; });
     const bW = bubble(svg, 300, 150, 280, 58, 380, 272, { c: '#a898b2', t: '你真的要丢下我们吗？', s: 20 });
-    au.show(tl, tE - .3); au.breathe(tl, tE, tWh + 6); on(tl, lt, tE - .2, .8); SHOW(tl, lY, t0 + .2);
+    au.show(tl, tE - .3); au.breathe(tl, tE, tWh + 6); on(tl, lt, tE - .2, .8); SHOW(tl, lY, OPT(AT, s, 'years', t0 + .2));
     // 想走，可是走不了
     au.pose(tl, t0 + .4, 'reach', .6); au.walk(tl, t0 + .6, 500, 1.2);
     sh.forEach((p, i) => { p.show(tl, tCa - .4 + i * .15); p.breathe(tl, tCa, tWh + 6); p.pose(tl, tCa - .2 + i * .1, 'reach', .4); });
@@ -178,7 +178,7 @@
   // ── 卷九：后来神改变了他。暗的影子一个个松手、散去；光照进他胸口的心里；他笑了，丢掉反倒高兴
   A.book9_21 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
-    const t0 = AT(s.at), tSu = OPT(AT, s, 'sudden', t0 + 2), tGl = OPT(AT, s, 'glad', tSu + 3), tEn = OPT(AT, s, 'enter', tGl + 2.4), tGa = OPT(AT, s, 'gave', tEn + 3);
+    const t0 = AT(s.at), tSu = OPT(AT, s, 'sudden', t0 + 2), tGl = OPT(AT, s, 'glad', tSu + 3), tEn = OPT(AT, s, 'into', tGl + 2.4), tGa = OPT(AT, s, 'gave', tEn + 3);
     ground(svg, 80, 920, GY, { a: .3 });
     const au = person(svg, { x: 500, y: GY, h: 170, op: 0, hair: true }); au.face(tl, 0, 'worry', .01);
     const sh = [[440, 1], [570, -1], [390, 1]].map(([x, f], i) => { const p = person(svg, { x, y: GY, h: 86 - i * 4, op: 0, kind: 'child', c: SHADEC, f }); p.face(tl, 0, 'smile', .01); return p; });
@@ -255,8 +255,8 @@
     const UP = { a1: 122, e1: 4, a2: -4, e2: 8, head: -14, lean: 0 };
     man.pose(tl, t0 + .3, UP, .6); const [hx, hy] = man.handAt(1);
     const ray = rayP(svg, 708, 98, hx, hy, 8, .7), ring = glow(svg, hx, hy, 16, { a: .9 });
-    const lP = L(svg, 290, 96, '你搀着我的右手', GOLD, 24), lM = L(svg, 290, 410, '我的手会松开', SOFT, 22), lN = L(svg, 720, 410, '神的手不会', GOLD, 22);
-    on(tl, lt, tE - .3, .8); man.show(tl, tE - .3); man.breathe(tl, tE, tNv + 6); SHOW(tl, lP, t0 + .3);
+    const lP = L(svg, 290, 96, '是神搀着我的手', GOLD, 24), lM = L(svg, 290, 410, '我的手会松开', SOFT, 22), lN = L(svg, 720, 410, '神的手不会', GOLD, 22);
+    on(tl, lt, tE - .3, .8); man.show(tl, tE - .3); man.breathe(tl, tE, tNv + 6); SHOW(tl, lP, tNo + .3);
     on(tl, ray, t0 + .8, .7); on(tl, ring, t0 + 1.2, .5);
     // 不只是我握着神的手，更是神搀着我的手
     tl.to(ring, { scale: 1.5, svgOrigin: `${hx} ${hy}`, duration: .6, yoyo: true, repeat: 1 }, tNo + .3); man.face(tl, tNo + .4, 'smile');
@@ -330,4 +330,5 @@
     ru.face(tl, tLa, 'tired'); ru.pose(tl, tLa + .1, { a1: 20, e1: 60, a2: -20, e2: 60, lean: 24, head: 16 }, .5); SHOW(tl, lL, tLa + .3);
     ru.walk(tl, tLa + .4, 920, 3.2, { stride: 30 }); ru.face(tl, tLa + 3.6, 'happy'); ru.pose(tl, tLa + 3.7, 'up', .5); sparkle(tl, svg, 920, GY - 170, tLa + 3.8);
   };
+  window.FIG23BH = { idolG, tagG, tagsSeq, honeyG, blobD, candyD, boatG, rayP, MUD, HONEYC, SHADEC };
 })();

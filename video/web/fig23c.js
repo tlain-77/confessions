@@ -221,7 +221,7 @@
     fadeOut(tl, [hm, ...ls], tUs - .2, .4); it.forEach((e, i) => offerTo(tl, e, 810, GY - 110, tUs + i * .3, 1.2)); bz.pose(tl, tUs, 'give', .5); SHOW(tl, lU, tUs + .4);
   };
 
-  // ── 马礼逊：船从海上来到广州（一八〇七年）；坐下学中文，纸上的字一个个出来；和同工一起把圣经翻完（一本发光的书）；又编了一部厚字典
+  // ── 马礼逊：船从海上来到广州（一八〇七年）；坐下学中文，纸上的字一个个出来；和同工一起把圣经翻完（一本发光的书）；又编了一部厚词典
   A.morrison21 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
     const t0 = AT(s.at), tCa = OPT(AT, s, 'came', t0 + 1.4), tLe = OPT(AT, s, 'learn', tCa + 1.6), tBi = OPT(AT, s, 'bible', tLe + 2.4), tDi = OPT(AT, s, 'dict', tBi + 2.4), tTh = OPT(AT, s, 'three', tDi + 2);
@@ -235,7 +235,7 @@
     const yrs = L(svg, 650, 200, '很多年', SOFT, 20), co = person(svg, { x: 410, y: GY, h: 150, op: 0, hair: true }); co.face(tl, 0, 'smile', .01);
     const bib = G0(svg, 650, GY - 150); mk('rect', { x: 618, y: GY - 196, width: 64, height: 84, rx: 4, fill: rgba(GOLD, .18), stroke: '#f3d38c', 'stroke-width': 2.4 }, bib); text(bib, 650, GY - 160, '圣经', { s: 18, c: '#f6e7c4' }); text(bib, 650, GY - 136, '中文', { s: 14, c: '#f6e7c4' }); glow(bib, 650, GY - 154, 80, { a: .45, op: 1 });
     const dic = G0(svg, 760, GY - 120); mk('rect', { x: 724, y: GY - 150, width: 72, height: 60, rx: 4, fill: 'rgba(160,190,220,.2)', stroke: '#9ccbe8', 'stroke-width': 2.4 }, dic); P(dic, `M724,${GY - 140} L796,${GY - 140} M724,${GY - 100} L796,${GY - 100}`, { c: '#9ccbe8', w: 1.4 }); text(dic, 760, GY - 114, '英汉字典', { s: 13, c: '#d8ecff' });
-    const lB = L(svg, 650, 70, '整本圣经翻成中文', GOLD, 22), lD = L(svg, 870, 140, '一部很大的英汉字典', LIGHT, 18), lT = L(svg, 600, 410, '说话、书写、阅读，都拿来为神服务', GOLD, 22);
+    const lB = L(svg, 650, 70, '整本圣经翻成中文', GOLD, 22), lD = L(svg, 870, 140, '一部很大的英汉词典', LIGHT, 18), lT = L(svg, 600, 410, '说话、书写、阅读，都拿来为神服务', GOLD, 22);
     on(tl, [sea.g, sh], tE - .4, .6); bob(tl, sea.ws, tE, tCa + 3, 5); mo.show(tl, tE - .3); mo.breathe(tl, tE, tTh + 6); SHOW(tl, lN, t0 + .2);
     // 来到广州
     tl.to(sh, { x: 120, duration: 1.4, ease: 'sine.inOut' }, tCa - .4); tl.to(mo.outer, { x: 120, duration: 1.4, ease: 'sine.inOut' }, tCa - .4); SHOW(tl, lC, tCa + .3);
@@ -245,7 +245,7 @@
     on(tl, pg, tLe + .2, .4); chars.forEach((e, i) => SHOW(tl, e, tLe + .5 + i * .35, .5, { y: 2 })); tch.talk(tl, tLe + .3, 1.5, 'talkh', 'smile'); SHOW(tl, yrs, tLe + 1.2);
     // 和同工一起，把整本圣经翻成了中文
     co.show(tl, tBi - .4); co.breathe(tl, tBi, tTh + 6); fadeOut(tl, [yrs, pg], tBi, .4); popIn(tl, bib, tBi + .3, .6); SHOW(tl, lB, tBi + .4); mo.face(tl, tBi + .5, 'happy'); co.pose(tl, tBi + .5, 'open', .5);
-    // 还编了一部很大的英汉字典
+    // 还编了一部很大的英汉词典
     popIn(tl, dic, tDi, .5); SHOW(tl, lD, tDi + .2);
     // 说话、书写、阅读，他都拿来为神服务了
     SHOW(tl, lT, tTh + .2); sparkle(tl, svg, 650, GY - 170, tTh + .4);
@@ -254,7 +254,7 @@
   // ── 会说话的人：左边他在推销骗人的保健品（老人上当，打叉）；右边他在病床边陪病人、读一段圣经（打勾）。会算账的人：一分一分把钱分清楚，放进“教会”“穷人”两个盒子
   A.talker21 = function ({ tl, el, AT, s }) {
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
-    const t0 = AT(s.at), tSc = OPT(AT, s, 'scam', t0 + 1.4), tVi = OPT(AT, s, 'visit', tSc + 2.4), tBi = OPT(AT, s, 'bible', tVi + 1.6), tAc = OPT(AT, s, 'acct', tBi + 2), tCl = OPT(AT, s, 'clear', tAc + 2.6);
+    const t0 = AT(s.at), tSc = OPT(AT, s, 'scam', t0 + 1.4), tVi = OPT(AT, s, 'visit', tSc + 2.4), tBi = OPT(AT, s, 'bible', tVi + 1.6), tAc = OPT(AT, s, 'acct', tBi + 2), tCh = OPT(AT, s, 'church', tAc + 1.6), tCl = OPT(AT, s, 'clear', tAc + 2.6);
     ground(svg, 40, 960, GY, { a: .3 });
     const P1 = mk('g', {}, svg), P2 = mk('g', {}, svg), P3 = mk('g', { opacity: 0 }, svg);
     const p1 = panelG(P1, 260, 230, 460, 320), p2 = panelG(P1, 740, 230, 460, 320);
@@ -283,8 +283,8 @@
     // 给他们读一段圣经
     popIn(tl, bk, tBi, .4); vi.pose(tl, tBi, { a1: 66, e1: 70, a2: 56, e2: 76 }, .4); POP(tl, bV, tBi + .3); popIn(tl, okV, tBi + 1.2, .4); SHOW(tl, lB, tBi + .5);
     // 会算账的人
-    tl.to([P1, P2, lA, lB], { opacity: 0, duration: .5 }, tAc - .3); on(tl, P3, tAc, .5); ac.show(tl, tAc); ac.breathe(tl, tAc, tCl + 6); on(tl, [ab, ...coins], tAc + .1, .4); ac.pose(tl, tAc + .4, { a1: 70, e1: 60, a2: 60, e2: 70 }, .4);
-    coins.forEach((c, i) => tl.to(c, { x: (i % 2 ? 830 : 690) + ((i >> 1) - 1) * 20 - (520 + (i % 3) * 22), y: 28, duration: .5, ease: 'power1.inOut' }, tAc + .8 + i * .3));
+    tl.to([P1, P2, lA, lB], { opacity: 0, duration: .5 }, tAc - .3); gsap.set(bxs, { opacity: 0 }); on(tl, P3, tAc, .5); bxs.forEach((g, i) => on(tl, g, tCh + i * .8, .4)); ac.show(tl, tAc); ac.breathe(tl, tAc, tCl + 6); on(tl, [ab, ...coins], tAc + .1, .4); ac.pose(tl, tAc + .4, { a1: 70, e1: 60, a2: 60, e2: 70 }, .4);
+    coins.forEach((c, i) => tl.to(c, { x: (i % 2 ? 830 : 690) + ((i >> 1) - 1) * 20 - (520 + (i % 3) * 22), y: 28, duration: .5, ease: 'power1.inOut' }, Math.max(tAc + .8, tCh + 1.2) + i * .3));
     // 把每一分钱都管得清清楚楚
     popIn(tl, okA, tCl, .4); SHOW(tl, lC, tCl + .2); ac.face(tl, tCl + .2, 'smile');
   };
@@ -338,7 +338,7 @@
     dv.pose(tl, 0, 'kneelPray', .01); const [cx, cy] = dv.chestAt();
     const sk = mk('g', { opacity: 0 }, svg); mk('path', { d: `M${cx - 14},${cy - 34} Q${cx - 70},${cy - 40} ${cx - 64},${cy + 10} Q${cx - 50},${cy + 40} ${cx - 16},${cy + 22} Z`, fill: 'rgba(60,52,66,.85)', stroke: '#8a7a92', 'stroke-width': 2.4 }, sk); text(sk, cx - 42, cy + 2, '罪', { s: 20, c: '#cbb8d8' });
     const lt = LT(svg, 380, 60, 34, 12), cl = cloudG(svg, 380, 120, .8);
-    const bN = bubble(svg, 620, 110, 420, 66, 650, 196, { c: GOLD, t: '耶和华已经除掉你的罪，你必不至于死。', s: 18 });
+    const bN = bubble(svg, 620, 110, 420, 66, 650, 196, { c: GOLD, t: '耶和华已除掉你的罪，你必不至于死。', s: 18 });
     const lF = L(svg, 200, 200, '赦免', GOLD, 26), lP = L(svg, 200, 250, '苦果', SOFT, 24), lB = L(svg, 500, 410, '管教和赦免，同时临到了他', GOLD, 22);
     dv.show(tl, tE - .3); on(tl, sk, tE - .2, .4); dv.breathe(tl, tE, tBo + 6); na.show(tl, tE - .2); on(tl, st, tE - .2, .4); na.breathe(tl, tE, tBo + 6);
     // 大卫认罪
@@ -346,7 +346,7 @@
     // 拿单对他说
     POP(tl, bN, tSa + .1); na.talk(tl, tSa + .2, 2, 'talk', 'neutral'); na.pose(tl, tSa + .2, 'give', .5);
     // 除掉你的罪：那袋罪掉下去，光照在他身上
-    tl.to(sk, { y: 60, opacity: 0, duration: 1, ease: 'power1.in' }, tRm + .4); on(tl, lt, tRm + .6, .7); dv.face(tl, tRm + 1, 'neutral'); SHOW(tl, lF, tRm + .8);
+    tl.to(sk, { y: 60, opacity: 0, duration: 1, ease: 'power1.in' }, tRm + .4); on(tl, lt, tRm + .6, .7); dv.face(tl, tRm + 1, 'neutral'); SHOW(tl, lF, OPT(AT, s, 'forgive', tRm + .8));
     // 可是还要承受苦果
     UNPOP(tl, bN, tBu - .2); popIn(tl, cl, tBu, .6); rain(tl, svg, 330, 430, 140, 250, tBu + .4, Math.max(2.6, tBo + 12 - tBu), { n: 22 }); dv.face(tl, tBu + .5, 'sad'); SHOW(tl, lP, tBu + .5);
     // 管教和赦免，同时临到了他
@@ -382,7 +382,7 @@
     const bad = bookG(svg, 560, GY - 30, 46, 58, '#8a7a92'), good = bookG(svg, 560, GY - 190, 46, 58, '#f3d38c');
     const spark = (x, y) => [0, 1, 2].map(i => { const e = mk('path', { d: `M${x - 22 + i * 22},${y - 44 - (i % 2) * 10} l3,-8 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 Z`, fill: '#fff1c8', opacity: 0 }, svg); return e; });
     const sB = spark(560, GY - 30), sG = spark(560, GY - 190);
-    const lBd = L(svg, 680, GY - 20, '那些书', SOFT, 18), lGd = L(svg, 680, GY - 196, '正经的书', GOLD, 18), lS = L(svg, 360, 120, '稳妥的路', GOLD, 22);
+    const lBd = L(svg, 680, GY - 20, '那些书', SOFT, 18), lGd = L(svg, 680, GY - 196, '正经的书', GOLD, 18), lS = L(svg, 360, 120, '稳妥的道路', GOLD, 22);
     const thorns = mk('g', { opacity: 0 }, svg); [700, 760, 820].forEach(x => P(thorns, `M${x},${GY - 4} l8,-22 l6,14 l8,-24 l6,30`, { c: '#9a7a88', w: 2 }));
     const kid = person(svg, { x: 150, y: GY, h: 92, op: 0, kind: 'child', hair: true }); kid.face(tl, 0, 'neutral', .01);
     const par = person(svg, { x: 80, y: GY, h: 165, op: 0, hair: true, dress: true }); par.face(tl, 0, 'smile', .01);
@@ -391,7 +391,7 @@
     // 那些书里，也有不少有用的句子
     sB.forEach((e, i) => tl.to(e, { opacity: 1, duration: .3 }, t0 + .2 + i * .25)); SHOW(tl, lBd, t0 + .3);
     // 在正经的书里也找得到
-    sG.forEach((e, i) => tl.to(e, { opacity: 1, duration: .3 }, tAl + .2 + i * .25)); SHOW(tl, lGd, tAl + .3);
+    sG.forEach((e, i) => tl.to(e, { opacity: 1, duration: .3 }, tAl + .2 + i * .25)); SHOW(tl, lGd, OPT(AT, s, 'good', tAl + .3));
     // 那条路比较稳妥
     fadeOut(tl, qm, tSa - .2, .3); lamps.forEach((g, i) => on(tl, g, tSa + i * .2, .4)); SHOW(tl, lS, tSa + .3);
     // 是孩子们应该走的路
@@ -560,7 +560,7 @@
     [[tOn, P1, nums[0]], [tTw, P2, nums[1]], [tTh, P3, nums[2]]].forEach(([t, g, n]) => { on(tl, g, t, .6); SHOW(tl, n, t + .1); });
     m1.breathe(tl, tOn, tTh + 8); m1.face(tl, tOn + 1.2, 'smile'); fadeOut(tl, rn, tTw + .1, .8); m2.breathe(tl, tTw, tTh + 8);
     tl.to(hn, { y: 30, opacity: 0, duration: 1.2 }, tTw + .8); sparkle(tl, P2, 520, 170, tTw + 1.8); tl.to(r2, { scale: 1.4, svgOrigin: `${hx} ${hy}`, duration: .5, yoyo: true, repeat: 1 }, tTw + 2.2);
-    [l1, l2, l3].forEach((l, i) => SHOW(tl, l, [tOn, tTw, tTh][i] + .6));
+    [l1, l2, l3].forEach((l, i) => SHOW(tl, l, [OPT(AT, s, 'oneL', tOn + .6), OPT(AT, s, 'twoL', tTw + .6), OPT(AT, s, 'threeL', tTh + .6)][i]));
   };
 
   // ── 留下的问题：一个人站在中间，身边一圈自己会的本事（锅、车、电脑、算盘、黑板、孩子）；一样样亮成金色，只剩一样还是灰的；问号；他把那一样捧起来，望向光
@@ -607,4 +607,5 @@
     // 是装在里面的“迷人的酒”
     tl.to(wine, { opacity: 1, duration: .6 }, tWi); SHOW(tl, lV, tWi + .3);
   };
+  window.FIG23CH = { G0, speakI, writeI, countI, readI, potI, carI, laptopI, padI, gemI, lampstandI, woodI, pillB, sickbedG, tileG, growG, litRoad, offerTo };
 })();

@@ -105,7 +105,7 @@
     const cup = cupH(man.root, 'rgba(90,110,70,.9)'); man.hold(cup, 1, 0, 0, 0, 1);
     const lP = L(g2, 250, 150, '安逸的毒药', BADL, 22), lt = LT(g2, 830, 96, 36, 12), lB = L(g2, 520, 64, '有益的辛酸', SOFT, 22);
     const cl = cloudG(g2, 300, 120, 1), lR = L(g2, 800, 330, '回到神这里', GOLD, 22);
-    man.show(tl, tLw + .3); on(tl, cup, tLw + .3, .4); man.breathe(tl, tLw + .3, tBk + 5); on(tl, lt, tLw + .5, .8); SHOW(tl, lP, tLw + .7);
+    man.show(tl, tLw + .3); on(tl, cup, tLw + .3, .4); man.breathe(tl, tLw + .3, tBk + 5); on(tl, lt, tLw + .5, .8); SHOW(tl, lP, Math.max(tLw + .7, tBk + .5));
     man.pose(tl, tLw + .9, { a1: 70, e1: 120, a2: 30, e2: 60 }, .5);
     // 苦雨落在他身上；他放下杯子、站起来、走向光
     on(tl, cl, tLw + 1.4, .6); SHOW(tl, lB, tLw + 1.6); const rn = rain(tl, g2, 240, 360, 140, GY - 120, tLw + 1.8, Math.max(2.2, tBk + .6 - tLw - 1.8), { n: 18 }); man.face(tl, tLw + 2.0, 'frown');
@@ -181,7 +181,7 @@
     const lt = LT(svg, 330, 80, 34, 12), beam = P(svg, `M330,96 L440,${GY - 160}`, { c: 'rgba(255,236,190,.6)', w: 10, op: 0 });
     const lH = L(svg, 230, 200, '人听不见，', SOFT, 22), lH2 = L(svg, 230, 232, '神却听见了', GOLD, 24);
     on(tl, tp, tE - .4, .7); ha.show(tl, tE - .3); el2.show(tl, tE - .2); on(tl, ch, tE - .2, .5); [ha, el2].forEach(p => p.breathe(tl, tE, tHe + 6));
-    SHOW(tl, lN, t0 + .2); SHOW(tl, lT, tTp); ha.pose(tl, tTp + .2, 'kneelPray', .7);
+    SHOW(tl, lN, Math.min(t0 + 2.2, tTp)); SHOW(tl, lT, tTp); ha.pose(tl, tTp + .2, 'kneelPray', .7);
     // 只动嘴唇，不出声音
     on(tl, mu, tLi + .2, .3); tl.to(mu, { opacity: .2, duration: .25, yoyo: true, repeat: 7 }, tLi + .5);
     // 以利以为她喝醉了
