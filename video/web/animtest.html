@@ -35,7 +35,7 @@
   const Q = new URLSearchParams(location.search), PG = Q.get('page') || 'self10';
   const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   (async () => {
-    for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'fig16.js', 'fig17.js', 'fig18.js', 'fig19.js', 'fig20.js', 'fig21.js', 'fig22.js', 'fig22b.js', 'fig22c.js', 'fig23.js', 'fig23b.js', 'fig23c.js', 'fig24.js', 'fig24b.js', 'fig24c.js', 'ill.js']) await load(f);
+    for (const f of [PG + '_data.js', 'anim.js', 'fig.js', 'fig11.js', 'fig12.js', 'fig13.js', 'fig14.js', 'fig15.js', 'fig16.js', 'fig17.js', 'fig18.js', 'fig19.js', 'fig20.js', 'fig21.js', 'fig22.js', 'fig22b.js', 'fig22c.js', 'fig23.js', 'fig23b.js', 'fig23c.js', 'fig24.js', 'fig24b.js', 'fig24c.js', 'fig25.js', 'ill.js']) await load(f);
     const pn = (PG.match(/^self(\d+)/) || [])[1]; if (pn && +pn <= 8) { await load('fig7.js'); if (+pn === 2) await load('fig3.js'); if (+pn !== 7) await load('fig' + pn + '.js').catch(() => {}); if (+pn === 1) await load('fig1b.js'); }   // 前几讲重做的火柴人（fig1.js …）
     // 场景表（第四讲起：selfN_lec.js）；没有场景表的老页面（self1、self2a、self3 …）从旁白卡（selfN_ax.js 里的 makeAsides）里找
     let AXL = null;
