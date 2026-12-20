@@ -10,14 +10,20 @@
   const { seaG, bob, at_ } = window.FIG18H;
   const { L, rnd, BADL, LIGHT, SOFT, WOOD, STONE, SAND, SEA } = window.FIG20H;
   const { LT } = window.FIG21H;
-  const { idolG } = window.FIG3H;
   const { crownOn } = window.FIG23H;
   const A = window.ANIMS;
+  // 偶像（小金像，站在底座上）：底边 (x, gy)
+  const idolG = (par, x, gy, s = 1, c = '#f2d38c') => { const g = mk('g', { opacity: 0 }, par);
+    mk('rect', { x: x - 15 * s, y: gy - 8 * s, width: 30 * s, height: 8 * s, rx: 1.5, fill: 'rgba(242,211,140,.35)', stroke: c, 'stroke-width': 1.6 }, g);
+    mk('path', { d: `M${x - 9 * s},${gy - 8 * s} L${x - 6 * s},${gy - 30 * s} Q${x},${gy - 34 * s} ${x + 6 * s},${gy - 30 * s} L${x + 9 * s},${gy - 8 * s} Z`, fill: 'rgba(242,211,140,.5)', stroke: c, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, g);
+    mk('circle', { cx: x, cy: gy - 39 * s, r: 6.5 * s, fill: 'rgba(242,211,140,.5)', stroke: c, 'stroke-width': 1.6 }, g);
+    P(g, `M${x - 6 * s},${gy - 27 * s} L${x - 13 * s},${gy - 38 * s} M${x + 6 * s},${gy - 27 * s} L${x + 13 * s},${gy - 38 * s}`, { c, w: 1.8 });
+    g._o = `${x} ${gy - 20 * s}`; return g; };
   const MUD = '#8a6e50', HONEYC = '#f0c060', SHADEC = '#8a7a92';
 
   // 一张小“年份”牌：中心 (x, y)，字 t
-  const tagG = (par, x, y, t, c = SOFT) => { const g = mk('g', { opacity: 0 }, par);
-    mk('rect', { x: x - 64, y: y - 20, width: 128, height: 40, rx: 6, fill: 'rgba(14,13,16,.8)', stroke: c, 'stroke-width': 1.8 }, g); text(g, x, y + 7, t, { s: 20, c }); return g; };
+  const tagG = (par, x, y, t, c = SOFT) => { const g = mk('g', { opacity: 0 }, par), w = Math.max(116, [...t].length * 21 + 36);
+    mk('rect', { x: x - w / 2, y: y - 20, width: w, height: 40, rx: 6, fill: 'rgba(14,13,16,.8)', stroke: c, 'stroke-width': 1.8 }, g); text(g, x, y + 7, t, { s: 20, c }); return g; };
   // 几张牌在同一个位置依次换（每张停 dt 秒），最后一张留着
   const tagsSeq = (tl, par, x, y, ts, t0, dt = .5, c = SOFT) => ts.map((t, i) => { const g = tagG(par, x, y, t, c); on(tl, g, t0 + i * dt, .15); if (i < ts.length - 1) tl.to(g, { opacity: 0, duration: .15 }, t0 + (i + 1) * dt); return g; });
   // 一滴蜜（甘甜）：中心 (x, y)
@@ -135,7 +141,7 @@
     const { svg } = base(el, 420), GY = 380, tE = tEnter(AT, s);
     const t0 = AT(s.at), tSe = OPT(AT, s, 'sermon', t0 + 2), tOl = OPT(AT, s, 'old', tSe + 2.4), tBi = OPT(AT, s, 'bigger', tOl + 2.4);
     ground(svg, 80, 920, GY, { a: .3 });
-    const pr = person(svg, { x: 250, y: GY, h: 170, op: 0, hair: true }); pr.face(tl, 0, 'neutral', .01);
+    const pr = person(svg, { x: 312, y: GY, h: 170, op: 0, hair: true }); pr.face(tl, 0, 'neutral', .01);
     const pod = podiumG(svg, 270, 360, GY - 96, GY);
     const lN = L(svg, 260, 96, '查默斯 · 十九世纪苏格兰', SOFT, 20), lT = L(svg, 260, 132, '《新爱的驱逐力》', GOLD, 24);
     const hrt = heartG(svg, 690, 230, 110, { op: 0, fill: 'rgba(235,150,130,.08)' }), old = blobD(svg, 690, 236, 44), lO = L(svg, 690, 76, '旧的爱', BADL, 22);
@@ -176,13 +182,13 @@
     ground(svg, 80, 920, GY, { a: .3 });
     const au = person(svg, { x: 500, y: GY, h: 170, op: 0, hair: true }); au.face(tl, 0, 'worry', .01);
     const sh = [[440, 1], [570, -1], [390, 1]].map(([x, f], i) => { const p = person(svg, { x, y: GY, h: 86 - i * 4, op: 0, kind: 'child', c: SHADEC, f }); p.face(tl, 0, 'smile', .01); return p; });
-    const lt = LT(svg, 500, 70, 34, 12), lB9 = L(svg, 180, 96, '卷九', SOFT, 20);
-    const lS = L(svg, 500, 410, '丢掉了，反倒高兴', GOLD, 22), lG = L(svg, 800, 120, '真正的甘甜', GOLD, 22);
+    const lt = LT(svg, 780, 70, 34, 12), lB9 = L(svg, 180, 96, '卷九', SOFT, 20);
+    const lS = L(svg, 500, 410, '丢掉了，反倒高兴', GOLD, 22), lG = L(svg, 800, 150, '真正的甘甜', GOLD, 22);
     au.show(tl, tE - .3); sh.forEach((p, i) => p.show(tl, tE - .2 + i * .1)); [au, ...sh].forEach(p => p.breathe(tl, tE, tGa + 6)); SHOW(tl, lB9, t0 + .2);
     sh.forEach(p => p.pose(tl, t0 + .2, 'reach', .4));
     // 忽然之间：丢掉那些享乐竟然变得那么甜
     on(tl, lt, tSu - .2, .7); au.face(tl, tSu + .5, 'neutral'); au.pose(tl, tSu + .5, 'up', .6);
-    const [cx, cy] = au.chestAt(), beam = rayP(svg, 500, 90, cx, cy, 9, .65), hg = heartG(svg, cx, cy, 15, { op: 0, fill: 'rgba(240,192,96,.35)', c: HONEYC });
+    const [cx, cy] = au.chestAt(), beam = rayP(svg, 766, 84, cx, cy, 9, .65), hg = heartG(svg, cx, cy, 15, { op: 0, fill: 'rgba(240,192,96,.35)', c: HONEYC });
     on(tl, beam, tSu + .3, .6);
     // 从前怕失去的，现在丢掉了，反倒高兴：影子松手散去
     sh.forEach((p, i) => { p.pose(tl, tGl + i * .2, 'stand', .3); p.walk(tl, tGl + .2 + i * .2, i === 1 ? 900 : 80, 1.4); p.fade(tl, tGl + .9 + i * .2, 0, .6); });
@@ -202,9 +208,9 @@
     const kid = person(svg, { x: 400, y: GY, h: 96, op: 0, kind: 'child', hair: true }); kid.face(tl, 0, 'happy', .01); kid.pose(tl, 0, 'squat', .01);
     const pies = [0, 1, 2].map(i => { const g = mk('g', { opacity: 0 }, svg), x = 444 + i * 30; mk('ellipse', { cx: x, cy: GY - 6, rx: 12, ry: 6, fill: 'rgba(138,110,80,.8)', stroke: MUD, 'stroke-width': 1.4 }, g); g._o = `${x} ${GY - 6}`; return g; });
     const ad = person(svg, { x: 700, y: GY, h: 160, op: 0, hair: true, f: -1 }); ad.face(tl, 0, 'smile', .01);
-    const card = held(mk('g', { opacity: 0 }, ad.root)); mk('rect', { x: -44, y: -66, width: 88, height: 60, rx: 4, fill: 'rgba(120,180,220,.2)', stroke: '#9ccbe8', 'stroke-width': 2 }, card);
-    mk('circle', { cx: 22, cy: -50, r: 8, fill: 'rgba(240,192,96,.8)' }, card); P(card, 'M-38,-22 q10,-8 20,0 t20,0 t20,0 t18,0', { c: '#9ccbe8', w: 2 }); ad.hold(card, 1, 0, 0);
-    const lL = L(svg, 500, 80, '路易斯：欲望不是太强，是太弱', SOFT, 20), lMu = L(svg, 440, 410, '泥巴做的饼', SOFT, 20), lSe = L(svg, 720, 410, '去海边度假', GOLD, 20), qm = at_(QM(svg, 430, GY - 140, 34), 430, GY - 152);
+    const card = held(mk('g', { opacity: 0 }, ad.root)); mk('rect', { x: -104, y: -40, width: 88, height: 60, rx: 4, fill: 'rgba(120,180,220,.2)', stroke: '#9ccbe8', 'stroke-width': 2 }, card);
+    mk('circle', { cx: -38, cy: -24, r: 8, fill: 'rgba(240,192,96,.8)' }, card); P(card, 'M-98,4 q10,-8 20,0 t20,0 t20,0 t18,0', { c: '#9ccbe8', w: 2 }); ad.hold(card, 1, 0, 0);
+    const lL = L(svg, 500, 80, '路易斯：欲望不是太强，是太弱', SOFT, 20), lMu = L(svg, 440, 410, '泥巴做的饼', SOFT, 20), lSe = L(svg, 720, 410, '去海边度假', GOLD, 20), qm = at_(QM(svg, 430, GY - 130, 50), 430, GY - 146);
     on(tl, sl, tE - .4, .6); kid.show(tl, tE - .3); kid.breathe(tl, tE, tCa + 6); SHOW(tl, lL, tWk);
     // 贫民窟的孩子，在水沟边做泥饼
     const PAT = { a1: 70, e1: 90, a2: 60, e2: 80, head: 20 };
@@ -246,7 +252,7 @@
     const t0 = AT(s.at), tNo = OPT(AT, s, 'notonly', t0 + 3), tLs = OPT(AT, s, 'loosen', tNo + 3), tNv = OPT(AT, s, 'never', tLs + 1.6);
     ground(svg, 80, 920, GY, { a: .3 });
     const lt = LT(svg, 720, 80, 38, 12), man = person(svg, { x: 500, y: GY, h: 170, op: 0, hair: true }); man.face(tl, 0, 'neutral', .01);
-    const UP = { a1: 150, e1: 8, a2: -4, e2: 8, head: -10, lean: 0 };
+    const UP = { a1: 122, e1: 4, a2: -4, e2: 8, head: -14, lean: 0 };
     man.pose(tl, t0 + .3, UP, .6); const [hx, hy] = man.handAt(1);
     const ray = rayP(svg, 708, 98, hx, hy, 8, .7), ring = glow(svg, hx, hy, 16, { a: .9 });
     const lP = L(svg, 290, 96, '你搀着我的右手', GOLD, 24), lM = L(svg, 290, 410, '我的手会松开', SOFT, 22), lN = L(svg, 720, 410, '神的手不会', GOLD, 22);
@@ -255,7 +261,7 @@
     // 不只是我握着神的手，更是神搀着我的手
     tl.to(ring, { scale: 1.5, svgOrigin: `${hx} ${hy}`, duration: .6, yoyo: true, repeat: 1 }, tNo + .3); man.face(tl, tNo + .4, 'smile');
     // 我的手会松开：脚下一滑，往后倒；光还裹着他的手
-    man.face(tl, tLs, 'worry'); man.pose(tl, tLs + .2, { ...UP, a1: 140, lean: -16, head: 14 }, .35); const [sx, sy] = man.handAt(1);
+    man.face(tl, tLs, 'worry'); man.pose(tl, tLs + .2, { ...UP, a1: 112, lean: -16, head: 14 }, .35); const [sx, sy] = man.handAt(1);
     tl.to(ring, { x: sx - hx, y: sy - hy, duration: .35 }, tLs + .2); tl.to(ring, { scale: 1.45, svgOrigin: `${hx} ${hy}`, duration: .3 }, tLs + .5); SHOW(tl, lM, tLs + .3);
     // 神的手不会：把他稳稳地拉直
     man.pose(tl, tNv + .2, UP, .6); tl.to(ring, { x: 0, y: 0, scale: 1, svgOrigin: `${hx} ${hy}`, duration: .6 }, tNv + .2); man.face(tl, tNv + .6, 'happy'); SHOW(tl, lN, tNv + .4);
@@ -300,7 +306,7 @@
     const so = person(svg, { x: 460, y: GY, h: 165, op: 0, hair: true, f: -1 }); so.face(tl, 0, 'neutral', .01); crownOn(so, .58);
     const lt = LT(svg, 220, 96, 38, 12), tg1 = tagG(svg, 780, 80, '年轻的时候', GOLD), tg2 = tagG(svg, 780, 80, '年老', SOFT);
     const lW = L(svg, 300, 410, '求智慧', GOLD, 22), lO = L(svg, 720, 410, '心被引去随从别的神', BADL, 22);
-    const id1 = idolG(svg, 770, GY, 1.3), id2 = idolG(svg, 870, GY, 1.1);
+    const id1 = idolG(svg, 770, GY, 1.9), id2 = idolG(svg, 870, GY, 1.6);
     so.show(tl, tE - .3); so.breathe(tl, tE, tTu + 6); on(tl, lt, tE - .2, .8); on(tl, tg1, tE - .2, .5);
     so.pose(tl, tWs, 'kneelPray', .7); SHOW(tl, lW, tWs + .3);
     tl.to(lt, { scale: 1.35, svgOrigin: '220 96', duration: .8 }, tPl); sparkle(tl, svg, 300, 160, tPl + .2); so.face(tl, tPl + .3, 'smile');

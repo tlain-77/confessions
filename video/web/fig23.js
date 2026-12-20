@@ -7,7 +7,7 @@
 // 字（说明的小字、气泡里的话）都等说到的时候才出来；每一段从这一场开始（enter）就有画面。
 (function () {
   const { mk, text, SHOW, GOLD } = window.AH;
-  const { person, ground, glow, bubble, POP, UNPOP, sparkle, hearts, haha, rgba, base, OPT, chair } = window.FIG;
+  const { person, ground, glow, bubble, POP, UNPOP, sparkle, hearts, haha, rgba, base, OPT, chair, rain } = window.FIG;
   const { hide, fadeOut, X, OK, QM, heartG, crown } = window.FIG13H;
   const { rodG, tEnter, P, on, drawOn } = window.FIG16H;
   const { scrollG, arrowP, held, popIn, cloudG } = window.FIG17H;
@@ -104,13 +104,13 @@
     const man = person(g2, { x: 250, y: GY, h: 150, op: 0, hair: true }); man.pose(tl, 0, 'sit', .01); man.pose(tl, 0, SIT, .01); man.face(tl, 0, 'smile', .01);
     const cup = cupH(man.root, 'rgba(90,110,70,.9)'); man.hold(cup, 1, 0, 0, 0, 1);
     const lP = L(g2, 250, 150, '安逸的毒药', BADL, 22), lt = LT(g2, 830, 96, 36, 12), lB = L(g2, 520, 64, '有益的辛酸', SOFT, 22);
-    const cl = cloudG(g2, 300, 120, 1), lR = L(g2, 700, 330, '回到神这里', GOLD, 22);
+    const cl = cloudG(g2, 300, 120, 1), lR = L(g2, 800, 330, '回到神这里', GOLD, 22);
     man.show(tl, tLw + .3); on(tl, cup, tLw + .3, .4); man.breathe(tl, tLw + .3, tBk + 5); on(tl, lt, tLw + .5, .8); SHOW(tl, lP, tLw + .7);
     man.pose(tl, tLw + .9, { a1: 70, e1: 120, a2: 30, e2: 60 }, .5);
     // 苦雨落在他身上；他放下杯子、站起来、走向光
-    on(tl, cl, tLw + 1.4, .6); SHOW(tl, lB, tLw + 1.6); rain(tl, g2, 240, 360, 140, GY - 120, tLw + 1.8, 2.2, { n: 18 }); man.face(tl, tLw + 2.0, 'frown');
+    on(tl, cl, tLw + 1.4, .6); SHOW(tl, lB, tLw + 1.6); const rn = rain(tl, g2, 240, 360, 140, GY - 120, tLw + 1.8, Math.max(2.2, tBk + .6 - tLw - 1.8), { n: 18 }); man.face(tl, tLw + 2.0, 'frown');
     fadeOut(tl, cup, tBk - .4, .3); man.pose(tl, tBk - .3, 'stand', .5); man.face(tl, tBk, 'neutral');
-    man.walk(tl, tBk + .3, 640, 1.8); man.face(tl, tBk + 1.6, 'smile'); man.pose(tl, tBk + 2.2, 'reachUp', .6); fadeOut(tl, cl, tBk + .6, .8); SHOW(tl, lR, tBk + 1.8);
+    man.walk(tl, tBk + .3, 640, 1.8); man.face(tl, tBk + 1.6, 'smile'); man.pose(tl, tBk + 2.2, 'reachUp', .6); fadeOut(tl, [cl, rn], tBk + .6, .8); SHOW(tl, lR, tBk + 1.8);
   };
 
   // ── 今天 · 第十五章：奥古斯丁坐着回想（说话、读书、挨打、为狄多流泪四个小圆框），讲到这里停下来，跪下向光祷告；
@@ -203,7 +203,7 @@
     const lN = L(svg, 260, 410, '越来越靠近神', GOLD, 22), lA = L(svg, 800, 410, '生气、灰心，走开', BADL, 22);
     const dark = mk('rect', { x: 760, y: 40, width: 240, height: 360, fill: 'rgba(0,0,0,.35)', opacity: 0 }, svg), ok = at_(OK(svg, 300, 200, 42), 300, 184);
     on(tl, cl, tE - .4, .6); on(tl, lt, tE - .3, .8); a.show(tl, tE - .3); b.show(tl, tE - .2); [a, b].forEach(p => p.breathe(tl, tE, tWa + 6));
-    SHOW(tl, lS, t0 + .2); rain(tl, svg, 400, 620, 150, GY - 150, t0 + .3, Math.max(2, tAw - t0), { n: 26 });
+    SHOW(tl, lS, t0 + .2); const rn = rain(tl, svg, 400, 620, 150, GY - 150, t0 + .3, Math.max(2, tWa - t0), { n: 26 });
     // 有的人越来越靠近神
     a.turn(tl, tNe, -1); a.walk(tl, tNe + .2, 250, 1.8); a.face(tl, tNe + 1.2, 'neutral'); a.pose(tl, tNe + 2.1, 'kneelPray', .7); a.face(tl, tNe + 2.6, 'smile'); SHOW(tl, lN, tNe + .8);
     tl.to(lt, { scale: 1.25, svgOrigin: '150 90', duration: 1.2 }, tNe + 2.2);
@@ -211,7 +211,7 @@
     b.face(tl, tAw, 'angry'); b.pose(tl, tAw + .2, { a1: -20, e1: 40, a2: -20, e2: 40, lean: 4, head: 6 }, .4); b.turn(tl, tAw + .7, 1); b.walk(tl, tAw + .9, 860, 2); b.face(tl, tAw + 2, 'sad');
     on(tl, dark, tAw + 1.2, 1); SHOW(tl, lA, tAw + .6);
     // 他求的是前一种
-    popIn(tl, ok, tWa + .2, .45); fadeOut(tl, cl, tWa + .2, .8);
+    popIn(tl, ok, tWa + .2, .45); fadeOut(tl, [cl, rn], tWa + .2, .8);
   };
 
   // ── 扫罗和大卫：左格扫罗（王冠）被撒母耳责备，指着百姓找理由，后来认错也还在乎百姓的眼光；
@@ -226,7 +226,7 @@
     const sa = person(svg, { x: 200, y: GY, h: 160, op: 0, beard: true }); sa.face(tl, 0, 'neutral', .01); crownOn(sa);
     const sm = person(svg, { x: 400, y: GY, h: 150, op: 0, beard: true, f: -1 }); sm.face(tl, 0, 'frown', .01);
     const crowd = mk('g', { opacity: 0 }, svg); [[70, .8], [100, .75], [128, .8]].forEach(([x, k]) => { const c2 = person(crowd, { x, y: GY, h: 110 * k, op: 1, hair: true }); c2.face(tl, 0, 'neutral', .01); });
-    const bS = bubble(svg, 170, 150, 230, 58, 200, 206, { c: BADL, t: '是百姓要这样做的！', s: 20 }), lF = L(svg, 110, 300, '面子', BADL, 22);
+    const bS = bubble(svg, 170, 150, 230, 58, 200, 206, { c: BADL, t: '是百姓要这样做的！', s: 20 }), lF = L(svg, 100, 258, '面子', BADL, 22);
     const da = person(svg, { x: 690, y: GY, h: 160, op: 0, beard: true }); da.face(tl, 0, 'neutral', .01); crownOn(da);
     const na = person(svg, { x: 880, y: GY, h: 150, op: 0, beard: true, f: -1 }); na.face(tl, 0, 'frown', .01);
     const bD = bubble(svg, 700, 150, 240, 58, 690, 236, { c: GOLD, t: '我得罪耶和华了！', s: 22 }), lt = LT(svg, 610, 118, 28, 10);
@@ -283,7 +283,7 @@
     man.pose(tl, tYk + .4, 'stand', .7); man.face(tl, tYk + .7, 'neutral');
     const yk = yokeG(man.root, 0, -man.H * .74, 1); on(tl, yk, tYk + .9, .6);
     // 心里得享安息：走到树下坐下来
-    on(tl, tr, tRs - .4, .7); man.walk(tl, tRs, 700, 1.6); man.pose(tl, tRs + 1.7, 'sitFloor', .7); man.face(tl, tRs + 2, 'smile');
+    on(tl, tr, tRs - .4, .7); man.walk(tl, tRs, 712, 1.6); man.pose(tl, tRs + 1.7, 'relax', .7, { lean: -6, head: -6 }); man.face(tl, tRs + 2, 'smile');
     SHOW(tl, lE, tEz + .2); sparkle(tl, svg, 700, GY - 150, tEz + .6);
   };
 })();
