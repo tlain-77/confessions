@@ -578,9 +578,10 @@
     const ps=xx.map((x,j)=>{
       floor(x-119,x+119);const t=T(56,words[j]),p=kid(x,207,1,{face:'look',op:0,dress:j===1});
       p.show(tl,t-.63,.56);
-      // 本人录音第一遍说“恐惧”，讲到“躲开疼”才过渡至第二遍数算时的“痛苦”。
-      if(!j)off(note(x,158,'恐惧',t-.48,colors[j],39),T(56,'孩子')+.13,.47);
-      note(x,158,words[j],j?t-.48:T(56,'躲开')-.58,colors[j],39);
+      // 保留第四版原读法。补读后，画内词卡从一开始就与新旁白一致。
+      const original = !window.spoken || window.spoken.some(s=>s.includes('我逃避恐惧'));
+      if(!j && original)off(note(x,158,'恐惧',t-.48,colors[j],39),T(56,'孩子')+.13,.47);
+      note(x,158,words[j],(j || !original)?t-.48:T(56,'躲开')-.58,colors[j],39);
       p.to(tl,t,.61,{head:-5,a1:23,e1:49});return p;
     });
     const [a,b,c]=ps,ouch=T(56,'躲开'),shame=T(56,'丢脸'),learn=T(56,'不愿意');

@@ -40,13 +40,17 @@ def library():
     for f in fonts.glob('*.ttf'): assert fc.FcConfigAppFontAddFile(None,str(f).encode())
     return lib
 
-def load(page,ep):
-    render.data=json.load(open('ep28/timing.json' if ep==28 else 'timing.json'))
+def load(page,ep,custom=None):
+    render.data=json.load(open(f'卷一/{ep}/timing.json' if custom else ('ep28/timing.json' if ep==28 else 'timing.json')))
     render.spec=json.load(open('../video/tts/s%d.json'%(ep+5)))['cues']
     render.total=round(render.data[-1]['e']+6.6,3)
     typeface.data=render.data
     typeface.starts=[x['s'] for x in render.data]
     typeface.spec=render.spec
+    if custom:
+        typeface.SUB=[x["t"] for x in render.data]
+        typeface.GLOSSES={};typeface.TITLE={}
+        typeface.subtitle.cache_clear()
     if ep==28:
         typeface.SUB=[x['t'] for x in render.data]
         typeface.TITLE.clear();typeface.GLOSSES=typeface.GLOSSES28
@@ -55,7 +59,7 @@ def load(page,ep):
     page.on('console',lambda m:print(m.text[:200],flush=True) if m.type in ('warning','error') else None)
     page.set_content('<body><div id="scene"></div><canvas width="480" height="270" id="bg"></canvas><canvas width="480" height="270" id="fg"></canvas><div id="grain"></div></body>')
     page.add_script_tag(path='node_modules/gsap/dist/gsap.min.js')
-    page.evaluate('v=>Object.assign(window,v)',dict(align=render.align(),total=render.total,width=1500))
+    page.evaluate('v=>Object.assign(window,v)',dict(align=render.align(),total=render.total,width=1500,spoken=[x['t'] for x in render.data]))
     names=['gsapfix','img/focus','shotcaps','anim','bg','fig']+['fig'+str(i)+x for i in range(11,26) for x in (['','b','c'] if i>=22 else [''])]+['ill']
     body='\n;\n'.join((web/(s+'.js')).read_text() for s in names)
     # 转身时步子先换向，头部仍保持圆形，面部转到中间再向另一侧。
@@ -81,6 +85,8 @@ def load(page,ep):
     }""")
     page.add_script_tag(content=stage)
     page.add_script_tag(path='v2/light.js')
+    if custom:
+        return custom(ep,page)
     files=['v2/bookends','v2/opening','v2/child','v2/grace'] if ep==29 else ['ep28/start','ep28/first','ep28/last']
     for f in files:page.add_script_tag(path=f+'.js')
     scenes=page.evaluate('plan()')

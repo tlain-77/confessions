@@ -123,7 +123,7 @@ class Page:
             for cell in row:
                 g=ink(cell,size)
                 emit(x-8,y-g.shape[0]//2,g)
-                x+=len(cell)*size
+                x+=font('bold',size).getlength(cell)/2 if any(c.isascii() for c in cell) else len(cell)*size
         assert len(self.inks)==len(times),(i,len(self.inks),len(times))
     def paint(self,pic,t,overlay):
         def place(a,x,y,alpha):

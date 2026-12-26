@@ -36,6 +36,7 @@ def panel(rows):
 def page_lead(r):
     # 字头前有较长的引语时，先给出出处，避免显示一张空白的纸。
     i=r['i']
+    if lettering.EP<28:return ''
     texts={58:'他看见了自己灵魂的样子。',62:'从第六章开始，他才讲自己的故事。',
         158:'离开神，是用脚走远的吗？',200:'下一次，我们开始读卷二。',145:'卷一的开头，是赞美。',146:'你造我们是为了你。'}
     return texts.get(i,'')
@@ -45,7 +46,7 @@ def generate(film,page,r,frames,sample=16):
     animated=r['kind'] in ('actor','card','sequence')
     if animated:
         page.evaluate('openScene',r['slot'])
-        if r.get('mixed') and r['i']==83:
+        if lettering.EP==29 and r.get('mixed') and r['i']==83:
             # 这两句话已排在经文里，不再出现在桅杆两侧。
             page.evaluate("""()=>{for(const el of document.querySelectorAll('#scene svg text')){
                if(/^(住了吧|静了吧)/.test(el.textContent))el.setAttribute('visibility','hidden')

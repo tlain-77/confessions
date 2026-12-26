@@ -88,7 +88,7 @@ def heading(overlay,a,r,t,art,opacity):
     if i in [-1,205]:return
     label=spec[i]['sec'].split('：')[-1]
     put(overlay,a,[('◆  ','sans',14,3,GOLD),('忏悔录  ·  逐句精读','sans',23,7,'#ede4d4')],73,71,.64,'l')
-    put(overlay,a,[(('第二十九讲' if EP==29 else '第二十八讲')+'  ·  '+label,'sans',23,6,'#ede4d4')],1847,71,.64,'r')
+    put(overlay,a,[(('第二十'+'五六七八九'[EP-25]+'讲')+'  ·  '+label,'sans',23,6,'#ede4d4')],1847,71,.64,'r')
     put(overlay,a,[(art,'sans',19,2,'#e3dacb')],1847,113,.56*opacity,'r')
     hint=GLOSSES.get(i)
     if r.get('paper') or r.get('typeset'):return

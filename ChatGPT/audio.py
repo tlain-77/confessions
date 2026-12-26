@@ -61,16 +61,16 @@ def decode():
     return wav
 
 
-def voice():
+def voice(stop=1399.4):
     # [a,b] 以原录音秒数计。b > a 时删除 [a,b)，b < a 时在 a 处插入 a-b 秒。
     # 82.959 秒剪去“第”，1125.400 秒剪去误读的受洗年龄，保留后半句。
     # 其余为句间停顿调整。交叉淡化只占被剪掉的样点，不另缩短时间。
     wav = decode()
     with sf.SoundFile(wav) as src, sf.SoundFile(VOICE, 'w', SR, 1, 'PCM_24') as out:
-        assert src.samplerate == SR and src.channels == 1 and len(src) >= round(1399.4 * SR)
+        assert src.samplerate == SR and src.channels == 1 and len(src) >= round(stop * SR)
         out.write(np.zeros(round(LEAD * SR), dtype='float32'))
         fade_in = round(.5 * SR)
-        for a, b in EDITS + [(1399.4, 1399.4)]:
+        for a, b in EDITS + [(stop, stop)]:
             u, v = round(a * SR), round(b * SR)
             seg = src.read(u - src.tell(), dtype='float32')
             if fade_in:
@@ -96,14 +96,14 @@ def voice():
     print(f'{VOICE.name}  {N} samples  {TOTAL:.3f}s', flush=True)
 
 
-def score():
+def score(episode=29):
     # 开场、五个部分、结尾。过门用下一部分的首字定位。
-    spec = json.loads((VIDEO / 'tts/s34.json').read_text(encoding='utf-8'))['cues']
+    spec = json.loads((VIDEO / f'tts/s{episode+5}.json').read_text(encoding='utf-8'))['cues']
     heads = [i for i in range(1, len(spec)) if spec[i]['sec'] != spec[i - 1]['sec']]
     starts = [0.0] + [next(z['s'] for z in SUBS if z['i'] == i) for i in heads]
     mid = SCRATCH / 'score.mid'
     subprocess.run([sys.executable, SCORE, mid, str(TOTAL + 4),
-                    ','.join(map(str, starts)), '29', str(S0), str(S1)], check=True)
+                    ','.join(map(str, starts)), str(episode), str(S0), str(S1)], check=True)
     return mid, starts
 
 
@@ -202,7 +202,7 @@ def subtitles():
     lines = []
     for i, sub in enumerate(SUBS, 1):
         lines.extend([str(i), stamp(sub['s']) + ' --> ' + stamp(sub['e']), sub['t'], ''])
-    (HERE / '第二十九讲-卷一总结-你造我们是为了你（初版）.srt').write_text('\n'.join(lines), encoding='utf-8')
+    (HERE / '存档/第二十九讲初版/第二十九讲-卷一总结-你造我们是为了你（初版）.srt').write_text('\n'.join(lines), encoding='utf-8')
 
 
 if __name__ == '__main__':
@@ -211,7 +211,25 @@ if __name__ == '__main__':
     mode.add_argument('--voice-only', action='store_true', help='只重建旁白')
     mode.add_argument('--mix-only', action='store_true', help='用现有的旁白重建混音')
     mode.add_argument('--subtitles-only', action='store_true', help='只从 timing.json 导出字幕')
+    cli.add_argument('--output-dir', type=Path, help='隔离本次音频文件，需使用新目录')
+    cli.add_argument('--voice-path', type=Path, help='用已修复的等长干声混音，需配合 --mix-only 和 --output-dir')
     args = cli.parse_args()
+    if args.voice_path and not (args.mix_only and args.output_dir):
+        cli.error('--voice-path 需要 --mix-only 和新的 --output-dir')
+    if args.output_dir:
+        if not (args.voice_only or args.mix_only):
+            cli.error('--output-dir 需配合 --voice-only 或 --mix-only')
+        if args.mix_only and not args.voice_path:
+            cli.error('新目录没有干声，请用 --voice-path 指明已处理的干声')
+        WORK = args.output_dir.resolve()
+        MIX = WORK / 'mix.wav'
+        VOICE = args.voice_path.resolve() if args.voice_path else WORK / 'voice.wav'
+        if args.mix_only:
+            with sf.SoundFile(VOICE) as src:
+                if (src.samplerate, src.channels, len(src)) != (SR, 1, N):
+                    cli.error(f'要求 {SR} Hz 单声道，恰好 {N} 个采样')
+        WORK.mkdir(mode=0o700, parents=True, exist_ok=False)
+        SCRATCH = WORK / 'audio'
     SCRATCH.mkdir(parents=True, exist_ok=True)
     validate()
     if not (args.mix_only or args.voice_only):

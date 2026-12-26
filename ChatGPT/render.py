@@ -44,7 +44,7 @@ def setup(p,only=None):
     scripts='\n;\n'.join((web/(x+'.js')).read_text() for x in files)
     page.add_script_tag(content=scripts.replace('(s.f * s.sc).toFixed(3)', '((s.f<0?-1:1)*Math.max(.66,Math.abs(s.f))*s.sc).toFixed(3)'))
     for name in ['stage','bookends']+([only] if only else ['opening','child','grace']):
-        src=Path(name+'.js')
+        src=Path(name+'.js') if name=='stage' else Path('存档/第二十九讲初版')/(name+'.js')
         if not src.exists():continue
         code=src.read_text().rstrip()
         if name in ['opening','child','grace'] and not code.endswith('})();'):code+='\n})();'
@@ -59,8 +59,8 @@ def dimensions(w):
     global W,H,SW,TOP,plate,shade
     W=w;H=round(W*9/16);SW=round(W*.87/4)*4;TOP=round(.528*H-SW/4)
     lib=work/'plate.so'
-    if not lib.exists() or lib.stat().st_mtime < os.stat('plate.cpp').st_mtime:
-        sp.run(['g++','-O3','-fPIC','-shared','plate.cpp','-o',str(lib),'-l:librsvg-2.so.2','-l:libcairo.so.2','-l:libgobject-2.0.so.0','-l:libyuv.so.0'],check=True)
+    if not lib.exists() or lib.stat().st_mtime < os.stat('存档/第二十九讲初版/plate.cpp').st_mtime:
+        sp.run(['g++','-O3','-fPIC','-shared','存档/第二十九讲初版/plate.cpp','-o',str(lib),'-l:librsvg-2.so.2','-l:libcairo.so.2','-l:libgobject-2.0.so.0','-l:libyuv.so.0'],check=True)
     plate=C.CDLL(str(lib))
     P=C.c_void_p;I=C.c_int
     plate.composite.argtypes=[P,I,I,C.c_char_p,I,I,I,P,I,I,I,I,C.c_double,P,I,I]

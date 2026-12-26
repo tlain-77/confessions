@@ -211,7 +211,24 @@ if __name__ == '__main__':
     mode.add_argument('--voice-only', action='store_true', help='只重建旁白')
     mode.add_argument('--mix-only', action='store_true', help='用现有的旁白重建混音')
     mode.add_argument('--subtitles-only', action='store_true', help='只从 timing.json 导出字幕')
+    cli.add_argument('--output-dir', type=Path, help='隔离本次音频文件，需使用新目录')
+    cli.add_argument('--voice-path', type=Path, help='用已修复的等长干声混音，需配合 --mix-only 和 --output-dir')
     args = cli.parse_args()
+    if args.voice_path and not (args.mix_only and args.output_dir):
+        cli.error('--voice-path 需要 --mix-only 和新的 --output-dir')
+    if args.output_dir:
+        if not (args.voice_only or args.mix_only):
+            cli.error('--output-dir 需配合 --voice-only 或 --mix-only')
+        if args.mix_only and not args.voice_path:
+            cli.error('新目录没有干声，请用 --voice-path 指明已处理的干声')
+        WORK = args.output_dir.resolve()
+        MIX = WORK / 'mix.wav'
+        VOICE = args.voice_path.resolve() if args.voice_path else WORK / 'voice.wav'
+        if args.mix_only:
+            with sf.SoundFile(VOICE) as src:
+                if (src.samplerate, src.channels, len(src)) != (SR, 1, N):
+                    cli.error(f'要求 {SR} Hz 单声道，恰好 {N} 个采样')
+        WORK.mkdir(mode=0o700, parents=True, exist_ok=False)
     WORK.mkdir(parents=True, exist_ok=True)
     validate()
     if not (args.mix_only or args.voice_only):
