@@ -32,6 +32,7 @@ section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(19px,3vw,34px);marg
 article{min-width:0;overflow:hidden;border:1px solid #574530;border-radius:8px;background:#1c1916;box-shadow:0 18px 40px #0003}
 img{display:block;aspect-ratio:16/9;background:#0d0d0d;width:100%;height:auto}
 .body{padding:20px clamp(14px,2vw,28px) 22px}
+h2{font:600 clamp(18px,2vw,23px)/1.55 "Noto Serif CJK SC","Songti SC",serif;margin:0 0 12px;text-wrap:balance}
 a{color:var(--gold);text-underline-offset:4px;cursor:pointer}
 .meta{display:flex;justify-content:space-between;gap:5px;font-size:14px;color:#d8c9b4;margin-bottom:20px}
 button,.save{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:.1em;cursor:pointer;border-radius:4px;background:var(--gold);color:#2b1b0f;padding:13px;border:0;text-align:center;text-decoration:none}
@@ -101,7 +102,8 @@ def build(rev):
         links=''.join(f'<a href="{base}{quote(part(ep,n))}" download="{part(ep,n)}">第{c}段</a>' for n,c in enumerate('一二三四',1))
         panels.append(f'''<article data-ep="{ep}" data-base="{base}" aria-label="{title}">
 <img alt="{title}" src="{cover(ep)}">
-<div class="body"><div class="meta"><span>整讲　{d}　·　1080p</span><a href="{srt}" download="{TITLE[ep]}.srt">中文字幕</a></div>
+<div class="body"><h2>{title.split(' · ',1)[1]}</h2>
+<div class="meta"><span>整讲　{d}　·　1080p</span><a href="{srt}" download="{TITLE[ep]}.srt">中文字幕</a></div>
 <button>下载第 {ep} 讲　{size/1e6:.0f} MB</button><a class="save" hidden>保存整讲 MP4</a>
 <progress max="1" value="0" hidden></progress>
 <div class="status" role="status">{'00:46 开始通读，03:06 开始逐句讲解。' if ep==28 else '00:59 回到卷一，19:07 用三句话收尾。'}</div>
