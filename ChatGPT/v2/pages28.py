@@ -112,7 +112,7 @@ class Page:
         emit(x0+100-14,y0+128+line-initial.shape[0]//2,initial)
         # 如「主，你是伟大的」，把首字后的停顿排在首字与首行间，和首字一起显现。
         if len(first)>1:
-            assert first[1:] in ('，','！','。','？')
+            assert first[1:] in ('，','！','。','？','、','：','；')
             side=ink(first[1:],round(size*.66))
             self.tail=(self.inks[0][0],side,round(x0+100+size*3.01)-8,
                        y0+128+line//2-side.shape[0]//2)

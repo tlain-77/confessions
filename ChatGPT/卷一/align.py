@@ -1,0 +1,191 @@
+"""以实录校准字头，输出差异清单，复核后生成共用的剪口、字幕与动作时间。"""
+import argparse
+from difflib import SequenceMatcher
+from functools import lru_cache
+import re
+import subprocess as sp
+import numpy as np
+import soundfile as sf
+from pypinyin import lazy_pinyin
+from common import *
+
+
+def transcribe(ep, model):
+    from scipy.ndimage import maximum_filter1d, uniform_filter1d
+    import sherpa_onnx
+    cache = work(ep)
+    orig = cache/'orig.wav'
+    sp.run(['ffmpeg','-nostdin','-v','error','-y','-i',source(ep),'-ac','1','-ar','16000',orig],check=True)
+    x,sr = sf.read(orig,dtype='float32')
+    e = 10*np.log10(1e-10+np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1))
+    score = uniform_filter1d(e,size=25)+maximum_filter1d(e,size=31)
+    edges = [0]
+    while len(e)-edges[-1]>1600:
+        opts = np.arange(edges[-1]+600,edges[-1]+1550)
+        edges.append(int(opts[np.argmin(score[opts]+.006*abs(opts-edges[-1]-1100))]))
+    edges.append(len(e))
+    rec = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=str(model/'model.int8.onnx'),
+        tokens=str(model/'tokens.txt'), language='zh', use_itn=False, num_threads=1)
+    out = []
+    for a,b in zip(edges,edges[1:]):
+        st = rec.create_stream()
+        st.accept_waveform(sr,x[a*160:b*160])
+        rec.decode_stream(st)
+        r = st.result
+        out.append(dict(start=a/100,end=b/100,text=r.text,tokens=list(r.tokens),
+                        times=[round(a/100+v,3) for v in r.timestamps]))
+        print(ep, b/100, 's',flush=True)
+    save(cache/'rec.json',out)
+
+
+def han(x):
+    return re.sub('[^一-鿿]', '', x)
+
+
+def lines(text):
+    # 优先按句读分行。每行维持一个意群，避免字幕一闪而过。
+    text = text.strip()
+    for mark in ['"', "'"]:
+        parts = text.split(mark)
+        text = parts[0]+''.join(('“' if i%2==0 else '”')+p for i,p in enumerate(parts[1:]))
+    if text.count('“')!=text.count('”'):
+        text = text.strip('“”')
+    if '|' in text:
+        return text.split('|')
+    n = len(text)
+    @lru_cache(None)
+    def best(i):
+        if i == n:
+            return 0, []
+        options = []
+        for k in range(i+1,min(i+26,n)+1):
+            part = text[i:k]
+            if not han(part) or part[-1] in '“《（' or (k<n and text[k] in '”》，。！、；：？）'):
+                continue
+            if k<n and re.match('[A-Za-z]',text[k]) and re.match('[A-Za-z]',text[k-1]):
+                continue
+            gap = 0 if k==n or part[-1] in '。！；？' else 2 if part[-1] in '，：”' else 4 if part[-1]=='、' else 19
+            cost, tail = best(k)
+            penalty = (.05*(len(part)-16)**2 + 4*max(0,6-len(part))**2 + 1.5*max(0,len(part)-22)**2)
+            options.append((cost+gap+penalty,[part.strip()]+tail))
+        return min(options,default=(1e6, []))
+    return best(0)[1]
+
+
+def compare(ep):
+    cache = work(ep)
+    cfg = path(ep)/'口播.json'
+    changes = read(cfg) if cfg.is_file() else {}
+    cues = spec(ep)['cues']
+    text = [changes.get(str(i),c['sub']) for i,c in enumerate(cues)]
+    text[0] = 'Hello，我是 tlain。|那么我们继续'+('来' if ep!=27 else '')+'读《忏悔录》。|'+text[0]
+    parts = [(i,s) for i,t in enumerate(text) for s in lines(t)]
+    asr = read(cache/'rec.json')
+    seq = [(c,t) for row in asr for word,t in zip(row['tokens'],row['times']) for c in han(word)
+           if not any(a<=t<b for a,b in changes.get('cuts',[]))]
+    spoken = ''.join(c for c,t in seq)
+    written = ''.join(han(t) for i,t in parts)
+    indices = [i for i,t in parts for _ in han(t)]
+    assert set(indices)==set(range(len(cues)))
+    @lru_cache(None)
+    def syllable(c):
+        return lazy_pinyin(c)[0]
+    sm = SequenceMatcher(None,list(map(syllable,spoken)),list(map(syllable,written)),autojunk=False)
+    ts = np.full(len(written),np.nan)
+    diffs = []
+    for op,a,b,c,d in sm.get_opcodes():
+        if op!='equal':
+            diffs.append((indices[min(c,len(indices)-1)],seq[min(a,len(seq)-1)][1],
+                          written[max(0,c-5):c],written[c:d],spoken[a:b],written[d:d+5]))
+        if b>a and d>c:
+            ts[c:d] = np.interp(np.linspace(0,b-a-1,d-c),np.arange(b-a),[t for z,t in seq[a:b]])
+    known = np.flatnonzero(np.isfinite(ts))
+    # 插值补齐自动识别漏字。长段落差异必须回到原声检查。
+    ts = np.interp(np.arange(len(ts)),known,ts[known])
+    output = [f'{i:3} {t:7.2f} {left}【{old}→{new}】{right}' for i,t,left,old,new,right in diffs]
+    (cache/'diff.txt').write_text('\n'.join(output)+'\n')
+    print(ep,len(spoken),len(written),round(sm.ratio(),4),'差异',len(diffs))
+    if sm.ratio()<.85:
+        raise ValueError('原声和分句不匹配')
+    return parts,ts,cues,changes
+
+
+def build(ep):
+    parts,ts,cues,changes = compare(ep)
+    cache = work(ep)
+    x,sr = sf.read(cache/'orig.wav',dtype='float32')
+    assert sr == 16000
+    e = 10*np.log10(1e-11+np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1))
+    active = np.where(e>-38)[0]
+    first = {25:.51,26:.73,27:.86}[ep]
+    lead = round(7-first,3)
+    last = min(len(e)/100-.3,active[-1]/100+.24)
+    silence = [((active[k]+1)/100,active[k+1]/100) for k in np.where(np.diff(active)>=14)[0] if active[k]>150]
+    raw = []
+    pos = 0
+    for i,t in parts:
+        words = ts[pos:pos+len(han(t))].tolist()
+        pos += len(words)
+        start = words[0] if raw else first
+        if raw and start<=raw[-1]['words'][-1]:
+            raise ValueError(f'漏字需复听 {i} {t} {start}')
+        raw.append(dict(i=i,t=t,s=start,words=words))
+    chapters = {i for i in range(1,len(cues)) if cues[i]['sec']!=cues[i-1]['sec']}
+    heads = {r['s'] for n,r in enumerate(raw) if r['i'] in chapters and raw[n-1]['i']!=r['i']}
+    cuts = [*changes.get('cuts',[])]
+    # 保留呼吸，长静默仅截中段。分节时留出翻页与音乐过门。
+    for a,b in silence:
+        if any(a<v+.15 and b>u-.15 for u,v in cuts):
+            continue
+        dur = b-a
+        if any(b-.35<=h<=b+.25 for h in heads):
+            keep = 1.78
+        elif dur>.63:
+            keep = min(.79,.53+.22*(dur-.63))
+        else:
+            continue
+        mid = (a+b)/2
+        if dur>keep+.03:
+            cuts.append([round(float(a+keep/2),3),round(float(b-keep/2),3)])
+        elif keep>dur+.05:
+            cuts.append([round(float(mid),3),round(float(mid+dur-keep),3)])
+    cuts.sort()
+    if any(max(a,b)+.06>c for (a,b),(c,d) in zip(cuts,cuts[1:])):
+        raise ValueError('相邻剪口距离过短')
+    def shift(t):
+        return round(float(t+lead-sum(max(0,min(t,b)-a) if b>a else (b-a if t>=a else 0) for a,b in cuts)),3)
+    rows = []
+    for k,r in enumerate(raw):
+        words = [shift(t) for t in r['words']]
+        start = shift(r['s'])
+        end = min(shift(raw[k+1]['s']),max(start+.94,words[-1]+.44)) if k+1<len(raw) else shift(last)
+        row = dict(i=r['i'],s=start,e=round(end,3),words=words,t=r['t'])
+        if not start<=words[0]<=words[-1]<row['e']:
+            raise ValueError(str(row))
+        rows.append(row)
+    assert all(u['e']<=v['s'] for u,v in zip(rows,rows[1:]))
+    save(path(ep)/'timing.json',rows)
+    save(path(ep)/'edits.json',dict(lead=lead,stop=round(float(last+.28),3),cuts=cuts))
+    srt(ep).write_text('\n'.join(f"{k}\n{stamp(r['s'])} --> {stamp(r['e'])}\n{r['t']}\n" for k,r in enumerate(rows,1)))
+    out=[]
+    for j,r in enumerate(changes.get('repairs',[]),1):
+        ref=changes['reference']
+        z=dict(r,start=shift(r['start']),end=shift(r['end']),
+               reference=dict(ref,start=shift(ref['start']),end=shift(ref['end'])))
+        save(path(ep)/f'补读{j}.json',z)
+    print(ep, round(rows[-1]['e']+6.6,3),len(rows),'条字幕',len(cuts),'处停顿调整')
+    print('检查长短句',[(r['i'],r['t'],round(r['e']-r['s'],2)) for r in rows if not .75<=r['e']-r['s']<=7.7])
+
+
+if __name__=='__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('ep',type=int,choices=EPISODES)
+    ap.add_argument('step',choices=('transcribe','compare','build'))
+    ap.add_argument('--model',type=Path,default=Path('.work/audio/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17'))
+    args=ap.parse_args()
+    if args.step=='transcribe':
+        transcribe(args.ep,args.model)
+    elif args.step=='compare':
+        compare(args.ep)
+    else:
+        build(args.ep)
