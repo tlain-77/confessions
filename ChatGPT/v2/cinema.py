@@ -14,7 +14,7 @@ from camera import Film,Atmosphere,shots,W,H
 import lettering as typeface
 
 FPS=30
-work=Path('.work/v2')
+work=Path('.work/v3')
 web=Path('../video/web')
 work.mkdir(exist_ok=True,parents=True)
 def library():
@@ -25,13 +25,14 @@ def library():
     lib=C.CDLL(str(so))
     P,I,F=C.c_void_p,C.c_int,C.c_float
     lib.mesh.argtypes=[P,P,I,I,I,I,F,F,F,F,F,F,F]
+    lib.mount.argtypes=[P,P,I,I,F,F]
     lib.coords.argtypes=[P,F,F,F,F]
     lib.screen.argtypes=[P,P,P,I]
     lib.svg.argtypes=[P,I,I,C.c_char_p,I,C.c_double]
     lib.actor.argtypes=[P,P,P,I,I,I,I]
     lib.over.argtypes=[P,P,I,I,I,I,I]
     lib.yuv.argtypes=[P,P]
-    fonts=work/'fonts'
+    fonts=Path('.work/v2/fonts')
     if not (fonts/'LXGWWenKai-Regular.ttf').is_file():raise ValueError('需要霞鹜文楷')
     # 只为渲染进程注册字体。
     fc=C.CDLL('libfontconfig.so.1')
@@ -89,7 +90,9 @@ def load(page,ep):
         r['paper']=ep==28 and i in [*range(8,17),20,29,50,62,72,90,98,120,131]
         r['card']=r['chapter'] or i in [-1,205]
         assert r['end']>0
-    shots(scenes)
+    global motion
+    motion=shots(page,scenes,render.data,render.total)
+    (work/f"{ep}-camera.json").write_text(json.dumps(motion,ensure_ascii=False,indent=1))
     (work/f'{ep}-scenes.json').write_text(json.dumps(scenes,ensure_ascii=False,indent=1))
     return scenes
 def fg(lib,a,xml,r,u):
@@ -113,7 +116,7 @@ def render_one(film,r,t,air,xml,card=None):
     lib=film.lib
     if card:card.paint(pic,t,lib.over)
     else:fg(lib,pic,xml,r,t)
-    typeface.heading(lib.over,pic,r,t)
+    typeface.heading(lib.over,pic,r,t,film.cap,film.capAlpha)
     return pic
 
 def fill(film,page,r,frames,sample=16):
@@ -192,7 +195,7 @@ if __name__=='__main__':
         b=pw.chromium.launch(executable_path='/usr/bin/chromium')
         page=b.new_page(viewport={'width':1920,'height':1080})
         reel=load(page,args.episode)
-        film=Film(lib)
+        film=Film(lib,motion)
         if args.stills:stills(film,page,reel,args.stills)
         elif args.range:write_chunk(film,page,reel,*args.range,work/'test.mp4')
         elif args.render:

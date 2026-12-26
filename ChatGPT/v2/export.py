@@ -2,6 +2,12 @@
 import argparse, json, os, subprocess as sp
 from pathlib import Path
 from hashlib import sha256
+from tempfile import TemporaryDirectory
+import shutil
+if __package__:
+    from .names import TITLE, master, dist, directory, part
+else:
+    from names import TITLE, master, dist, directory, part
 os.chdir(Path(__file__).resolve().parents[1])
 
 def probe(path):
@@ -13,11 +19,12 @@ def ff(*args):
 class Export:
     def __init__(self,ep):
         self.ep=ep
-        self.work=Path('.work/v2')/str(ep)
+        self.work=Path('.work/v3')/str(ep)
         self.scene=json.loads(self.work.with_name(str(ep)+'-scenes.json').read_text())
         self.audio=Path('.work/ep28/mix.wav' if ep==28 else '.work/mix.wav')
-        self.master=Path('master/'+('28-1080p' if ep==28 else '29-v2')+'.mp4')
-        self.dist=Path(f'master/ChatGPT-{ep}.mp4')
+        self.master=master(ep)
+        self.dist=dist(ep)
+        self.tmp=Path(os.environ.get('FILM_TEMP',str(self.work))).resolve()
         self.master.parent.mkdir(exist_ok=True)
         rows=json.loads(Path('ep28/timing.json' if ep==28 else 'timing.json').read_text())
         self.duration=round(rows[-1]['e']+6.6,3)
@@ -69,46 +76,59 @@ class Export:
         for (t,title),(u,_) in zip(self.chapters,self.chapters[1:]+[(self.duration,'')]):
             body+=f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(t*1000)}\nEND={round(u*1000)}\ntitle={title}\n'
         meta.write_text(body)
-        tmp=self.work/'assembly.tmp.mp4'
+        self.scratch=TemporaryDirectory(dir=self.tmp)
+        tmp=Path(self.scratch.name)/'assembly.tmp.mp4'
+        track=self.work/'verified.m4a'
+        codec=['-c:a','copy'] if track.is_file() else ['-c:a','aac','-b:a','192k']
+        if track.is_file():self.audio=track
         ff('-f','concat','-safe',0,'-i',concat,'-i',self.audio,'-f','ffmetadata','-i',meta,
            '-map','0:v:0','-map','1:a:0','-map_metadata',2,'-map_chapters',2,
-           '-metadata:s:a:0','language=zho','-c:v','copy','-c:a','aac','-b:a','192k',
+           '-metadata:s:a:0','language=zho','-c:v','copy',*codec,
            '-movflags','+faststart',tmp)
         self.verify(tmp,3_000_000_000)
-        tmp.replace(self.master)
+        if os.getenv('RECYCLE_SHOTS')=='1':
+            # 母版核验通过后才回收本次渲染的无声缓存。
+            ff('-xerror','-threads',2,'-i',tmp,'-map','0:v','-map','0:a','-f','null','-')
+            for i in range(0,len(self.scene),4):
+                (self.work/f'{i:03d}.mp4').unlink()
+        self.save(tmp,self.master)
+    def save(self,tmp,dest):
+        partial=dest.with_suffix('.tmp.mp4')
+        shutil.move(tmp,partial)
+        partial.replace(dest)
+        self.scratch.cleanup()
     def compact(self):
         # 预留音频、索引、封装开销。按两遍统计分配，兼顾大幅运动和细小的字。
-        size=371_000_000
+        size=364_000_000
         bitrate=int(size*8/1000/self.duration)-192
+        marks=[]
+        # 在自然换气处提供足够多的可独立解码入口，避免中途割断句子。
+        timing=json.loads(Path('ep28/timing.json' if self.ep==28 else 'timing.json').read_text())
+        for k,row in enumerate(timing[:-1]):
+            gap=timing[k+1]['s']-row['e']
+            if gap>=.18 and (not marks or row['e']-marks[-1]>3.9):
+                marks.append((row['e']+gap/2))
+        self.scratch=TemporaryDirectory(dir=self.tmp)
         args=['-threads',2,'-i',self.master,'-map','0:v:0','-c:v','libx264',
               '-preset','medium','-threads',3,'-profile:v','high','-pix_fmt','yuv420p',
+              '-force_key_frames',','.join(f'{x:.4f}' for x in marks),'-g',155,
               '-b:v',f'{bitrate}k','-x264-params','aq-mode=3:aq-strength=1.12:deblock=-1,-1',
               '-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',
-              '-passlogfile',self.work/'web']
-        tmp=self.work/'web.tmp.mp4'
+              '-passlogfile',Path(self.scratch.name)/'web']
+        tmp=Path(self.scratch.name)/'web.tmp.mp4'
         print('pass 1',bitrate,'kb/s',flush=True)
         ff(*args,'-pass',1,'-an','-f','null','/dev/null')
         print('pass 2',flush=True)
         ff(*args,'-pass',2,'-map','0:a:0','-map_chapters',0,'-c:a','copy','-movflags','+faststart',tmp)
         self.verify(tmp,400_000_000)
-        tmp.replace(self.dist)
+        self.save(tmp,self.dist)
     def check(self):
         self.verify(self.master,3_000_000_000)
         self.verify(self.dist,400_000_000)
-    def preview(self):
-        # 片头之后的动作和原文，截取成片的连续片段。
-        name=Path(f'v2/{self.ep}-preview.mp4')
-        duration=79.23 if self.ep==28 else 58.8
-        ff('-threads',2,'-i',self.master,'-t',duration,'-map_chapters',-1,
-           '-map','0:v:0','-map','0:a:0','-threads',3,'-c:v','libx264','-preset','medium',
-           '-b:v','2180k','-c:a','copy','-movflags','+faststart',name)
-        assert name.stat().st_size<27_000_000
-        print(name,name.stat().st_size,flush=True)
-
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('episode',type=int,choices=[28,29])
-    parser.add_argument('steps',nargs='+',choices=['assemble','compact','check','preview'])
+    parser.add_argument('steps',nargs='+',choices=['assemble','compact','check'])
     options=parser.parse_args()
     out=Export(options.episode)
     for task in options.steps:getattr(out,task)()

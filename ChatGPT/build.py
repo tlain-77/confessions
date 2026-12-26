@@ -6,7 +6,7 @@ import sys
 
 WORK=Path('.work')
 WORK.mkdir(exist_ok=True)
-MASTER=Path('master/29-1080p.mp4')
+MASTER=Path('master/第二十九讲-卷一总结-你造我们是为了你（初版高清）.mp4')
 MASTER.parent.mkdir(exist_ok=True)
 rows=json.loads(Path('timing.json').read_text())
 fps=24
@@ -67,8 +67,8 @@ def verify(path,budget):
 def compact():
     ff('-i',MASTER,'-map','0:v:0','-map','0:a:0','-map_chapters','0',
        '-threads','3','-c:v','libx264','-tune','animation',
-       '-g','216','-preset','veryfast','-b:v','451k','-c:a','aac','-b:a','96k','-movflags','+faststart','29.mp4')
-    verify('29.mp4',100_000_000)
+       '-g','216','-preset','veryfast','-b:v','451k','-c:a','aac','-b:a','96k','-movflags','+faststart','第二十九讲-卷一总结-你造我们是为了你（初版）.mp4')
+    verify('第二十九讲-卷一总结-你造我们是为了你（初版）.mp4',100_000_000)
 
 def excerpts():
     # 四个片段均取自成片，保留片中实际的节奏和原声。
@@ -81,7 +81,7 @@ def excerpts():
     f.append(''.join(f'[v{j}][a{j}]' for j in range(len(clips)))+f'concat=n={len(clips)}:v=1:a=1[v][a]')
     ff(*inputs,'-filter_complex_threads','2','-filter_complex',';'.join(f),'-map','[v]','-map','[a]',
        '-map_chapters','-1','-metadata','title=第 29 讲 · 四段动作预览','-threads','3',
-       '-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','128k','-movflags','+faststart','29-preview.mp4')
+       '-c:v','libx264','-preset','veryfast','-crf','18','-c:a','aac','-b:a','128k','-movflags','+faststart','第二十九讲-卷一总结-你造我们是为了你（初版节选）.mp4')
 
 if __name__=='__main__':
     tasks={'render':render,'assemble':assemble,'preview':excerpts,'compact':compact}

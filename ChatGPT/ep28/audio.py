@@ -2,7 +2,7 @@
 
 依赖 Python 3、numpy、soundfile、mido、pyFluidSynth、libfluidsynth、ffmpeg。
 默认音色为 TimGM6mb。用 SOUNDFONT 环境变量可指定自己的 GM 音色库。
-在 ChatGPT 下运行 python3 ep28/audio.py，输出 ep28/28.srt 和 .work/ep28/mix.wav。
+在 ChatGPT 下运行 python3 ep28/audio.py，输出 ep28/第二十八讲-我的存在就是你所赐与的.srt 和 .work/ep28/mix.wav。
 """
 import argparse
 import json
@@ -202,7 +202,7 @@ def subtitles():
     lines = []
     for i, sub in enumerate(SUBS, 1):
         lines.extend([str(i), stamp(sub['s']) + ' --> ' + stamp(sub['e']), sub['t'], ''])
-    (HERE / '28.srt').write_text('\n'.join(lines), encoding='utf-8')
+    (HERE / '第二十八讲-我的存在就是你所赐与的.srt').write_text('\n'.join(lines), encoding='utf-8')
 
 
 if __name__ == '__main__':

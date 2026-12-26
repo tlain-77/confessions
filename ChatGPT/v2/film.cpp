@@ -105,3 +105,37 @@ int yuv(const B* rgb,B* dst) {
     return sws_scale(s,src,pitch,0,1080,out,stride);
 }
 }
+
+// 按原工程 .shot.fit 的中心位置取样并在外侧加阴影。边缘覆盖率按像素计算。
+extern "C" void mount(B* dest,const B* image,int w,int h,float left,float top){
+    const float rw=1920-2*left,rh=1080-2*top;
+    const float sx=w/rw,sy=h/rh;
+    for(int j=0;j<1080;j++){
+        float y=j+.5f-top,dy=std::max(-y,y-rh);
+        if(dy>132.f)continue;
+        float py=std::clamp(y*sy-.5f,0.f,h-1.005f);
+        int v=(int)py;float ty=py-v;
+        for(int i=std::max(0,int(left)-130);i<std::min(1920,int(1920-left)+131);i++){
+            float x=i+.5f-left,dx=std::max(-x,x-rw);
+            float dist=std::max(dx,dy);
+            B* pixel=dest+4*(j*1920+i);
+            float alpha=std::clamp(.5f-dist,0.f,1.f);
+            if(alpha<1.f){
+                float d=std::max(0.f,std::max(dx,std::max(24.f-y,y-rh-24.f)))/114.f;
+                float tint=1-.38f*std::pow(std::max(0.f,1-d),3.f);
+                float edge=std::max(0.f,1-std::abs(dist-.6f))*.14f;
+                for(int k=0;k<3;k++)pixel[k]=int(pixel[k]*tint*(1-edge)+edge*(k==0?170:k==1?230:255)+.5f);
+                if(alpha<=0.f)continue;
+            }
+            float px=std::clamp(x*sx-.5f,0.f,w-1.005f);
+            int u=int(px);float tx=px-u;
+            const B* s=image+4*(v*w+u);
+            for(int k=0;k<3;k++){
+                float a=s[k]+tx*(s[k+4]-s[k]);
+                float b=s[k+4*w]+tx*(s[k+4*w+4]-s[k+4*w]);
+                float value=a+ty*(b-a);
+                pixel[k]=std::clamp(int(pixel[k]+alpha*(value-pixel[k])+.5f),0,255);
+            }
+        }
+    }
+}

@@ -2,9 +2,7 @@
 
 ## 第二十八讲　我的存在就是你所赐与的
 
-[观看第 28 讲开头 1 分 19 秒](28-preview.mp4)
-
-[本人录音](../../video/rec/self30/src.mp3)　·　[原文与讲稿](../../video/tts/s33.json)　·　[下载字幕](../ep28/28.srt)
+[本人录音](../../video/rec/self30/src.mp3)　·　[原文与讲稿](../../video/tts/s33.json)　·　[下载字幕](../ep28/第二十八讲-我的存在就是你所赐与的.srt)
 
 从 00:46 开始通读第二十章的九句原文。朱红首字和宋体正文按原文排印。底部字幕保留录音的实际用词，所以两处文字偶有不同。03:06 起，每句话先重读，再讲解。讲解中引用经文时，画面上方标出书名和章节。
 
@@ -27,9 +25,7 @@
 
 ## 第二十九讲　你造我们是为了你
 
-[观看第 29 讲开头 59 秒](29-preview.mp4)
-
-[本人录音](../../video/rec/self31/src.mp3)　·　[卷一总结讲稿](../../video/tts/s34.json)　·　[下载字幕](29.srt)
+[本人录音](../../video/rec/self31/src.mp3)　·　[卷一总结讲稿](../../video/tts/s34.json)　·　[下载字幕](第二十九讲-卷一总结-你造我们是为了你.srt)
 
 第 29 讲回顾卷一，按原讲稿保留所引经文。08:06 的风浪、12:40 的法官、21:06 的梨树，分别可以看人物如何应对环境变化、转身回应他人和接触道具。
 
@@ -43,6 +39,12 @@
 | 14:35 | 神没有放手 |
 | 19:07 | 收尾的三句话 |
 | 20:49 | 下次，卷二 |
+
+## 背景运动
+
+第 28 讲有 129 场人物与原文动画、233 个背景镜头，第 29 讲有 124 场动画、286 个背景镜头。人物按录音中的词句做动作，画作另按[本人录制的分镜脚本](../../video/web/shots.js)排镜头。分句长于 6 秒时，优先在字幕停顿处换到同一幅画的局部。相邻两幅画重叠 0.7 秒，切换背景时，人物继续完成手里的动作。
+
+全景和局部按原片的画面焦点轮换，镜头匀速推拉 6%，水平移动最多 140 像素，垂直移动最多 90 像素。小幅画作居中，四周以同一幅画的模糊图反向推拉。对应第 28、29 讲，背景镜头平均分别为 5.02 和 4.51 秒。
 
 ## 画面与声音
 
@@ -67,10 +69,12 @@ python3 v2/cinema.py --episode 28 --stills 1 6 23 30 49 84 102
 python3 v2/cinema.py --episode 29 --stills 1 42 71 92 119
 for ep in 29 28; do
     python3 v2/cinema.py --episode "$ep" --render
-    python3 v2/export.py "$ep" assemble compact check preview
+    python3 v2/export.py "$ep" assemble compact check
+    python3 v2/parts.py "$ep"
+    python3 v2/join.py "$ep"
 done
 ```
 
-输出为 1920 × 1080、30 帧每秒、BT.709、H.264 视频和 48 kHz 立体声 AAC。母版按 CRF 16 和 slow 预设编码。发布版另做两遍码率分配，保留音轨和 MP4 章节。母版在 master 下，渲染缓存和抽查帧在 .work/v2 下。每四个镜头保存一个片段，渲染中断后重跑命令即可接续。如有修改分镜，需清理涉及变更和两端转场的缓存片段后再渲染。
+输出为 1920 × 1080、30 帧每秒、BT.709、H.264 视频和 48 kHz 立体声 AAC。母版按 CRF 16 和 slow 预设编码。发布版另做两遍码率分配，保留音轨和 MP4 章节。母版在 master 下，渲染缓存和抽查帧在 .work/v3 下。每四个镜头保存一个片段，渲染中断后重跑命令即可接续。如有修改分镜，需清理涉及变更和两端转场的缓存片段后再渲染。
 
-本次使用的景深图已随工程保存。需要补充新画时，先用 cinema.py 生成该讲分镜表，安装 onnxruntime，并将 [Depth Anything V2 Small 的 ONNX 文件](https://huggingface.co/onnx-community/depth-anything-v2-small/blob/main/onnx/model.onnx) 放在 .work/v2/models/depth.onnx 下，运行 `python3 v2/depth.py .work/v2/28-scenes.json`。
+本次使用的景深图已随工程保存。需要补充新画时，先用 cinema.py 生成该讲分镜表，安装 onnxruntime，并将 [Depth Anything V2 Small 的 ONNX 文件](https://huggingface.co/onnx-community/depth-anything-v2-small/blob/main/onnx/model.onnx) 放在 .work/v2/models/depth.onnx 下，运行 `python3 v2/depth.py .work/v3/28-scenes.json`。

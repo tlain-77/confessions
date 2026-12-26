@@ -16,7 +16,7 @@ def run():
     img=Path('../video/web/img')
     out=Path('v2/depth')
     out.mkdir(exist_ok=True)
-    inputs=sys.argv[1:] or ['.work/v2/29-scenes.json','.work/v2/28-scenes.json']
+    inputs=sys.argv[1:] or ['.work/v3/29-scenes.json','.work/v3/28-scenes.json']
     sources={s['bg'] for path in inputs for s in json.load(open(path))}
     for name in sorted(sources):
         fn=out/(name+'.png')

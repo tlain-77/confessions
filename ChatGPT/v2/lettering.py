@@ -83,13 +83,13 @@ def put(overlay,a,items,x,y,op=1,anchor='c'):
     l=round(x-{'c':w/2,'r':w-30,'l':30}[anchor]);top=round(y-h/2)
     assert l>=0 and l+w<=1920 and top>=0 and top+h<=1080,(items,l,top,w,h)
     overlay(a.ctypes.data,v.ctypes.data,l,top,w,h,int(op*255+.5))
-def heading(overlay,a,r,t):
+def heading(overlay,a,r,t,art,opacity):
     i=r['i']
     if i in [-1,205]:return
     label=spec[i]['sec'].split('：')[-1]
     put(overlay,a,[('◆  ','sans',14,3,GOLD),('忏悔录  ·  逐句精读','sans',23,7,'#ede4d4')],73,71,.64,'l')
     put(overlay,a,[(('第二十九讲' if EP==29 else '第二十八讲')+'  ·  '+label,'sans',23,6,'#ede4d4')],1847,71,.64,'r')
-    put(overlay,a,[(r['cap'],'sans',19,2,'#e3dacb')],1847,113,.56,'r')
+    put(overlay,a,[(art,'sans',19,2,'#e3dacb')],1847,113,.56*opacity,'r')
     hint=GLOSSES.get(i)
     if r.get('paper'):return
     title=TITLE.get(i,r['title'])

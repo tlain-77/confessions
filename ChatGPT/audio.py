@@ -2,7 +2,7 @@
 
 依赖 Python 3、numpy、soundfile、mido、pyFluidSynth、libfluidsynth、ffmpeg。
 默认音色为 TimGM6mb。用 SOUNDFONT 环境变量可指定自己的 GM 音色库。
-运行 python3 audio.py，输出 29.srt、.work/voice.wav 和 .work/mix.wav。
+运行 python3 audio.py，输出 第二十九讲-卷一总结-你造我们是为了你（初版）.srt、.work/voice.wav 和 .work/mix.wav。
 """
 import argparse
 import json
@@ -202,7 +202,7 @@ def subtitles():
     lines = []
     for i, sub in enumerate(SUBS, 1):
         lines.extend([str(i), stamp(sub['s']) + ' --> ' + stamp(sub['e']), sub['t'], ''])
-    (HERE / '29.srt').write_text('\n'.join(lines), encoding='utf-8')
+    (HERE / '第二十九讲-卷一总结-你造我们是为了你（初版）.srt').write_text('\n'.join(lines), encoding='utf-8')
 
 
 if __name__ == '__main__':
