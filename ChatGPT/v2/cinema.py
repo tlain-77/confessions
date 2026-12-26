@@ -97,9 +97,9 @@ def load(page,ep):
     return scenes
 def fg(lib,a,xml,r,u):
     # 保留上方题注区，画面下沿和字幕区之间另留呼吸空间。
-    sw=1740 if r['card'] else (1460 if r['title'] or r['i'] in typeface.GLOSSES else 1540)
+    sw=r.get('actorWidth') or (1740 if r['card'] else (1460 if r['title'] or r['i'] in typeface.GLOSSES else 1540))
     sh=sw//2
-    top=round((538 if r['card'] else (576 if sw==1460 else 552))-sh/2)
+    top=r.get('actorTop',round((538 if r['card'] else (576 if sw==1460 else 552))-sh/2))
     b=xml.encode()
     # 在两倍采样层上栅格化细线，按面积降采样后单独合成柔光。
     ratio=2
@@ -146,7 +146,7 @@ def finish(lib,a,f):
 def encode(name):
     return sp.Popen(['ffmpeg','-y','-v','error','-nostdin','-f','rawvideo','-pix_fmt','yuv420p','-s','1920x1080','-framerate','30','-i','-','-an','-c:v','libx264','-threads','3','-preset','slow','-crf','16','-profile:v','high','-x264-params','aq-mode=3:aq-strength=1.1:deblock=-1,-1','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',str(name)],stdin=sp.PIPE)
 def shot_number(r):return round(r['start']*FPS)
-def write_chunk(film,page,scenes,lo,hi,name):
+def write_chunk(film,page,scenes,lo,hi,name,generate=fill):
     # 先让两张画接着走完 24 帧的交叠，再覆盖同期字幕。
     start=shot_number(scenes[lo])
     stop=shot_number(scenes[hi]) if hi<len(scenes) else round(render.total*FPS)
@@ -160,7 +160,7 @@ def write_chunk(film,page,scenes,lo,hi,name):
         a=shot_number(r);b=round((r['start']+r['end'])*FPS)
         low=max(start,a-8);high=min(stop,b+16)
         if high<=low:continue
-        for f,image in fill(film,page,r,range(low,high)):
+        for f,image in generate(film,page,r,range(low,high)):
             if f in pending:
                 v=typeface.fade(f-a+8,24)
                 cv2.addWeighted(image,v,pending.pop(f),1-v,0,dst=image)

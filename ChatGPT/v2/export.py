@@ -17,9 +17,9 @@ def ff(*args):
     sp.run(['ffmpeg','-nostdin','-v','error','-y',*map(str,args)],check=True)
 
 class Export:
-    def __init__(self,ep):
+    def __init__(self,ep,workspace='.work/v3'):
         self.ep=ep
-        self.work=Path('.work/v3')/str(ep)
+        self.work=Path(workspace)/str(ep)
         self.scene=json.loads(self.work.with_name(str(ep)+'-scenes.json').read_text())
         self.audio=Path('.work/ep28/mix.wav' if ep==28 else '.work/mix.wav')
         self.master=master(ep)

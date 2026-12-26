@@ -77,10 +77,14 @@ def layout(chars,sz):
 class Page:
     def __init__(self,r):
         i=r['i'];repeat=i in REREAD
-        j=REREAD.index(i) if repeat else i-8
-        sub=render.spec[i]['sub'].strip('"')
-        times=render.align()[i]['times']
-        label='卷一 · 第二十章 · '+('第'+'一二三四五六七八九'[j]+'句' if repeat else '通读')
+        if 'passage' in r:
+            label,sub,times=r['passage']
+        else:
+            j=REREAD.index(i) if repeat else i-8
+            sub=render.spec[i]['sub'].strip('"')
+            times=render.align()[i]['times']
+            label='卷一 · 第二十章 · '+('第'+'一二三四五六七八九'[j]+'句' if repeat else '通读')
+        self.appear=r.get('inkFade',.22)
         # 通读用原稿文字，字幕用实录转写。长句略收字号，让末行保持在安全区内。
         for size in [58,55,52,50,48,46,44]:
             first,lines=layout(sub,size)
@@ -102,11 +106,17 @@ class Page:
         def emit(x,y,a):
             # 连读时末字提前一点落定，下一页显现之前仍可读清全句。
             cursor=len(self.inks)
-            t=min(r['end']-.49,times[cursor]-r['start']-.18)
+            t=min(r['end']-(1.04 if self.appear>.3 else .49),times[cursor]-r['start']-.18)
             self.inks.append((t,a,int(x),int(y)))
         initial=cap(first[0],size)
         emit(x0+100-14,y0+128+line-initial.shape[0]//2,initial)
-        assert len(first)==1
+        # 如「主，你是伟大的」，把首字后的停顿排在首字与首行间，和首字一起显现。
+        if len(first)>1:
+            assert first[1:] in ('，','！','。','？')
+            side=ink(first[1:],round(size*.66))
+            self.tail=(self.inks[0][0],side,round(x0+100+size*3.01)-8,
+                       y0+128+line//2-side.shape[0]//2)
+        else:self.tail=None
         for n,row in enumerate(lines):
             x=x0+100+(round(size*3.43) if n<2 else 0)
             y=y0+128+n*line+line//2
@@ -120,7 +130,7 @@ class Page:
             h,w=a.shape[:2]
             overlay(pic.ctypes.data,a.ctypes.data,x,y,w,h,alpha)
         place(self.stock,self.x,self.y,255)
-        for start,g,x,y in self.inks:
+        for start,g,x,y in ([self.tail]+self.inks if self.tail else self.inks):
             if t<=start:break
-            a=fade(t-start,.22)
+            a=fade(t-start,self.appear)
             place(g,x,y+round((1-a)*3),round(255*a))

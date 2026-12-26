@@ -91,7 +91,7 @@ def heading(overlay,a,r,t,art,opacity):
     put(overlay,a,[(('第二十九讲' if EP==29 else '第二十八讲')+'  ·  '+label,'sans',23,6,'#ede4d4')],1847,71,.64,'r')
     put(overlay,a,[(art,'sans',19,2,'#e3dacb')],1847,113,.56*opacity,'r')
     hint=GLOSSES.get(i)
-    if r.get('paper'):return
+    if r.get('paper') or r.get('typeset'):return
     title=TITLE.get(i,r['title'])
     if EP==29 and i==155:
         put(overlay,a,[('加拉太书  ·  三章二十四节','sans',28,6,GOLD)],960,189,.92)
