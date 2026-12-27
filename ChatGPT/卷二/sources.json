@@ -1,0 +1,18 @@
+{
+  "30": {
+    "input": "2-0-导论.mp3",
+    "sha256": "e4fb9786461bf7f993f6a81c174f2411a6dfe02dde65f09efaa296a30e868e52"
+  },
+  "31": {
+    "input": "2-1.mp3",
+    "sha256": "eebe313f3033b73e4a82a18aa752ff5082853d8c041f3180da6a761493081a8a"
+  },
+  "32": {
+    "input": "2-2-1.mp3",
+    "sha256": "78a5565fe0e8102ec7255531ce843a2f2abc89a2ddfb06cc3e591919d8547a4e"
+  },
+  "33": {
+    "input": "2-2-2.mp3",
+    "sha256": "b7ebf83a5185b91a3804375b51b1eef8a5e0d849bfe57056a20beb3d3ab5641a"
+  }
+}

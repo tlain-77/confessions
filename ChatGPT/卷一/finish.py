@@ -14,7 +14,7 @@ def digest(p):
 
 
 def master(ep):
-    return Path('master/卷一')/(name(ep)+'.mp4')
+    return Path('master')/volume(ep)/(name(ep)+'.mp4')
 
 
 def audio_hash(p):
@@ -26,7 +26,7 @@ class Edition(Export):
     def __init__(self,ep):
         self.ep=ep
         self.work=work(ep)
-        self.scene=read(CACHE/f'{ep}-scenes.json')
+        self.scene=read(cache_root(ep)/f'{ep}-scenes.json')
         self.audio=self.work/'verified.m4a'
         self.master=master(ep)
         self.master.parent.mkdir(parents=True,exist_ok=True)

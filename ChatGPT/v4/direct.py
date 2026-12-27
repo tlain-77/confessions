@@ -36,7 +36,7 @@ def panel(rows):
 def page_lead(r):
     # 字头前有较长的引语时，先给出出处，避免显示一张空白的纸。
     i=r['i']
-    if lettering.EP<28:return ''
+    if lettering.EP not in (28,29):return ''
     texts={58:'他看见了自己灵魂的样子。',62:'从第六章开始，他才讲自己的故事。',
         158:'离开神，是用脚走远的吗？',200:'下一次，我们开始读卷二。',145:'卷一的开头，是赞美。',146:'你造我们是为了你。'}
     return texts.get(i,'')
@@ -55,6 +55,8 @@ def generate(film,page,r,frames,sample=16):
     card=Page(r) if r['paper'] else None
     question=panel(len(r['items'])) if r['kind']=='question' else None
     overlay=film.lib.over
+    accent=r.get('accent')
+    if accent:from 卷二.margin import stamp
     begin=r.get('delay',0)
     for first in range(0,len(frames),sample):
         batch=frames[first:first+sample]
@@ -80,6 +82,7 @@ def generate(film,page,r,frames,sample=16):
                         card.paint(pic,t,lambda *p:overlay(*p[:-1],round(p[-1]*v)))
                 else:card.paint(pic,t,overlay)
             paint(r,pic,t,overlay)
+            if accent:stamp(pic,accent,t,overlay)
             lettering.heading(overlay,pic,r,t,film.cap,film.capAlpha)
             yield n,pic
 

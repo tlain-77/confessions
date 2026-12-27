@@ -50,7 +50,7 @@ if __name__=='__main__':
     cli.add_argument('--json',action='store_true')
     is_json=cli.parse_args().json
     active=busy()
-    rows=[status(ep,active) for ep in EPISODES]
+    rows=[status(ep,active) for ep in FIRST]
     if is_json:
         print(json.dumps(dict(running=active,jobs=rows),ensure_ascii=False))
     else:

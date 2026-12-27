@@ -1,4 +1,4 @@
-"""第 25–27 讲画面。逐句对齐、检查、分段渲染与抽查。"""
+"""卷一与卷二画面。逐句对齐、检查、分段渲染与抽查。"""
 from common import *
 import argparse
 import sys
@@ -23,7 +23,8 @@ class Plan(Layout):
         self.entries=[]
         number,title=name(ep).split('-',1)
         page.evaluate('v=>window.filmInfo=v',dict(number=' '.join(number),title=title,chapter=CHAPTER[ep],latin=LATIN[ep]))
-        page.add_script_tag(path='卷一/ends.js')
+        if ep in SECOND:page.evaluate("v=>window.bookText=v",[cue["sub"].replace("|","") for cue in render.spec])
+        page.add_script_tag(path=str(volume(ep)/'ends.js'))
         code='\n'.join(p.read_text() for p in (VOLUME/'stagebook.js',VOLUME/'actors.js',path(ep)/'film.js'))
         page.add_script_tag(content='(()=>{\n'+code+'\n})();')
         plan=page.evaluate('window.bookPlan')
@@ -83,7 +84,8 @@ class Plan(Layout):
 def main(ep,task,only):
     cache=work(ep)
     direct.ep=ep
-    c.work=direct.work=CACHE
+    output=cache_root(ep)
+    c.work=direct.work=output
     lib=c.library()
     errors=[]
     with sync_playwright() as pw:
@@ -91,15 +93,18 @@ def main(ep,task,only):
         page=browser.new_page(viewport={'width':1920,'height':1080})
         page.on('pageerror',lambda e:errors.append(str(e)))
         try:
-            plan=c.load(page,ep,Plan)
+            plan=c.load(page,ep,Plan,timeline=path(ep)/"timing.json",cues=spec(ep)["cues"])
             reel=plan.resolve()
         except Exception:
             if errors: print(errors,flush=True)
             raise
         if errors: raise ValueError(errors)
+        if ep in SECOND:
+            from 卷二.margin import annotate
+            annotate(ep,reel,render.data)
         motion=shots(page,plan.camera,render.data,render.total)
-        save(CACHE/f'{ep}-camera.json',motion)
-        proof(reel,CACHE,ep)
+        save(output/f'{ep}-camera.json',motion)
+        proof(reel,output,ep)
         film=Film(lib,motion)
         if task=='render':
             for k in range(0,len(reel),4):

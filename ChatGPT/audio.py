@@ -96,9 +96,9 @@ def voice(stop=1399.4):
     print(f'{VOICE.name}  {N} samples  {TOTAL:.3f}s', flush=True)
 
 
-def score(episode=29):
+def score(episode=29, *, cues=None):
     # 开场、五个部分、结尾。过门用下一部分的首字定位。
-    spec = json.loads((VIDEO / f'tts/s{episode+5}.json').read_text(encoding='utf-8'))['cues']
+    spec = cues if cues is not None else json.loads((VIDEO / f'tts/s{episode+5}.json').read_text(encoding='utf-8'))['cues']
     heads = [i for i in range(1, len(spec)) if spec[i]['sec'] != spec[i - 1]['sec']]
     starts = [0.0] + [next(z['s'] for z in SUBS if z['i'] == i) for i in heads]
     mid = SCRATCH / 'score.mid'

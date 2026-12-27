@@ -40,9 +40,9 @@ def library():
     for f in fonts.glob('*.ttf'): assert fc.FcConfigAppFontAddFile(None,str(f).encode())
     return lib
 
-def load(page,ep,custom=None):
-    render.data=json.load(open(f'卷一/{ep}/timing.json' if custom else ('ep28/timing.json' if ep==28 else 'timing.json')))
-    render.spec=json.load(open('../video/tts/s%d.json'%(ep+5)))['cues']
+def load(page,ep,custom=None,*,timeline=None,cues=None):
+    render.data=json.load(open(timeline or ('ep28/timing.json' if ep==28 else 'timing.json')))
+    render.spec=cues if cues is not None else json.load(open('../video/tts/s%d.json'%(ep+5)))['cues']
     render.total=round(render.data[-1]['e']+6.6,3)
     typeface.data=render.data
     typeface.starts=[x['s'] for x in render.data]

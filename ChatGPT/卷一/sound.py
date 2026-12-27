@@ -24,13 +24,43 @@ def setup(ep):
     return d,cuts
 
 
+def same_voice(track,takes):
+    # 使用本讲同一句的另一次正确朗读，不混入配乐、不改变总采样数。
+    import numpy as np
+    import soundfile as sf
+    with sf.SoundFile(track,mode='r+') as wav:
+        sr=wav.samplerate
+        assert sr==48000 and wav.channels==1
+        for take in takes:
+            a,b,c=[round(sr*take[k]) for k in ('begin','end','dest')]
+            size=b-a
+            assert 0<=a<b<=c and c+size<=len(wav)
+            wav.seek(a);x=wav.read(size,dtype='float32')
+            wav.seek(c);y=wav.read(size,dtype='float32')
+            f=round(sr*.014)
+            assert max(np.sqrt(np.mean(z*z)) for z in (x[:f],x[-f:],y[:f],y[-f:]))<.018
+            factor=np.clip(np.linalg.norm(y)/max(1e-7,np.linalg.norm(x)),.83,1.17)
+            x*=min(factor,.77/max(1e-6,np.max(np.abs(x))))
+            fade=np.sin(np.linspace(0,np.pi/2,f))**2
+            x[:f]=x[:f]*fade+y[:f]*(1-fade)
+            x[-f:]=x[-f:]*(1-fade)+y[-f:]*fade
+            wav.seek(c);wav.write(x)
+            print('同讲原声等长接回',take['text'],c/sr,size,flush=True)
+
+
 def build(ep,task,models,approved):
     d,cuts=setup(ep)
+    if os.getenv('AUDIO_TEMP'):
+        scratch=Path(os.environ['AUDIO_TEMP']).resolve()/('audio-'+str(ep))
+        scratch.mkdir(exist_ok=True,parents=True)
+        audio.SCRATCH=scratch
+        audio.MIX=scratch/'mix.wav'
     clean=d/'clean.wav'
     if task=='clean':
         if clean.exists() or (d/'voice.json').exists():
             raise FileExistsError('已有净化结果，请另存后再重建')
         audio.voice(cuts['stop'])
+        if cuts.get('source_takes'):same_voice(audio.VOICE,cuts['source_takes'])
         changes=path(ep)/'口播.json'
         exclude=read(changes).get('exclude',[]) if changes.exists() else []
         r=voice_clean.clean(audio.VOICE,clean,d/'voice.json',timing=path(ep)/'timing.json',exclude=exclude)
@@ -53,7 +83,7 @@ def build(ep,task,models,approved):
             voice=d/'retake.wav'
             retake.apply(clean,[d/p for p in approved],voice)
         audio.VOICE=voice
-        midi,starts=audio.score(ep)
+        midi,starts=audio.score(ep,cues=spec(ep)['cues'])
         music=audio.synthesize(midi)
         audio.mix(music,starts)
         track=d/'mix.m4a'

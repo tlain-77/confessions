@@ -1,4 +1,4 @@
-"""卷一第 25 至 27 讲的原始资料与交付名称。"""
+"""卷一、卷二共用的原始资料与交付名称。卷二编号 30–33 只供调度使用。"""
 import json
 from pathlib import Path
 import os
@@ -8,9 +8,11 @@ os.chdir(ROOT)
 VOLUME = Path('卷一')
 VIDEO = Path('../video')
 CACHE = Path('.work/book')
-EPISODES = (25, 26, 27)
-CHAPTER = {25: '第十八章 · 上', 26: '第十八章 · 下', 27: '第十九章'}
-LATIN = {25: 'XVIII', 26: 'XVIII', 27: 'XIX'}
+FIRST = (25, 26, 27)
+SECOND = (30, 31, 32, 33)
+EPISODES = FIRST + SECOND
+CHAPTER = {25: '第十八章 · 上', 26: '第十八章 · 下', 27: '第十九章', 30: '导论', 31: '第一章', 32: '第二章 · 上', 33: '第二章 · 下'}
+LATIN = {25: 'XVIII', 26: 'XVIII', 27: 'XIX', 30: 'PROOEMIUM', 31: 'CAPUT I', 32: 'CAPUT II · I', 33: 'CAPUT II · II'}
 
 
 def read(p):
@@ -23,11 +25,25 @@ def save(p, data):
     tmp.replace(p)
 
 
+def volume(ep):
+    if ep not in EPISODES:
+        raise ValueError(f'未知讲次 {ep}')
+    return Path('卷二') if ep in SECOND else VOLUME
+
+
+def cache_root(ep):
+    return Path('.work/book2') if ep in SECOND else CACHE
+
+
 def spec(ep):
+    if ep in SECOND:
+        return read(path(ep)/'讲稿.json')
     return read(VIDEO / f'tts/s{ep+5}.json')
 
 
 def source(ep):
+    if ep in SECOND:
+        return work(ep)/'src.mp3'
     return VIDEO / f'rec/self{ep+2}/src.mp3'
 
 
@@ -36,11 +52,11 @@ def name(ep):
 
 
 def path(ep):
-    return VOLUME / str(ep)
+    return volume(ep) / str(ep)
 
 
 def work(ep):
-    folder = CACHE / str(ep)
+    folder = cache_root(ep) / str(ep)
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 

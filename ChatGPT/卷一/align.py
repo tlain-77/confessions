@@ -78,7 +78,8 @@ def compare(ep):
     changes = read(cfg) if cfg.is_file() else {}
     cues = spec(ep)['cues']
     text = [changes.get(str(i),c['sub']) for i,c in enumerate(cues)]
-    text[0] = 'Hello，我是 tlain。|那么我们继续'+('来' if ep!=27 else '')+'读《忏悔录》。|'+text[0]
+    if ep in FIRST:
+        text[0] = 'Hello，我是 tlain。|那么我们继续'+('来' if ep!=27 else '')+'读《忏悔录》。|'+text[0]
     parts = [(i,s) for i,t in enumerate(text) for s in lines(t)]
     asr = read(cache/'rec.json')
     seq = [(c,t) for row in asr for word,t in zip(row['tokens'],row['times']) for c in han(word)
@@ -117,7 +118,7 @@ def build(ep):
     assert sr == 16000
     e = 10*np.log10(1e-11+np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1))
     active = np.where(e>-38)[0]
-    first = {25:.51,26:.73,27:.86}[ep]
+    first = float(changes.get('first',active[0]/100)) if ep in SECOND else {25:.51,26:.73,27:.86}[ep]
     lead = round(7-first,3)
     last = min(len(e)/100-.3,active[-1]/100+.24)
     silence = [((active[k]+1)/100,active[k+1]/100) for k in np.where(np.diff(active)>=14)[0] if active[k]>150]
@@ -163,9 +164,40 @@ def build(ep):
         if not start<=words[0]<=words[-1]<row['e']:
             raise ValueError(str(row))
         rows.append(row)
+    # 同一讲有逐字相同的正确通读时，连同字头一起移动。仅在静音处接缝。
+    for take in changes.get('source_takes',[]):
+        a,b,c=map(shift,(take['from'],take['to'],take['at']))
+        assert abs((b-a)-(take['to']-take['from']))<.001
+        assert abs(shift(take['at']+b-a)-c-b+a)<.001
+        def anchors(u,v):
+            return [(r,j,ch) for r in rows for j,(ch,t) in enumerate(zip(han(r['t']),r['words'])) if u<=t<v]
+        source_words=anchors(a,b)
+        target_words=anchors(c,c+b-a)
+        assert ''.join(t[2] for t in source_words)==take['text']==''.join(t[2] for t in target_words)
+        for (src,j,ch),(dst,k,_) in zip(source_words,target_words):
+            dst['words'][k]=round(src['words'][j]+c-a,3)
+        take.update(begin=a,end=b,dest=c)
+    # 定稿后按实际补读的每个字头微调。时间为相对该条补读的秒数。
+    for n,offsets in changes.get('retake_words',{}).items():
+        plan=changes['repairs'][int(n)-1]
+        a,b=map(shift,(plan['start'],plan['end']))
+        times=[round(a+t,3) for t in offsets]
+        anchors=[(r,k,ch) for r in rows for k,ch in enumerate(han(r['t'])) if a<=r['words'][k]<b]
+        if ''.join(ch for r,k,ch in anchors)!=han(plan['text']) or len(anchors)!=len(times):
+            raise ValueError(f'补读 {n} 字数或内容已改变')
+        assert times==sorted(times) and times[0]>=a and times[-1]<b
+        for (r,k,_),t in zip(anchors,times):
+            r['words'][k]=t
+            if k==0:
+                r['s']=t
+    for r,nxt in zip(rows,rows[1:]):
+        r['e']=min(r['e'],nxt['s'])
+        assert r['words']==sorted(r['words']) and r['s']<=r['words'][0]<=r['words'][-1]<r['e']
     assert all(u['e']<=v['s'] for u,v in zip(rows,rows[1:]))
     save(path(ep)/'timing.json',rows)
-    save(path(ep)/'edits.json',dict(lead=lead,stop=round(float(last+.28),3),cuts=cuts))
+    edits=dict(lead=lead,stop=round(float(last+.28),3),cuts=cuts)
+    if changes.get('source_takes'):edits['source_takes']=changes['source_takes']
+    save(path(ep)/'edits.json',edits)
     srt(ep).write_text('\n'.join(f"{k}\n{stamp(r['s'])} --> {stamp(r['e'])}\n{r['t']}\n" for k,r in enumerate(rows,1)))
     out=[]
     for j,r in enumerate(changes.get('repairs',[]),1):
