@@ -30,5 +30,13 @@
   "37": {
     "input": "2-4.mp3",
     "sha256": "3e76c33877084741335233a6dcddad26b9d19589193445c242f2660e12fda04d"
+  },
+  "38": {
+    "input": "2-5.mp3",
+    "sha256": "23c08c57f50fdaca41a4b7d7c61764b0863f5c315a29bf08d80a3b11c39fc9a5"
+  },
+  "39": {
+    "input": "2-6-1.mp3",
+    "sha256": "e7057b4b418204dc631db0f2270ebda31e60ccebaf997eefc3d7d62469c7635e"
   }
 }

@@ -59,7 +59,7 @@ def build(ep,task,models,approved):
     if task=='clean':
         if clean.exists() or (d/'voice.json').exists():
             raise FileExistsError('已有净化结果，请另存后再重建')
-        audio.voice(cuts['stop'])
+        audio.voice(cuts['stop'],hum=cuts.get('hum',False))
         if cuts.get('source_takes'):same_voice(audio.VOICE,cuts['source_takes'])
         changes=path(ep)/'口播.json'
         exclude=read(changes).get('exclude',[]) if changes.exists() else []
@@ -85,7 +85,9 @@ def build(ep,task,models,approved):
         audio.VOICE=voice
         midi,starts=audio.score(ep,cues=spec(ep)['cues'])
         music=audio.synthesize(midi)
-        audio.mix(music,starts)
+        cfg=path(ep)/'口播.json'
+        trims=read(cfg).get('peak_trims',[]) if cfg.exists() else []
+        audio.mix(music,starts,peak_trims=trims)
         track=d/'mix.m4a'
         sp.run(['ffmpeg','-nostdin','-v','error','-y','-i',audio.MIX,'-c:a','aac','-b:a','192k',track],check=True)
         duration=float(sp.check_output(['ffprobe','-v','error','-show_entries','stream=duration',

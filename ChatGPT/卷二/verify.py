@@ -33,6 +33,10 @@ def verify(repo, episodes=INTRO_TO_TWO):
     if git('remote','get-url','origin').decode().strip()!=DATASET+'.git':
         raise ValueError('非指定数据集')
     revision=head()
+    # 数据集说明文件也会有更新。只获取本次所需的远端对象，不改变检出内容。
+    if sp.run(['git','-C',repo,'cat-file','-e',revision+'^{commit}'],stderr=sp.DEVNULL).returncode:
+        git('fetch','--no-tags','--no-write-fetch-head','origin','master')
+        if revision!=head():raise ValueError('获取时版本已改变，需重新核对')
     for ep in episodes:
         info=read(work(ep)/'published')
         local=read(work(ep)/'assembled')
@@ -69,6 +73,13 @@ def verify(repo, episodes=INTRO_TO_TWO):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',required=True,type=Path)
-    p.add_argument('--all',action='store_true',help='含第三章上、中、下篇和第四章')
+    selection=p.add_mutually_exclusive_group()
+    selection.add_argument('--all',action='store_true',help='核验当前清单中的全部讲次，缺失记录即失败')
+    selection.add_argument('--through',type=int,choices=SECOND,help='必须核验到该讲为止，中间不能跳过')
     args=p.parse_args()
-    verify(args.repo, SECOND if args.all else INTRO_TO_TWO)
+    episodes=INTRO_TO_TWO
+    if args.all:
+        episodes=SECOND
+    elif args.through is not None:
+        episodes=SECOND[:SECOND.index(args.through)+1]
+    verify(args.repo,episodes)

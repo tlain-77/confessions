@@ -4,7 +4,8 @@ import importlib
 import json
 import re
 
-PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water')}
+PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water'),
+          38:('harlow','candle'),39:('wool','stag')}
 
 def bind(ep,reel,rows,required=False):
     p=Path('卷二')/str(ep)/'大巧思.json'

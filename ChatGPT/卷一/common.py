@@ -1,4 +1,4 @@
-"""卷一、卷二共用的原始资料与交付名称。卷二编号 30–37 只供调度使用。"""
+"""卷一、卷二共用的原始资料与交付名称。卷二编号 30–39 只供调度使用。"""
 import json
 from pathlib import Path
 import os
@@ -11,11 +11,13 @@ CACHE = Path('.work/book')
 FIRST = (25, 26, 27)
 INTRO_TO_TWO = (30, 31, 32, 33)
 THIRD_CHAPTER = (34, 35, 36)
-ILLUSTRATED = THIRD_CHAPTER + (37,)
+THROUGH_FOUR = THIRD_CHAPTER + (37,)
+NEXT_TWO = (38, 39)
+ILLUSTRATED = THROUGH_FOUR + NEXT_TWO
 SECOND = INTRO_TO_TWO + ILLUSTRATED
 EPISODES = FIRST + SECOND
-CHAPTER = {25: '第十八章 · 上', 26: '第十八章 · 下', 27: '第十九章', 30: '导论', 31: '第一章', 32: '第二章 · 上', 33: '第二章 · 下', 34: '第三章 · 上', 35: '第三章 · 中', 36: '第三章 · 下', 37: '第四章'}
-LATIN = {25: 'XVIII', 26: 'XVIII', 27: 'XIX', 30: 'PROOEMIUM', 31: 'CAPUT I', 32: 'CAPUT II · I', 33: 'CAPUT II · II', 34: 'CAPUT III · I', 35: 'CAPUT III · II', 36: 'CAPUT III · III', 37: 'CAPUT IV'}
+CHAPTER = {25: '第十八章 · 上', 26: '第十八章 · 下', 27: '第十九章', 30: '导论', 31: '第一章', 32: '第二章 · 上', 33: '第二章 · 下', 34: '第三章 · 上', 35: '第三章 · 中', 36: '第三章 · 下', 37: '第四章', 38: '第五章', 39: '第六章 · 上'}
+LATIN = {25: 'XVIII', 26: 'XVIII', 27: 'XIX', 30: 'PROOEMIUM', 31: 'CAPUT I', 32: 'CAPUT II · I', 33: 'CAPUT II · II', 34: 'CAPUT III · I', 35: 'CAPUT III · II', 36: 'CAPUT III · III', 37: 'CAPUT IV', 38: 'CAPUT V', 39: 'CAPUT VI · I'}
 
 
 def read(p):

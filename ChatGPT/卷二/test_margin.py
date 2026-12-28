@@ -8,19 +8,27 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit import count
 from margin import INK, parse_notes, pen, HAN
 from verify import coverage
+from common import NEXT_TWO, read, path, spec, srt, stamp
 from 大巧思 import bind, PROGRAMS
 
 
 class Editions(unittest.TestCase):
     def test_plans(self):
         for ep,scenes,special in [(30,99,84),(31,99,84),(32,100,85),(33,109,93),
-                                  (34,102,20),(35,110,22),(36,110,15),(37,110,19)]:
+                                  (34,102,20),(35,110,22),(36,110,15),(37,110,19),
+                                  (38,112,21),(39,99,19)]:
             p=Path('卷二')/str(ep)
             ideas=json.loads((p/'创意.json').read_text())
             cues=json.loads((p/'timing.json').read_text())
             speech=HAN.sub('',''.join(cue['t'] for cue in cues))
             notes=list(parse_notes(ep))
             self.assertEqual(len(ideas)+len(notes),special)
+            if ep in NEXT_TWO:
+                self.assertLessEqual(100*special,85*scenes)
+                features=json.loads((p/'大巧思.json').read_text())
+                used={(r['first'],r['last']) for r in ideas}
+                self.assertEqual(len(ideas),len(used))
+                self.assertTrue(used.isdisjoint((r['first'],r['last']) for r in features))
             self.assertEqual(len(set(r[0] for r in notes)),len(notes))
             for k,word,*_ in notes:
                 self.assertIn(k,range(1,scenes+1))
@@ -63,6 +71,33 @@ class Editions(unittest.TestCase):
             scenes[0]['accent']={'token':'重复'}
             with self.assertRaises(ValueError):bind(ep,scenes,rows,required=True)
             self.assertTrue(all(note[2] in ('线','圈') for note in parse_notes(ep)))
+
+    def test_audio_and_captions(self):
+        for ep in NEXT_TWO:
+            folder=path(ep)
+            rows=read(folder/'timing.json')
+            cfg=read(folder/'口播.json')
+            edits=read(folder/'edits.json')
+            self.assertTrue(edits['hum'])
+            self.assertEqual(len(spec(ep)['cues']),1+rows[-1]['i'])
+            self.assertEqual(len(edits['source_takes']),len(cfg['source_takes']))
+            # 片头、分段停顿、尾音和字幕沿用同一时钟。
+            total=edits['lead']+edits['stop']-sum(b-a for a,b in edits['cuts'])
+            self.assertAlmostEqual(total-.28,rows[-1]['e'],places=3)
+            self.assertTrue(all(r['s'] <= r['words'][0] <= r['words'][-1] < r['e']
+                                and r['words']==sorted(r['words']) for r in rows))
+            self.assertTrue(all(r['e']<=n['s'] for r,n in zip(rows,rows[1:])))
+            expected=''.join(f"{i}\n{stamp(r['s'])} --> {stamp(r['e'])}\n{r['t']}\n\n"
+                             for i,r in enumerate(rows,1))
+            self.assertEqual(srt(ep).read_text().strip(),expected.strip())
+            self.assertEqual(len(cfg['retake_words']),len(cfg['repairs']))
+            for no,offsets in cfg['retake_words'].items():
+                plan=read(folder/f'补读{no}.json')
+                actual=[(ch,round(t-plan['start'],3)) for r in rows
+                        for ch,t in zip(HAN.sub('',r['t']),r['words'])
+                        if plan['start']<=t<plan['end']]
+                self.assertEqual(''.join(ch for ch,_ in actual),plan['text'])
+                self.assertEqual([t for _,t in actual],offsets)
 
     def test_curves(self):
         for key in INK:

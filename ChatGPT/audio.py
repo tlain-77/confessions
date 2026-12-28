@@ -44,12 +44,14 @@ def validate():
     assert round(1399.12 + LEAD - sum(b - a for a, b in EDITS), 3) == S1
 
 
-def decode():
+def decode(*, hum=False):
     # 去工频和低频振动，保留说话的低音。限制器开启延迟补偿以免逐字时间漂移。
     wav = SCRATCH / 'clean.wav'
     chain = [
         'aformat=channel_layouts=mono', 'aresample=48000',
         'highpass=f=72:p=2', 'bandreject=f=50:width_type=h:w=3',
+        # 仅用于录音中实测存在相应谐波的讲次。窄带处理，保留周边人声。
+        *(['bandreject=f=100:width_type=h:w=2', 'bandreject=f=200:width_type=h:w=1.6'] if hum else []),
         'equalizer=f=415:width_type=q:w=1.4:g=-1.3',
         'equalizer=f=2850:width_type=q:w=.72:g=1.9',
         'agate=threshold=-42dB:ratio=2.1:range=.19:attack=3:release=170:knee=2.8:detection=rms',
@@ -61,11 +63,11 @@ def decode():
     return wav
 
 
-def voice(stop=1399.4):
+def voice(stop=1399.4, *, hum=False):
     # [a,b] 以原录音秒数计。b > a 时删除 [a,b)，b < a 时在 a 处插入 a-b 秒。
     # 82.959 秒剪去“第”，1125.400 秒剪去误读的受洗年龄，保留后半句。
     # 其余为句间停顿调整。交叉淡化只占被剪掉的样点，不另缩短时间。
-    wav = decode()
+    wav = decode(hum=hum)
     with sf.SoundFile(wav) as src, sf.SoundFile(VOICE, 'w', SR, 1, 'PCM_24') as out:
         assert src.samplerate == SR and src.channels == 1 and len(src) >= round(stop * SR)
         out.write(np.zeros(round(LEAD * SR), dtype='float32'))
@@ -156,7 +158,7 @@ def smooth(x, width):
     return np.convolve(np.pad(x, len(w) // 2, mode='edge'), w / w.sum(), mode='valid')
 
 
-def mix(music, starts):
+def mix(music, starts, *, peak_trims=()):
     # 50 毫秒一格，只在确定没有口播的片头、片尾和分段处调高配乐。
     hop = SR // 20
     n = N // hop
@@ -185,6 +187,13 @@ def mix(music, starts):
             g = 10 ** (np.interp(time, t, gain) / 20)
             fade = np.minimum(1., np.minimum(time / .2, (TOTAL - time) / 1.83))
             x *= (g * np.sin(fade * np.pi / 2)**2)[:, None]
+            # 只在真峰值复测超限处轻收瞬态。中心点用成片秒数，边缘按余弦渐变。
+            for center,db in peak_trims:
+                if not 0<center<TOTAL or not 0<db<=6:
+                    raise ValueError('局部峰值修正超出范围')
+                if time[0]-.03 <= center <= time[-1]+.03:
+                    phase=np.clip((np.abs(time-center)-.008)/.022,0.,1.)
+                    v *= 10**(-db*(1+np.cos(np.pi*phase))/40)
             x += v[:, None]
             peak = max(peak, float(np.abs(x).max()))
             out.write(x)

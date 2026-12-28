@@ -116,6 +116,13 @@ def build(ep):
     cache = work(ep)
     x,sr = sf.read(cache/'orig.wav',dtype='float32')
     assert sr == 16000
+    if changes.get('hum'):
+        # 让断句检测与混音看到相同的低频底噪，避免嗡声被当成持续讲话。
+        from scipy.signal import butter, iirnotch, sosfilt
+        sos=[butter(2,72,btype='high',fs=sr,output='sos')]
+        for freq,width in ((50,3),(100,2),(200,1.6)):
+            sos.append(np.hstack(iirnotch(freq,freq/width,fs=sr)))
+        x=sosfilt(np.vstack(sos),x)
     e = 10*np.log10(1e-11+np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1))
     active = np.where(e>-38)[0]
     first = float(changes.get('first',active[0]/100)) if ep in SECOND else {25:.51,26:.73,27:.86}[ep]
@@ -131,9 +138,25 @@ def build(ep):
         if raw and start<=raw[-1]['words'][-1]:
             raise ValueError(f'漏字需复听 {i} {t} {start}')
         raw.append(dict(i=i,t=t,s=start,words=words))
+    # 有些字头被识别到前一句尾部的停顿中。用波形确认的原录音秒数重新定位。
+    for ch,old,new in changes.get('onsets',[]):
+        hits=[(r,j) for r in raw for j,(c,t) in enumerate(zip(han(r['t']),r['words']))
+              if c==ch and abs(t-old)<.0005]
+        if len(hits)!=1 or abs(new-old)>.25:
+            raise ValueError(f'字头修订不匹配 {ch} {old}')
+        r,j=hits[0]
+        r['words'][j]=new
+        if j==0:r['s']=new
     chapters = {i for i in range(1,len(cues)) if cues[i]['sec']!=cues[i-1]['sec']}
     heads = {r['s'] for n,r in enumerate(raw) if r['i'] in chapters and raw[n-1]['i']!=r['i']}
     cuts = [*changes.get('cuts',[])]
+    # 对指定的同讲原声接回或补读，保留短语头尾的静音和参考片段。
+    protected=list(changes.get('preserve_intervals',[]))
+    if changes.get('preserve_takes'):
+        for take in changes.get('source_takes',[]):
+            protected.extend([(take['from'],take['to']),(take['at'],take['at']+take['to']-take['from'])])
+        for take in [*changes.get('repairs',[]),changes.get('reference')]:
+            if take:protected.append((take['start'],take['end']))
     # 保留呼吸，长静默仅截中段。分节时留出翻页与音乐过门。
     for a,b in silence:
         if any(a<v+.15 and b>u-.15 for u,v in cuts):
@@ -146,6 +169,8 @@ def build(ep):
         else:
             continue
         mid = (a+b)/2
+        if any(a+min(keep,dur)/2<v+.025 and b-min(keep,dur)/2>u-.025 for u,v in protected):
+            continue
         if dur>keep+.03:
             cuts.append([round(float(a+keep/2),3),round(float(b-keep/2),3)])
         elif keep>dur+.05:
@@ -194,11 +219,15 @@ def build(ep):
             if k==0:
                 r['s']=t
     for r,nxt in zip(rows,rows[1:]):
+        # 同讲原声或补读移入后，仍给最后一个字留够显示时间。
+        if changes.get('preserve_takes'):
+            r['e']=max(r['e'],round(r['words'][-1]+.44,3))
         r['e']=min(r['e'],nxt['s'])
-        assert r['words']==sorted(r['words']) and r['s']<=r['words'][0]<=r['words'][-1]<r['e']
+        assert r['words']==sorted(r['words']) and r['s']<=r['words'][0]<=r['words'][-1]<r['e'], (r,nxt)
     assert all(u['e']<=v['s'] for u,v in zip(rows,rows[1:]))
     save(path(ep)/'timing.json',rows)
     edits=dict(lead=lead,stop=round(float(last+.28),3),cuts=cuts)
+    if changes.get('hum'):edits['hum']=True
     if changes.get('source_takes'):edits['source_takes']=changes['source_takes']
     save(path(ep)/'edits.json',edits)
     srt(ep).write_text('\n'.join(f"{k}\n{stamp(r['s'])} --> {stamp(r['e'])}\n{r['t']}\n" for k,r in enumerate(rows,1)))
