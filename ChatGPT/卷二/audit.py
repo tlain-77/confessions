@@ -7,15 +7,18 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'卷一'))
 from common import *
 from margin import parse_notes
 
-def count(reel,ideas):
+def count(reel,ideas,*,archive=False):
     if reel[0]['i']!=-1 or reel[-1]['i']!=205:raise ValueError('缺片头或片尾')
     body=reel[1:-1]
     if not body or any(r['card'] for r in body):raise ValueError('正文分镜范围错误')
     scenes={(r['i'],r['last']):r for r in body}
     if len(scenes)!=len(body):raise ValueError('重复分镜')
-    expect=(85*len(body)+50)//100
-    if not isinstance(ideas,list) or len(ideas)!=expect:
-        raise ValueError(f'正文 {len(body)} 场，需 {expect} 场特别设计，当前 {len(ideas)}')
+    if not isinstance(ideas,list):raise ValueError('小巧思清单必须是数组，允许空数组')
+    # 导论至第二章沿用当时已交付的逐集四舍五入记录。新片没有最低数量。
+    if archive:
+        if len(ideas)!=(85*len(body)+50)//100:raise ValueError('与首批手绘版场数不符')
+    elif 100*len(ideas)>85*len(body):
+        raise ValueError(f'正文 {len(body)} 场，小巧思最多 {85*len(body)//100} 场，当前 {len(ideas)}')
     entries=[]
     seen=set()
     for item in ideas:
@@ -44,7 +47,13 @@ def audit(ep):
                           token=token,word_time=stamp(scene['start']+a['at'])))
     if anchors!={r['k'] for r in reel if r.get('accent')}:
         raise ValueError('分镜有未记录的旁注')
-    result=count(reel,ideas)
+    result=count(reel,ideas,archive=ep in INTRO_TO_TWO)
+    if ep in ILLUSTRATED:
+        feature=[dict(scene=r['k'],at=stamp(r['start']),first=r['i'],last=r['last'],**r['illustration'])
+                 for r in reel if r.get('illustration')]
+        if len(feature)!=2 or {r['scene'] for r in feature} & {r['scene'] for r in result['details']}:
+            raise ValueError('需要两场独立的大巧思，不能与小巧思重复计数')
+        result['features']=feature
     result['shots']=len(read(cache_root(ep)/f'{ep}-camera.json'))
     result['captions']=len(read(path(ep)/'timing.json'))
     save(work(ep)/'report.json',result)

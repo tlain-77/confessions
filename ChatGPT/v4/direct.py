@@ -42,6 +42,13 @@ def page_lead(r):
     return texts.get(i,'')
 
 def generate(film,page,r,frames,sample=16):
+    if r.get('illustration'):
+        from 卷二.大巧思 import image
+        for n in frames:
+            pic=image(film.lib,r,n/c.FPS-r['start'])
+            lettering.heading(film.lib.over,pic,r,n/c.FPS-r['start'],'',0.)
+            yield n,pic
+        return
     film.scene(r)
     animated=r['kind'] in ('actor','card','sequence')
     if animated:
@@ -91,7 +98,10 @@ def check(film,page,reel,save,subset):
     for r in reel:
         k=r['k']
         if subset and r['i'] not in subset:continue
-        if r['kind'] in ('actor','sequence','card'):
+        if r.get('illustration'):
+            from 卷二.大巧思 import test
+            test(film.lib,r)
+        elif r['kind'] in ('actor','sequence','card'):
             page.evaluate('openScene',r['slot'])
             ts=[max(.001,min(r['end']-.001,u*r['end']/30)) for u in range(31)]
             page.evaluate("""t=>{for(const xml of frames(t))if(/NaN|Infinity|undefined/.test(xml))throw Error('SVG invalid')}""",ts)

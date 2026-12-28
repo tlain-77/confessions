@@ -14,5 +14,21 @@
   "33": {
     "input": "2-2-2.mp3",
     "sha256": "b7ebf83a5185b91a3804375b51b1eef8a5e0d849bfe57056a20beb3d3ab5641a"
+  },
+  "34": {
+    "input": "2-3-1.mp3",
+    "sha256": "e8b54f8c05554d28ab5a7d309910988a0e3bd94f12f724ca4eb2b6a1caf89d7d"
+  },
+  "35": {
+    "input": "2-3-2.mp3",
+    "sha256": "82b1b9f837012f4a1571d4e036c22e5ec077d3facfec2e92ea16b7416ab35fa4"
+  },
+  "36": {
+    "input": "2-3-3.mp3",
+    "sha256": "de205cf97f548c332bf2de3516ae520bee56a576768d2057ec3f9403ae0d8c6b"
+  },
+  "37": {
+    "input": "2-4.mp3",
+    "sha256": "3e76c33877084741335233a6dcddad26b9d19589193445c242f2660e12fda04d"
   }
 }

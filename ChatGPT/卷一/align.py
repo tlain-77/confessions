@@ -176,6 +176,9 @@ def build(ep):
         assert ''.join(t[2] for t in source_words)==take['text']==''.join(t[2] for t in target_words)
         for (src,j,ch),(dst,k,_) in zip(source_words,target_words):
             dst['words'][k]=round(src['words'][j]+c-a,3)
+            # 反向接回或明确要求重排的段落，用实际字头触发新字幕与前景。
+            if k==0 and take.get('align_start',a>c):
+                dst['s']=dst['words'][k]
         take.update(begin=a,end=b,dest=c)
     # 定稿后按实际补读的每个字头微调。时间为相对该条补读的秒数。
     for n,offsets in changes.get('retake_words',{}).items():

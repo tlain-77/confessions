@@ -34,7 +34,7 @@ def same_voice(track,takes):
         for take in takes:
             a,b,c=[round(sr*take[k]) for k in ('begin','end','dest')]
             size=b-a
-            assert 0<=a<b<=c and c+size<=len(wav)
+            assert 0<=a<b<=len(wav) and 0<=c and c+size<=len(wav) and (b<=c or c+size<=a)
             wav.seek(a);x=wav.read(size,dtype='float32')
             wav.seek(c);y=wav.read(size,dtype='float32')
             f=round(sr*.014)

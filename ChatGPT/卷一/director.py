@@ -102,6 +102,9 @@ def main(ep,task,only):
         if ep in SECOND:
             from 卷二.margin import annotate
             annotate(ep,reel,render.data)
+            if ep in ILLUSTRATED:
+                from 卷二.大巧思 import bind
+                bind(ep,reel,render.data,required=task=='render')
         motion=shots(page,plan.camera,render.data,render.total)
         save(output/f'{ep}-camera.json',motion)
         proof(reel,output,ep)

@@ -1,4 +1,4 @@
-"""在逐字节回读后复核卷二的四份发布记录、远端指针、在线片头和同名字幕。"""
+"""在逐字节回读后复核卷二的发布记录、远端指针、在线片头和同名字幕。"""
 import argparse
 import os
 import re
@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib import request,parse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'卷一'))
-from common import SECOND, name, read, srt, volume, work
+from common import INTRO_TO_TWO, SECOND, name, read, srt, volume, work
 from finish import digest
 from publish import DATASET
 
@@ -25,7 +25,7 @@ def coverage(log, movie, size):
         raise ValueError('回读未覆盖全文件')
 
 
-def verify(repo):
+def verify(repo, episodes=INTRO_TO_TWO):
     def git(*args):
         return sp.check_output(['git','-C',repo,*args],env={**os.environ,'GIT_TERMINAL_PROMPT':'0'})
     def head():
@@ -33,7 +33,7 @@ def verify(repo):
     if git('remote','get-url','origin').decode().strip()!=DATASET+'.git':
         raise ValueError('非指定数据集')
     revision=head()
-    for ep in SECOND:
+    for ep in episodes:
         info=read(work(ep)/'published')
         local=read(work(ep)/'assembled')
         if any(info[k]!=v for k,v in local.items()):
@@ -63,10 +63,12 @@ def verify(repo):
         print(name(ep),f'{mins:02d}:{secs:02d}',f'{size:,} 字节','通过',flush=True)
     if head()!=revision:
         raise ValueError('数据集在核验期间更新，请重新核对')
-    print('卷二四集成片及同名字幕已核实')
+    print('卷二',len(episodes),'集成片及同名字幕已核实')
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',required=True,type=Path)
-    verify(p.parse_args().repo)
+    p.add_argument('--all',action='store_true',help='含第三章上、中、下篇和第四章')
+    args=p.parse_args()
+    verify(args.repo, SECOND if args.all else INTRO_TO_TWO)

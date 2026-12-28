@@ -30,8 +30,9 @@ if __name__=='__main__':
     base=cache_root(SECOND[0])
     busy=locked(base/'job.lock')
     waiting=busy and locked(CACHE/'job.lock')
-    rows=[query(ep,busy) for ep in SECOND]
-    if opt.json:print(json.dumps(dict(running=busy,waiting_volume_one=waiting,jobs=rows),ensure_ascii=False))
+    third=locked(base/'chapter3.lock')
+    rows=[query(ep,third if ep in ILLUSTRATED else busy) for ep in SECOND]
+    if opt.json:print(json.dumps(dict(running=busy,chapter_three=third,waiting_volume_one=waiting,jobs=rows),ensure_ascii=False))
     else:
         print('等待卷一结束' if waiting else '卷二队列运行中' if busy else '卷二队列已停止')
         for row in rows:print(row['title'],row['state'],row['audio'],str(row['percent'])+'%')

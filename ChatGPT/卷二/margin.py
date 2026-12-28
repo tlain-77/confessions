@@ -16,6 +16,8 @@ def parse_notes(ep):
         number,token,mode,ink,name,idea=line.split('\t')
         if mode not in ('化','映','绘','线','圈') or not all((token,ink,name,idea)):
             raise ValueError(line)
+        if ep>=34 and mode not in ('线','圈'):
+            raise ValueError('本组只接受依附正文的标记，图像请放回主体动作中')
         if mode in ('化','映','绘'):
             keys=ink.split('>')
             if not (len(keys)==(1 if mode=='绘' else 2) and all(x in INK for x in keys)):
