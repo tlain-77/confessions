@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit import count
 from margin import INK, parse_notes, pen, HAN
 from verify import coverage
-from common import NEXT_TWO, read, path, spec, srt, stamp
+from common import NEXT_TWO, SIX_SEVEN, read, path, spec, srt, stamp
 from 大巧思 import bind, PROGRAMS
 
 
@@ -16,14 +16,14 @@ class Editions(unittest.TestCase):
     def test_plans(self):
         for ep,scenes,special in [(30,99,84),(31,99,84),(32,100,85),(33,109,93),
                                   (34,102,20),(35,110,22),(36,110,15),(37,110,19),
-                                  (38,112,21),(39,99,19)]:
+                                  (38,112,21),(39,99,19),(40,129,14),(41,105,16)]:
             p=Path('卷二')/str(ep)
             ideas=json.loads((p/'创意.json').read_text())
             cues=json.loads((p/'timing.json').read_text())
             speech=HAN.sub('',''.join(cue['t'] for cue in cues))
             notes=list(parse_notes(ep))
             self.assertEqual(len(ideas)+len(notes),special)
-            if ep in NEXT_TWO:
+            if ep in NEXT_TWO + SIX_SEVEN:
                 self.assertLessEqual(100*special,85*scenes)
                 features=json.loads((p/'大巧思.json').read_text())
                 used={(r['first'],r['last']) for r in ideas}
@@ -73,14 +73,14 @@ class Editions(unittest.TestCase):
             self.assertTrue(all(note[2] in ('线','圈') for note in parse_notes(ep)))
 
     def test_audio_and_captions(self):
-        for ep in NEXT_TWO:
+        for ep in NEXT_TWO + SIX_SEVEN:
             folder=path(ep)
             rows=read(folder/'timing.json')
             cfg=read(folder/'口播.json')
             edits=read(folder/'edits.json')
             self.assertTrue(edits['hum'])
             self.assertEqual(len(spec(ep)['cues']),1+rows[-1]['i'])
-            self.assertEqual(len(edits['source_takes']),len(cfg['source_takes']))
+            self.assertEqual(len(edits.get('source_takes',[])),len(cfg.get('source_takes',[])))
             # 片头、分段停顿、尾音和字幕沿用同一时钟。
             total=edits['lead']+edits['stop']-sum(b-a for a,b in edits['cuts'])
             self.assertAlmostEqual(total-.28,rows[-1]['e'],places=3)
@@ -96,8 +96,19 @@ class Editions(unittest.TestCase):
                 actual=[(ch,round(t-plan['start'],3)) for r in rows
                         for ch,t in zip(HAN.sub('',r['t']),r['words'])
                         if plan['start']<=t<plan['end']]
-                self.assertEqual(''.join(ch for ch,_ in actual),plan['text'])
+                self.assertEqual(''.join(ch for ch,_ in actual),HAN.sub('',plan['text']))
                 self.assertEqual([t for _,t in actual],offsets)
+
+    def test_new_chapter_labels(self):
+        # 第二段的结尾预告了第六章下，不能将现有的两份录音连为一讲。
+        registry=read(Path('卷二/sources.json'))
+        for ep,filename,label in [(40,'2-6-2.mp3','卷二第六章中'),(41,'2-7.mp3','卷二第七章')]:
+            self.assertEqual(registry[str(ep)]['input'],filename)
+            self.assertTrue(spec(ep)['title'].startswith(label+' · '))
+            self.assertTrue(srt(ep).stem.startswith(label+'-'))
+            self.assertEqual(len(read(path(ep)/'大巧思.json')),2)
+            for c in spec(ep)['cues']:
+                self.assertEqual(c['sub'].replace('|',''),c['say'])
 
     def test_curves(self):
         for key in INK:

@@ -5,7 +5,7 @@ import json
 import re
 
 PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water'),
-          38:('harlow','candle'),39:('wool','stag')}
+          38:('harlow','candle'),39:('wool','stag'),40:('hinge','loquat'),41:('thaw','brake')}
 
 def bind(ep,reel,rows,required=False):
     p=Path('卷二')/str(ep)/'大巧思.json'

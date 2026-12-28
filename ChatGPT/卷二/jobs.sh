@@ -9,9 +9,9 @@ shift || :
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
 case "$action" in
   status) exec python3 卷二/status.py "$@" ;;
-  start|append|fifth)
+  start|append|fifth|seventh)
     if [[ $# -ne 0 && ( $# -ne 2 || "$1" != --publish || ! -d "${2:-}/.git" ) ]]; then
-      echo '用法 bash 卷二/jobs.sh start、append 或 fifth [--publish 数据集仓库目录]' >&2; exit 2
+      echo '用法 bash 卷二/jobs.sh start、append、fifth 或 seventh [--publish 数据集仓库目录]' >&2; exit 2
     fi
     if [[ "$action" == start ]];then
       exec 5>"$root/job.lock"
@@ -19,7 +19,11 @@ case "$action" in
       task=worker
     else
       # 同一批只登记一次。单独持有登记锁，渲染前还需取得共用锁。
-      if [[ "$action" == fifth ]];then
+      if [[ "$action" == seventh ]];then
+        exec 6>"$root/chapter7.lock"
+        task=next7
+        ready=(40 41)
+      elif [[ "$action" == fifth ]];then
         exec 6>"$root/chapter5.lock"
         task=next5
         ready=(38 39)
@@ -40,10 +44,13 @@ case "$action" in
     nohup setsid bash 卷二/jobs.sh "$task" "$@" </dev/null >>"$root/run.log" 2>&1 &
     echo "已登记卷二任务 $task $!"
     ;;
-  worker|next|next5)
+  worker|next|next5|next7)
     if [[ "$action" != worker ]];then
       flock -n 6 || exit 1
-      if [[ "$action" == next5 ]];then
+      if [[ "$action" == next7 ]];then
+        group=(40 41)
+        previous=(30 31 32 33 34 35 36 37 38 39)
+      elif [[ "$action" == next5 ]];then
         group=(38 39)
         previous=(30 31 32 33 34 35 36 37)
       else
@@ -89,7 +96,7 @@ case "$action" in
           exit 0
         fi
         test -s "$d/verified.m4a" || { echo "缺少混音 $ep" >&2;exit 1; }
-        if [[ "$action" == next5 ]];then
+        if [[ "$action" == next5 || "$action" == next7 ]];then
           python3 卷二/prepare.py "$ep" sound >"$d/audio-check.log" 2>&1
         fi
         echo "$(date -u +%FT%TZ) 分镜检查 $ep"
@@ -116,5 +123,5 @@ case "$action" in
       fi
     done
     ;;
-  *) echo '用法 bash 卷二/jobs.sh start、append、fifth 或 status' >&2;exit 2 ;;
+  *) echo '用法 bash 卷二/jobs.sh start、append、fifth、seventh 或 status' >&2;exit 2 ;;
 esac

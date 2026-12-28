@@ -32,8 +32,9 @@ if __name__=='__main__':
     waiting=busy and locked(CACHE/'job.lock')
     third=locked(base/'chapter3.lock')
     fifth=locked(base/'chapter5.lock')
-    rows=[query(ep,fifth if ep in NEXT_TWO else third if ep in THROUGH_FOUR else busy) for ep in SECOND]
-    if opt.json:print(json.dumps(dict(running=busy,chapter_three=third,chapter_five=fifth,waiting_volume_one=waiting,jobs=rows),ensure_ascii=False))
+    seventh=locked(base/'chapter7.lock')
+    rows=[query(ep,seventh if ep in SIX_SEVEN else fifth if ep in NEXT_TWO else third if ep in THROUGH_FOUR else busy) for ep in SECOND]
+    if opt.json:print(json.dumps(dict(running=busy,chapter_three=third,chapter_five=fifth,chapter_seven=seventh,waiting_volume_one=waiting,jobs=rows),ensure_ascii=False))
     else:
         print('等待卷一结束' if waiting else '卷二队列运行中' if busy else '卷二队列已停止')
         for row in rows:print(row['title'],row['state'],row['audio'],str(row['percent'])+'%')
