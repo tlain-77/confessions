@@ -30,11 +30,18 @@ if __name__=='__main__':
     base=cache_root(SECOND[0])
     busy=locked(base/'job.lock')
     waiting=busy and locked(CACHE/'job.lock')
-    third=locked(base/'chapter3.lock')
-    fifth=locked(base/'chapter5.lock')
-    seventh=locked(base/'chapter7.lock')
-    rows=[query(ep,seventh if ep in SIX_SEVEN else fifth if ep in NEXT_TWO else third if ep in THROUGH_FOUR else busy) for ep in SECOND]
-    if opt.json:print(json.dumps(dict(running=busy,chapter_three=third,chapter_five=fifth,chapter_seven=seventh,waiting_volume_one=waiting,jobs=rows),ensure_ascii=False))
+    groups = (
+        (THROUGH_FOUR, 'chapter_three', 'chapter3.lock'),
+        (NEXT_TWO, 'chapter_five', 'chapter5.lock'),
+        (SIX_SEVEN, 'chapter_seven', 'chapter7.lock'),
+        (SIX_EIGHT, 'chapter_eight', 'chapter8.lock'),
+    )
+    locks = {key: locked(base / filename) for _, key, filename in groups}
+    active = {ep: locks[key] for episodes, key, _ in groups for ep in episodes}
+    rows = [query(ep, active.get(ep, busy)) for ep in SECOND]
+    if opt.json:
+        print(json.dumps(dict(running=busy, **locks, waiting_volume_one=waiting, jobs=rows),
+                         ensure_ascii=False))
     else:
         print('等待卷一结束' if waiting else '卷二队列运行中' if busy else '卷二队列已停止')
         for row in rows:print(row['title'],row['state'],row['audio'],str(row['percent'])+'%')

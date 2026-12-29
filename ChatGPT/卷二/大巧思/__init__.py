@@ -5,7 +5,8 @@ import json
 import re
 
 PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water'),
-          38:('harlow','candle'),39:('wool','stag'),40:('hinge','loquat'),41:('thaw','brake')}
+          38:('harlow','candle'),39:('wool','stag'),40:('hinge','loquat'),41:('thaw','brake'),
+          42:('basin','bars'),43:('circle','petition')}
 
 def bind(ep,reel,rows,required=False):
     p=Path('卷二')/str(ep)/'大巧思.json'
@@ -27,13 +28,26 @@ def bind(ep,reel,rows,required=False):
             point=times[hits[rest[0] if rest else 0]]-row['start']
             if not -.001<=point<row['end']:raise ValueError((key,point))
             marks[key]=round(point,3)
-        row.update(illustration=dict(id=b['id'],marks=marks,name=b['name'],idea=b['idea']))
+        art=dict(id=b['id'],marks=marks,name=b['name'],idea=b['idea'])
+        # 可选说明按字头起止，未写 to 时留至场尾。旧讲无需改动。
+        for note in b.get('notes',[]):
+            a=marks[note['from']]
+            z=marks[note['to']] if 'to' in note else row['end']
+            if not a<z or not note['text'].strip() or not (80<=note['x']<=1520 and 110<=note['y']<=747):
+                raise ValueError(f"说明时间或位置有误 {note}")
+            art.setdefault('notes',[]).append(dict(note,start=a,stop=z))
+        row.update(illustration=art)
 
 def image(lib,r,t):
     a=r['illustration']
     painter=importlib.import_module('.'+a['id'],__name__)
     extras={'start':r['start']} if a['id']=='radio' else {}
-    return painter.paint(lib,max(0.,min(t,r['end'])),r['end'],a['marks'],**extras)
+    t=max(0.,min(t,r['end']))
+    img=painter.paint(lib,t,r['end'],a['marks'],**extras)
+    if a.get('notes'):
+        from .draw import explain
+        explain(lib,img,t,a['notes'])
+    return img
 
 def test(lib,r):
     import numpy as np

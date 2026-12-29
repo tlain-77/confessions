@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from audit import count
 from margin import INK, parse_notes, pen, HAN
 from verify import coverage
-from common import NEXT_TWO, SIX_SEVEN, read, path, spec, srt, stamp
+from common import NEXT_TWO, SIX_SEVEN, SIX_EIGHT, read, path, spec, srt, stamp
 from 大巧思 import bind, PROGRAMS
 
 
@@ -16,14 +16,15 @@ class Editions(unittest.TestCase):
     def test_plans(self):
         for ep,scenes,special in [(30,99,84),(31,99,84),(32,100,85),(33,109,93),
                                   (34,102,20),(35,110,22),(36,110,15),(37,110,19),
-                                  (38,112,21),(39,99,19),(40,129,14),(41,105,16)]:
+                                  (38,112,21),(39,99,19),(40,129,14),(41,105,16),
+                                  (42,116,15),(43,106,18)]:
             p=Path('卷二')/str(ep)
             ideas=json.loads((p/'创意.json').read_text())
             cues=json.loads((p/'timing.json').read_text())
             speech=HAN.sub('',''.join(cue['t'] for cue in cues))
             notes=list(parse_notes(ep))
             self.assertEqual(len(ideas)+len(notes),special)
-            if ep in NEXT_TWO + SIX_SEVEN:
+            if ep in NEXT_TWO + SIX_SEVEN + SIX_EIGHT:
                 self.assertLessEqual(100*special,85*scenes)
                 features=json.loads((p/'大巧思.json').read_text())
                 used={(r['first'],r['last']) for r in ideas}
@@ -72,8 +73,32 @@ class Editions(unittest.TestCase):
             with self.assertRaises(ValueError):bind(ep,scenes,rows,required=True)
             self.assertTrue(all(note[2] in ('线','圈') for note in parse_notes(ep)))
 
+    def test_explanations(self):
+        for ep in SIX_EIGHT:
+            plans=read(path(ep)/'大巧思.json')
+            cues=read(path(ep)/'timing.json')
+            scenes=[]
+            for plan in plans:
+                a=next(c['s'] for c in cues if c['i']==plan['first'])
+                b=next(c['s'] for c in cues if c['i']>plan['last'])
+                scenes.append(dict(i=plan['first'],last=plan['last'],start=a,end=b-a,kind='sequence'))
+            bind(ep,scenes,cues,required=True)
+            for plan,scene in zip(plans,scenes):
+                art=scene['illustration']
+                self.assertEqual(len(plan.get('notes',[])),len(art.get('notes',[])))
+                offset=0
+                for note in art.get('notes',[]):
+                    self.assertAlmostEqual(note['start'],art['marks'][note['from']])
+                    stop=art['marks'][note['to']] if 'to' in note else scene['end']
+                    self.assertAlmostEqual(note['stop'],stop)
+                    self.assertGreaterEqual(note['start'],offset)
+                    self.assertGreaterEqual(stop-note['start'],max(2,len(note['text'])/5))
+                    self.assertTrue(note['text'].strip())
+                    self.assertLessEqual(note['y'],747)
+                    offset=stop
+
     def test_audio_and_captions(self):
-        for ep in NEXT_TWO + SIX_SEVEN:
+        for ep in NEXT_TWO + SIX_SEVEN + SIX_EIGHT:
             folder=path(ep)
             rows=read(folder/'timing.json')
             cfg=read(folder/'口播.json')
@@ -100,9 +125,11 @@ class Editions(unittest.TestCase):
                 self.assertEqual([t for _,t in actual],offsets)
 
     def test_new_chapter_labels(self):
-        # 第二段的结尾预告了第六章下，不能将现有的两份录音连为一讲。
+        # 编号按收到录音的顺序，章节名按实录。不要把第六章下误列为第八章。
         registry=read(Path('卷二/sources.json'))
-        for ep,filename,label in [(40,'2-6-2.mp3','卷二第六章中'),(41,'2-7.mp3','卷二第七章')]:
+        for ep,filename,label in [
+                (40,'2-6-2.mp3','卷二第六章中'), (41,'2-7.mp3','卷二第七章'),
+                (42,'2-6-3.mp3','卷二第六章下'), (43,'2-8.mp3','卷二第八章')]:
             self.assertEqual(registry[str(ep)]['input'],filename)
             self.assertTrue(spec(ep)['title'].startswith(label+' · '))
             self.assertTrue(srt(ep).stem.startswith(label+'-'))

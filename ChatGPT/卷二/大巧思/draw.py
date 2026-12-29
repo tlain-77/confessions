@@ -110,3 +110,38 @@ def canvas(lib,defs,layers):
 def title(lib,img,text,x,y,size,opacity=1,family='kai',color='#ffefc9',tracking=2):
     from lettering import put
     put(lib.over,img,[(text,family,size,tracking,color)],round(1.2*x),round(1.2*y),sat(opacity))
+
+
+@lru_cache(12)
+def ink_wash(w,h):
+    """说明文字背后一层向外化开的淡墨，随字一起淡入，不盖住整幅画。"""
+    x=np.linspace(-1,1,w,dtype=np.float32)[None,:]
+    y=np.linspace(-1,1,h,dtype=np.float32)[:,None]
+    dark=np.clip(1-x**4-y**4,0,1)
+    alpha=dark*dark*(3-2*dark)
+    a=np.zeros((h,w,4),np.uint8)
+    a[:,:,3]=np.rint(alpha*150).astype(np.uint8)
+    return a
+
+
+def explain(lib,img,t,notes):
+    """声画同步的短说明。坐标按 1600×900 取文字中心，题签可省。"""
+    from lettering import glyphs,put
+    for note in notes:
+        a,b=note['start'],note['stop']
+        opacity=pulse(t,a,b,min(.56,(b-a)*.3))
+        if opacity<.001:continue
+        x,y=round(1.2*note['x']),round(1.2*note['y'])
+        rows=[((note['text'],'kai',note.get('size',45),2,'#fff1ce'),y)]
+        if note.get('label'):
+            rows.append(((note['label'],'serif',30,3,'#ffcd88'),y-61))
+        width=max(glyphs((text,)).shape[1] for text,_ in rows)
+        w,h=width+184,259 if len(rows)>1 else 184
+        left,top=x-w//2,(rows[-1][1]+y-h)//2
+        # 在画面边沿裁掉墨晕，正文另设眉题、字幕安全边界。
+        l,r=max(0,left),min(1920,left+w)
+        u,v=max(0,top),min(1080,top+h)
+        wash=np.ascontiguousarray(ink_wash(w,h)[u-top:v-top,l-left:r-left])
+        lib.over(img.ctypes.data,wash.ctypes.data,l,u,r-l,v-u,round(255*opacity))
+        for text,cy in rows:
+            put(lib.over,img,[text],x,cy,opacity)
