@@ -15,7 +15,7 @@ def locked(p):
 def query(ep,active):
     d=work(ep)
     if not (path(ep)/'timing.json').exists():
-        return dict(episode=ep,title='卷二'+CHAPTER[ep],state='整理实录及字幕',audio='准备中',percent=0)
+        return dict(episode=ep,title=str(volume(ep))+CHAPTER[ep],state='整理实录及字幕',audio='准备中',percent=0)
     row=status(ep,active)
     if not (d/'published').exists() and not (d/'assembled').exists() and not (d/'render.log').exists():
         if (d/'report.json').exists() and (d/'verified.m4a').exists():row['state']='排队中' if active else '分镜和声音就绪'
@@ -35,13 +35,16 @@ if __name__=='__main__':
         (NEXT_TWO, 'chapter_five', 'chapter5.lock'),
         (SIX_SEVEN, 'chapter_seven', 'chapter7.lock'),
         (SIX_EIGHT, 'chapter_eight', 'chapter8.lock'),
+        (NINE_TEN, 'chapter_ten', 'chapter10.lock'),
+        (END_TWO, 'chapter_end', 'chapter-end.lock'),
+        (THIRD, 'volume_three', '../book3/job.lock'),
     )
     locks = {key: locked(base / filename) for _, key, filename in groups}
     active = {ep: locks[key] for episodes, key, _ in groups for ep in episodes}
-    rows = [query(ep, active.get(ep, busy)) for ep in SECOND]
+    rows = [query(ep, active.get(ep, busy)) for ep in BOOKS]
     if opt.json:
         print(json.dumps(dict(running=busy, **locks, waiting_volume_one=waiting, jobs=rows),
                          ensure_ascii=False))
     else:
-        print('等待卷一结束' if waiting else '卷二队列运行中' if busy else '卷二队列已停止')
+        print('等待卷一结束' if waiting else '共用队列运行中' if busy else '共用队列已停止')
         for row in rows:print(row['title'],row['state'],row['audio'],str(row['percent'])+'%')

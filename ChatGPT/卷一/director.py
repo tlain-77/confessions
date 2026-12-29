@@ -23,7 +23,7 @@ class Plan(Layout):
         self.entries=[]
         number,title=name(ep).split('-',1)
         page.evaluate('v=>window.filmInfo=v',dict(number=' '.join(number),title=title,chapter=CHAPTER[ep],latin=LATIN[ep]))
-        if ep in SECOND:page.evaluate("v=>window.bookText=v",[cue["sub"].replace("|","") for cue in render.spec])
+        if ep in BOOKS:page.evaluate("v=>window.bookText=v",[cue["sub"].replace("|","") for cue in render.spec])
         page.add_script_tag(path=str(volume(ep)/'ends.js'))
         code='\n'.join(p.read_text() for p in (VOLUME/'stagebook.js',VOLUME/'actors.js',path(ep)/'film.js'))
         page.add_script_tag(content='(()=>{\n'+code+'\n})();')
@@ -99,7 +99,7 @@ def main(ep,task,only):
             if errors: print(errors,flush=True)
             raise
         if errors: raise ValueError(errors)
-        if ep in SECOND:
+        if ep in BOOKS:
             from 卷二.margin import annotate
             annotate(ep,reel,render.data)
             if ep in ILLUSTRATED:
@@ -111,7 +111,7 @@ def main(ep,task,only):
         film=Film(lib,motion)
         if task=='render':
             for k in range(0,len(reel),4):
-                final=cache/f'{k:03}.mp4'
+                final=shot_path(ep,k)
                 if final.exists():continue
                 tmp=final.with_suffix('.tmp.mp4')
                 c.write_chunk(film,page,reel,k,min(k+4,len(reel)),tmp,generate=generate)

@@ -12,7 +12,8 @@ INK={line.split(' ',1)[0]:line.split(' ',1)[1] for line in
 HAN=re.compile('[^一-鿿]')
 
 def parse_notes(ep):
-    for line in (ROOT/str(ep)/'旁注.tsv').read_text().splitlines():
+    from common import path
+    for line in (path(ep)/'旁注.tsv').read_text().splitlines():
         number,token,mode,ink,name,idea=line.split('\t')
         if mode not in ('化','映','绘','线','圈') or not all((token,ink,name,idea)):
             raise ValueError(line)

@@ -17,14 +17,14 @@ class Editions(unittest.TestCase):
         for ep,scenes,special in [(30,99,84),(31,99,84),(32,100,85),(33,109,93),
                                   (34,102,20),(35,110,22),(36,110,15),(37,110,19),
                                   (38,112,21),(39,99,19),(40,129,14),(41,105,16),
-                                  (42,116,15),(43,106,18)]:
-            p=Path('卷二')/str(ep)
+                                  (42,116,15),(43,106,18),(44,98,15),(45,98,20),(46,132,18)]:
+            p=path(ep)
             ideas=json.loads((p/'创意.json').read_text())
             cues=json.loads((p/'timing.json').read_text())
             speech=HAN.sub('',''.join(cue['t'] for cue in cues))
             notes=list(parse_notes(ep))
             self.assertEqual(len(ideas)+len(notes),special)
-            if ep in NEXT_TWO + SIX_SEVEN + SIX_EIGHT:
+            if ep >= NEXT_TWO[0]:
                 self.assertLessEqual(100*special,85*scenes)
                 features=json.loads((p/'大巧思.json').read_text())
                 used={(r['first'],r['last']) for r in ideas}
@@ -53,7 +53,7 @@ class Editions(unittest.TestCase):
 
     def test_full_scenes(self):
         for ep in PROGRAMS:
-            p=Path('卷二')/str(ep)
+            p=path(ep)
             plans=json.loads((p/'大巧思.json').read_text())
             rows=json.loads((p/'timing.json').read_text())
             scenes=[]
@@ -98,7 +98,7 @@ class Editions(unittest.TestCase):
                     offset=stop
 
     def test_audio_and_captions(self):
-        for ep in NEXT_TWO + SIX_SEVEN + SIX_EIGHT:
+        for ep in NEXT_TWO + SIX_SEVEN + SIX_EIGHT + (44,45,46):
             folder=path(ep)
             rows=read(folder/'timing.json')
             cfg=read(folder/'口播.json')

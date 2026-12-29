@@ -1,4 +1,4 @@
-"""在逐字节回读后复核卷二的发布记录、远端指针、在线片头和同名字幕。"""
+"""在逐字节回读后复核各卷的发布记录、远端指针、在线片头和同名字幕。"""
 import argparse
 import os
 import re
@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib import request,parse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'卷一'))
-from common import INTRO_TO_TWO, SECOND, name, read, srt, volume, work
+from common import INTRO_TO_TWO, SECOND, THIRD, BOOKS, name, read, srt, volume, work
 from finish import digest
 from publish import DATASET
 
@@ -67,19 +67,20 @@ def verify(repo, episodes=INTRO_TO_TWO):
         print(name(ep),f'{mins:02d}:{secs:02d}',f'{size:,} 字节','通过',flush=True)
     if head()!=revision:
         raise ValueError('数据集在核验期间更新，请重新核对')
-    print('卷二',len(episodes),'集成片及同名字幕已核实')
+    print(str(volume(episodes[-1])),len(episodes),'集成片及同名字幕已核实')
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--repo',required=True,type=Path)
     selection=p.add_mutually_exclusive_group()
-    selection.add_argument('--all',action='store_true',help='核验当前清单中的全部讲次，缺失记录即失败')
-    selection.add_argument('--through',type=int,choices=SECOND,help='必须核验到该讲为止，中间不能跳过')
+    selection.add_argument('--all',action='store_true',help='核验卷二的全部讲次，缺失记录即失败')
+    selection.add_argument('--through',type=int,choices=BOOKS,help='从所在卷第一讲核验到该讲为止，中间不能跳过')
     args=p.parse_args()
     episodes=INTRO_TO_TWO
     if args.all:
         episodes=SECOND
     elif args.through is not None:
-        episodes=SECOND[:SECOND.index(args.through)+1]
+        group=THIRD if args.through in THIRD else SECOND
+        episodes=group[:group.index(args.through)+1]
     verify(args.repo,episodes)

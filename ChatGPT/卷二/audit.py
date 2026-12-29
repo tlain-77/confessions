@@ -61,5 +61,5 @@ def audit(ep):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('ep',type=int,choices=SECOND)
+    p.add_argument('ep',type=int,choices=BOOKS)
     audit(p.parse_args().ep)

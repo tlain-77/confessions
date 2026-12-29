@@ -14,7 +14,7 @@ def digest(p):
 
 
 def master(ep):
-    return Path('master')/volume(ep)/(name(ep)+'.mp4')
+    return Path(os.getenv('BOOK_FILM_CACHE','.'))/'master'/volume(ep)/(name(ep)+'.mp4')
 
 
 def audio_hash(p):
@@ -25,6 +25,7 @@ def audio_hash(p):
 class Edition(Export):
     def __init__(self,ep):
         self.ep=ep
+        self.chunk=lambda index:shot_path(ep,index)
         self.work=work(ep)
         self.scene=read(cache_root(ep)/f'{ep}-scenes.json')
         self.audio=self.work/'verified.m4a'

@@ -7,7 +7,7 @@ from finish import digest, probe
 
 
 def source_check(ep,folder=None):
-    entry=read(Path('卷二/sources.json'))[str(ep)]
+    entry=read(volume(ep)/'sources.json')[str(ep)]
     original=source(ep)
     if not original.is_file() and folder is not None:
         p=folder/entry['input']
@@ -63,7 +63,7 @@ def sound(ep):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('ep',type=int,choices=SECOND)
+    cli.add_argument('ep',type=int,choices=BOOKS)
     cli.add_argument('stage',choices=['source','timeline','sound'])
     cli.add_argument('--input',type=Path)
     args=cli.parse_args()

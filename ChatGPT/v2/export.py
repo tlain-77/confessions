@@ -60,15 +60,18 @@ class Export:
         print(path,path.stat().st_size,'bytes',v['duration'],a['duration'],v['nb_frames'],'frames',h.hexdigest(),flush=True)
     def assemble(self):
         # 片段边界始终取整至同一个 30fps 时间轴。显式写入每个 duration，消除 MP4 毫秒舍入累积。
+        chunk=getattr(self,'chunk',lambda i:self.work/f'{i:03d}.mp4')
         chunks=[]
         for i in range(0,len(self.scene),4):
             start=round(self.scene[i]['start']*30)
             end=round(self.scene[i+4]['start']*30) if i+4<len(self.scene) else self.frames
-            clip=self.work/f'{i:03d}.mp4'
+            clip=chunk(i)
             video=probe(clip)['streams'][0]
             assert int(video['nb_frames'])==end-start,(i,video['nb_frames'],end-start)
             assert video['r_frame_rate']=='30/1'
-            chunks.append(f"file '{clip.name}'\nduration {(end-start)/30:.9f}\n")
+            location=str(clip.resolve()).replace("'", "'\\''")
+            if '\n' in location or '\r' in location:raise ValueError('片段路径包含换行')
+            chunks.append(f"file '{location}'\nduration {(end-start)/30:.9f}\n")
         concat=self.work/'concat.txt'
         concat.write_text(''.join(chunks))
         meta=self.work/'chapters.txt'
@@ -90,7 +93,7 @@ class Export:
             # 母版核验通过后才回收本次渲染的无声缓存。
             ff('-xerror','-threads',2,'-i',tmp,'-map','0:v','-map','0:a','-f','null','-')
             for i in range(0,len(self.scene),4):
-                (self.work/f'{i:03d}.mp4').unlink()
+                chunk(i).unlink()
         self.save(tmp,self.master)
     def save(self,tmp,dest):
         partial=dest.with_suffix('.tmp.mp4')

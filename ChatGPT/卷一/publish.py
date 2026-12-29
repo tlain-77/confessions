@@ -131,7 +131,10 @@ def publish(ep,repo,push):
     if delta-{str(movie),str(caption)}:
         raise ValueError('含其他本地提交，停止上传')
     (repo/volume(ep)).mkdir(exist_ok=True)
-    obj=repo/'.git/lfs/objects'/h[:2]/h[2:4]/h
+    if os.getenv('BOOK_FILM_CACHE'):
+        location=next(s.split('=',1)[1] for s in value('lfs','env').splitlines() if s.startswith('LocalMediaDir='))
+        if Path(location).resolve()!=lfs_objects(repo):raise ValueError('LFS 临时目录不匹配')
+    obj=lfs_objects(repo)/h[:2]/h[2:4]/h
     obj.parent.mkdir(parents=True,exist_ok=True)
     if not obj.exists():
         try:os.link(film,obj)

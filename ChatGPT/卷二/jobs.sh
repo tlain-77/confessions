@@ -1,25 +1,44 @@
 #!/usr/bin/env bash
-# 在 ChatGPT 下运行。默认只做本地成片，显式 --publish 后逐讲发布到卷二。
+# 在 ChatGPT 下运行。默认只做本地成片，显式 --publish 后逐讲发布到对应卷目录。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 root=.work/book2
 mkdir -p "$root"
 action=${1:-status}
 shift || :
+root2=$root
+book=卷二
+if [[ "$action" == book3 || "$action" == nextbook3 ]];then
+  root=.work/book3
+  mkdir -p "$root"
+  book=卷三
+fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
 case "$action" in
   status) exec python3 卷二/status.py "$@" ;;
-  start|append|fifth|seventh|eighth)
+  start|append|fifth|seventh|eighth|tenth|end|book3)
     if [[ $# -ne 0 && ( $# -ne 2 || "$1" != --publish || ! -d "${2:-}/.git" ) ]]; then
-      echo '用法 bash 卷二/jobs.sh start、append、fifth、seventh 或 eighth [--publish 数据集仓库目录]' >&2; exit 2
+      echo '用法 bash 卷二/jobs.sh start、append、fifth、seventh、eighth、tenth、end 或 book3 [--publish 数据集仓库目录]' >&2; exit 2
     fi
     if [[ "$action" == start ]];then
-      exec 5>"$root/job.lock"
+      exec 5>"$root2/job.lock"
       flock -n 5 || { echo '卷二有任务运行'; exit 0; }
       task=worker
     else
       # 同一批只登记一次。单独持有登记锁，渲染前还需取得共用锁。
-      if [[ "$action" == eighth ]];then
+      if [[ "$action" == book3 ]];then
+        exec 6>"$root/job.lock"
+        task=nextbook3
+        ready=(47 48 49 50 51)
+      elif [[ "$action" == end ]];then
+        exec 6>"$root/chapter-end.lock"
+        task=nextend
+        ready=(46)
+      elif [[ "$action" == tenth ]];then
+        exec 6>"$root/chapter10.lock"
+        task=next10
+        ready=(44 45)
+      elif [[ "$action" == eighth ]];then
         exec 6>"$root/chapter8.lock"
         task=next8
         ready=(42 43)
@@ -46,12 +65,21 @@ case "$action" in
       done
     fi
     nohup setsid bash 卷二/jobs.sh "$task" "$@" </dev/null >>"$root/run.log" 2>&1 &
-    echo "已登记卷二任务 $task $!"
+    echo "已登记${book}任务 $task $!"
     ;;
-  worker|next|next5|next7|next8)
+  worker|next|next5|next7|next8|next10|nextend|nextbook3)
     if [[ "$action" != worker ]];then
       flock -n 6 || exit 1
-      if [[ "$action" == next8 ]];then
+      if [[ "$action" == nextbook3 ]];then
+        group=(47 48 49 50 51)
+        previous=({30..46})
+      elif [[ "$action" == nextend ]];then
+        group=(46)
+        previous=(30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45)
+      elif [[ "$action" == next10 ]];then
+        group=(44 45)
+        previous=(30 31 32 33 34 35 36 37 38 39 40 41 42 43)
+      elif [[ "$action" == next8 ]];then
         group=(42 43)
         previous=(30 31 32 33 34 35 36 37 38 39 40 41)
       elif [[ "$action" == next7 ]];then
@@ -65,13 +93,13 @@ case "$action" in
         previous=(30 31 32 33)
       fi
       last=${group[-1]}
-      exec 5>"$root/job.lock"
+      exec 5>"$root2/job.lock"
       echo "$(date -u +%FT%TZ) 第 ${group[0]} 讲等待前一组"
       flock 5
       required=assembled
       if [[ ${1:-} == --publish ]];then required=published;fi
       for ep in "${previous[@]}";do
-        test -s "$root/$ep/$required" || { echo "前一组第 $ep 讲未通过 $required，暂停" >&2;exit 1; }
+        test -s "$root2/$ep/$required" || { echo "前一组第 $ep 讲未通过 $required，暂停" >&2;exit 1; }
       done
       unset BOOK2_PREVIOUS
       if [[ ${RECYCLE_VERIFIED:-0} == 1 && "$required" == published ]];then
@@ -103,7 +131,7 @@ case "$action" in
           exit 0
         fi
         test -s "$d/verified.m4a" || { echo "缺少混音 $ep" >&2;exit 1; }
-        if [[ "$action" == next5 || "$action" == next7 || "$action" == next8 ]];then
+        if [[ "$action" == nextbook3 || "$action" == next5 || "$action" == next7 || "$action" == next8 || "$action" == next10 || "$action" == nextend ]];then
           python3 卷二/prepare.py "$ep" sound >"$d/audio-check.log" 2>&1
         fi
         echo "$(date -u +%FT%TZ) 分镜检查 $ep"
@@ -124,11 +152,15 @@ case "$action" in
         done
         test -s "$d/published"
         echo "$(date -u +%FT%TZ) 发布并回读校验完成 $ep"
+        if [[ ${BOOK_PROGRESS:-0} == 1 && $ep -ge 44 ]];then
+          python3 卷二/progress.py "$ep" --repo "$2" --push >>"$d/github.log" 2>&1 ||
+            echo "$(date -u +%FT%TZ) $ep 进度同步需复核"
+        fi
         if [[ ${RECYCLE_VERIFIED:-0} == 1 && "$ep" != "$last" ]];then
           python3 卷二/reclaim.py "$ep" "$2"
         fi
       fi
     done
     ;;
-  *) echo '用法 bash 卷二/jobs.sh start、append、fifth、seventh、eighth 或 status' >&2;exit 2 ;;
+  *) echo '用法 bash 卷二/jobs.sh start、append、fifth、seventh、eighth、tenth、end、book3 或 status' >&2;exit 2 ;;
 esac

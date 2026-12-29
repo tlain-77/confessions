@@ -14,7 +14,7 @@ def reclaim(ep,repo):
         return
     if read(work(ep)/'assembled')['sha256']!=h or digest(src)!=h:
         raise ValueError('缓存已变动')
-    obj=repo/'.git/lfs/objects'/h[:2]/h[2:4]/h
+    obj=lfs_objects(repo)/h[:2]/h[2:4]/h
     if obj.is_symlink() or src.is_symlink() or not obj.samefile(src):
         raise ValueError('不是当前任务的同一份缓存')
     def git(*a):
@@ -32,6 +32,6 @@ def reclaim(ep,repo):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('ep',type=int,choices=SECOND)
+    cli.add_argument('ep',type=int,choices=BOOKS)
     cli.add_argument('repo',type=Path)
     reclaim(**vars(cli.parse_args()))

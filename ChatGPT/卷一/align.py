@@ -125,7 +125,7 @@ def build(ep):
         x=sosfilt(np.vstack(sos),x)
     e = 10*np.log10(1e-11+np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1))
     active = np.where(e>-38)[0]
-    first = float(changes.get('first',active[0]/100)) if ep in SECOND else {25:.51,26:.73,27:.86}[ep]
+    first = float(changes.get('first',active[0]/100)) if ep in BOOKS else {25:.51,26:.73,27:.86}[ep]
     lead = round(7-first,3)
     last = min(len(e)/100-.3,active[-1]/100+.24)
     silence = [((active[k]+1)/100,active[k+1]/100) for k in np.where(np.diff(active)>=14)[0] if active[k]>150]

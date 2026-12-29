@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'卷一'))
-from common import SECOND, path, spec, read, cache_root
+from common import BOOKS, path, spec, read, cache_root
 from director import main
 
 def inspect(ep):
@@ -20,7 +20,7 @@ def inspect(ep):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('ep',type=int,choices=SECOND)
+    p.add_argument('ep',type=int,choices=BOOKS)
     p.add_argument('task',choices=['prove','sample','render'])
     p.add_argument('only',nargs='*',type=int)
     args=p.parse_args()
