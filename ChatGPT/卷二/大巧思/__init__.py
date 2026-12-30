@@ -6,7 +6,8 @@ import re
 PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water'),
           38:('harlow','candle'),39:('wool','stag'),40:('hinge','loquat'),41:('thaw','brake'),
           42:('basin','bars'),43:('circle','petition'),44:('doorbell','calf'),45:('tangle','fallow'),
-          46:('mosaic','arches'),47:('harbor','ruler'),48:('voices','coat')}
+          46:('mosaic','arches'),47:('harbor','ruler'),48:('voices','coat'),49:('temple','curtain'),
+          50:('torrent','embers')}
 
 def bind(ep,reel,rows,required=False):
     from common import path
