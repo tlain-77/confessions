@@ -1,4 +1,4 @@
-"""报告各卷二片目的实际进度，支持未完成字幕的阶段。"""
+"""报告卷二和卷三的实际进度，支持未完成字幕的阶段。"""
 import argparse,sys,fcntl
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'卷一'))
@@ -18,9 +18,19 @@ def query(ep,active):
         return dict(episode=ep,title=str(volume(ep))+CHAPTER[ep],state='整理实录及字幕',audio='准备中',percent=0)
     row=status(ep,active)
     if not (d/'published').exists() and not (d/'assembled').exists() and not (d/'render.log').exists():
-        if (d/'report.json').exists() and (d/'verified.m4a').exists():row['state']='排队中' if active else '分镜和声音就绪'
-        elif not (path(ep)/'film.js').exists():row['state']='制作分镜'
-        else:row['state']='分镜检查'
+        mixed=(d/'verified.m4a').exists()
+        checked=(d/'report.json').exists()
+        noted=(path(ep)/'notes.md').exists()
+        if checked and mixed and (ep not in THIRD or noted):
+            row['state']='排队中' if active else '分镜和声音就绪'
+        elif checked:
+            row['state']='核对逐场记录' if mixed else '校音与混音'
+        elif not (path(ep)/'film.js').exists() or not (d/'prove.log').exists():
+            row['state']='制作分镜'
+        else:
+            row['state']='分镜检查'
+        if not mixed and ep in THIRD:
+            row['audio']='混音待核验' if (d/'mixverify.log').exists() else '校音中' if (d/'mixbuild.log').exists() else '等待混音'
     return row
 
 if __name__=='__main__':
