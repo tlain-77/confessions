@@ -222,6 +222,9 @@ def build(ep):
         # 同讲原声或补读移入后，仍给最后一个字留够显示时间。
         if changes.get('preserve_takes'):
             r['e']=max(r['e'],round(r['words'][-1]+.44,3))
+        # 字头表只记录汉字。句尾朗读的拉丁词要保留到发音结束。
+        if changes.get('hold_latin') and re.search(r'[a-zA-Z]{3,}[。！？、，：；”]*$',r['t']):
+            r['e']=max(r['e'],round(min(nxt['s']-.05,r['words'][-1]+3.8),3))
         r['e']=min(r['e'],nxt['s'])
         assert r['words']==sorted(r['words']) and r['s']<=r['words'][0]<=r['words'][-1]<r['e'], (r,nxt)
     assert all(u['e']<=v['s'] for u,v in zip(rows,rows[1:]))

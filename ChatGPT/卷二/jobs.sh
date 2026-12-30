@@ -13,6 +13,13 @@ if [[ "$action" == book3 || "$action" == nextbook3 ]];then
   mkdir -p "$root"
   book=卷三
 fi
+root2=$root
+book=卷二
+if [[ "$action" == book3 || "$action" == nextbook3 ]];then
+  root=.work/book3
+  mkdir -p "$root"
+  book=卷三
+fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
 case "$action" in
   status) exec python3 卷二/status.py "$@" ;;
@@ -27,6 +34,17 @@ case "$action" in
     else
       # 同一批只登记一次。单独持有登记锁，渲染前还需取得共用锁。
       if [[ "$action" == book3 ]];then
+        exec 6>"$root/job.lock"
+        task=nextbook3
+        # 后续篇目还在校音时允许先做已定稿的第一篇。交接时逐讲复核。
+        ready=()
+        for ep in {47..51};do
+          donefile=assembled
+          if [[ ${1:-} == --publish ]];then donefile=published;fi
+          if [[ ! -s "$root/$ep/$donefile" ]];then ready=("$ep");break;fi
+        done
+        if [[ ${#ready[@]} == 0 ]];then echo '本批已处理';exit 0;fi
+      elif [[ "$action" == book3 ]];then
         exec 6>"$root/job.lock"
         task=nextbook3
         ready=(47 48 49 50 51)
@@ -71,6 +89,9 @@ case "$action" in
     if [[ "$action" != worker ]];then
       flock -n 6 || exit 1
       if [[ "$action" == nextbook3 ]];then
+        group=(47 48 49 50 51)
+        previous=({30..46})
+      elif [[ "$action" == nextbook3 ]];then
         group=(47 48 49 50 51)
         previous=({30..46})
       elif [[ "$action" == nextend ]];then
@@ -128,6 +149,10 @@ case "$action" in
       if [[ ! -s "$d/assembled" ]];then
         if [[ "$action" != worker && ( ! -s "$d/report.json" || ! -s "$d/verified.m4a" ) ]];then
           echo "$(date -u +%FT%TZ) 第 $ep 讲尚未完成分镜或混音，停止于此，备齐后可继续原批次"
+          exit 0
+        fi
+        if [[ "$action" == nextbook3 && ! -s "卷三/$ep/notes.md" ]];then
+          echo "$(date -u +%FT%TZ) 第 $ep 讲尚未核对逐场记录，暂停交接"
           exit 0
         fi
         test -s "$d/verified.m4a" || { echo "缺少混音 $ep" >&2;exit 1; }
