@@ -1,15 +1,16 @@
 """全幅插画独立接管两场前景。仍由实录、公共字幕和 30 fps 总时间轴驱动。"""
-from pathlib import Path
 import importlib
 import json
 import re
 
 PROGRAMS={34:('mine','field'),35:('chapel','radio'),36:('windows','fog'),37:('bamboo','water'),
           38:('harlow','candle'),39:('wool','stag'),40:('hinge','loquat'),41:('thaw','brake'),
-          42:('basin','bars'),43:('circle','petition')}
+          42:('basin','bars'),43:('circle','petition'),44:('doorbell','calf'),45:('tangle','fallow'),
+          46:('mosaic','arches')}
 
 def bind(ep,reel,rows,required=False):
-    p=Path('卷二')/str(ep)/'大巧思.json'
+    from common import path
+    p=path(ep)/'大巧思.json'
     if not p.exists() and not required:return
     plans=json.loads(p.read_text())
     if tuple(b['id'] for b in plans)!=PROGRAMS[ep]:raise ValueError('必须指定本讲两场大巧思')
