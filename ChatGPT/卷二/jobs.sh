@@ -20,6 +20,13 @@ if [[ "$action" == book3 || "$action" == nextbook3 ]];then
   mkdir -p "$root"
   book=卷三
 fi
+root2=$root
+book=卷二
+if [[ "$action" == book3 || "$action" == nextbook3 ]];then
+  root=.work/book3
+  mkdir -p "$root"
+  book=卷三
+fi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONUNBUFFERED=1
 case "$action" in
   status) exec python3 卷二/status.py "$@" ;;
@@ -44,6 +51,10 @@ case "$action" in
           if [[ ! -s "$root/$ep/$donefile" ]];then ready=("$ep");break;fi
         done
         if [[ ${#ready[@]} == 0 ]];then echo '本批已处理';exit 0;fi
+      elif [[ "$action" == book3 ]];then
+        exec 6>"$root/job.lock"
+        task=nextbook3
+        ready=(47 48 49 50 51)
       elif [[ "$action" == book3 ]];then
         exec 6>"$root/job.lock"
         task=nextbook3
@@ -89,6 +100,9 @@ case "$action" in
     if [[ "$action" != worker ]];then
       flock -n 6 || exit 1
       if [[ "$action" == nextbook3 ]];then
+        group=(47 48 49 50 51)
+        previous=({30..46})
+      elif [[ "$action" == nextbook3 ]];then
         group=(47 48 49 50 51)
         previous=({30..46})
       elif [[ "$action" == nextbook3 ]];then
